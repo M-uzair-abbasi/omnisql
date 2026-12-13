@@ -1,0 +1,16 @@
+# Python environments
+.venv/
+.venv-local/
+__pycache__/
+.ruff_cache/
+
+# The authors' repo is cloned by setup_gpu.sh; its data/ holds ~17 GB of downloads
+upstream/
+
+# Wiring tests and smoke runs are never results
+results/*-mock-*/
+results/*-limit*/
+results/*/*/subset/
+results/*/*/*.tmp
+
+run.log

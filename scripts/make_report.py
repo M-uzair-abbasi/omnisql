@@ -1,0 +1,263 @@
+"""Paper vs. reproduction: a Markdown table (and a chart) from a run's scores.
+
+    python scripts/make_report.py results/OmniSQL-7B
+    python scripts/make_report.py results/OmniSQL-7B --paper-model OmniSQL-7B
+
+Writes results/<run>/RESULTS.md and, if matplotlib is installed, results.png.
+Each benchmark is compared on the metric the paper reports for it: test-suite
+accuracy (TS) for Spider dev / Syn / Realistic, execution accuracy (EX) elsewhere.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from benchmarks import BENCHMARKS  # noqa: E402
+from paper_numbers import BENCHMARK_ORDER, PAPER, paper_metric  # noqa: E402
+
+REFERENCE_MODEL = "GPT-4o"
+MODE_INDEX = {"greedy": 0, "majority": 1}
+MODE_LABEL = {"greedy": "greedy", "majority": "majority of 8"}
+
+# Chart colours: categorical slots 1-3 of the default palette, validated for
+# colour-blind separation (worst adjacent deltaE 9.2). Slot 3 is under 3:1 on
+# white, so the chart keeps a legend and RESULTS.md always carries the table.
+SURFACE, TEXT, TEXT_2, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
+SERIES = {"paper": "#2a78d6", "ours": "#eb6834", "ref": "#1baf7a"}
+
+
+def our_value(score: dict | None, bench: str) -> float | None:
+    if not score:
+        return None
+    return score.get(paper_metric(bench)) if paper_metric(bench) == "ts" else score.get("ex")
+
+
+def guess_paper_model(run_info: dict) -> str:
+    name = (run_info.get("model") or "").rstrip("/").split("/")[-1]
+    return name if name in PAPER else "OmniSQL-7B"
+
+
+def fmt(x: float | None) -> str:
+    return "—" if x is None else f"{x:.1f}"
+
+
+def fmt_delta(ours: float | None, paper: float | None) -> str:
+    if ours is None or paper is None:
+        return "—"
+    d = ours - paper
+    return f"{d:+.1f}"
+
+
+def build_rows(scores: dict, paper_model: str) -> list[dict]:
+    rows = []
+    for key in BENCHMARK_ORDER:
+        bench_scores = scores.get(key, {})
+        row = {"key": key, "title": BENCHMARKS[key].title, "metric": paper_metric(key).upper()}
+        for mode, i in MODE_INDEX.items():
+            s = bench_scores.get(mode)
+            row[f"ours_{mode}"] = our_value(s, key)
+            row[f"paper_{mode}"] = PAPER[paper_model][key][i]
+            row[f"ref_{mode}"] = PAPER[REFERENCE_MODEL][key][i]
+            row[f"questions_{mode}"] = s.get("questions") if s else None
+            row[f"ex_{mode}"] = s.get("ex") if s else None
+        rows.append(row)
+    return rows
+
+
+def margin(percent: float | None, questions: int | None, bench: str) -> str:
+    """95% margin of error of a sampled accuracy; '0 (all)' when the whole benchmark was used.
+
+    Normal approximation with finite-population correction: we sample n of N
+    questions without replacement, so the error shrinks to 0 as n approaches N.
+    """
+    if percent is None or not questions:
+        return "—"
+    total = BENCHMARKS[bench].size
+    if questions >= total:
+        return "0 (all)"
+    p = percent / 100
+    fpc = ((total - questions) / (total - 1)) ** 0.5
+    return f"±{196 * (p * (1 - p) / questions) ** 0.5 * fpc:.1f}"
+
+
+def average(rows: list[dict], field: str) -> float | None:
+    values = [r[field] for r in rows]
+    if any(v is None for v in values):
+        return None  # only average a complete column, like the paper
+    return sum(values) / len(values)
+
+
+def markdown(run_dir: Path, rows: list[dict], paper_model: str, info: dict) -> str:
+    backend = info.get("backend", "vllm")
+    lines = [f"# OmniSQL reproduction: `{run_dir.name}` vs. the paper ({paper_model})", ""]
+    sampled = bool(info.get("sample"))
+    if backend != "vllm" or info.get("limit"):
+        lines += [
+            "> **NOT A MODEL RESULT.** "
+            + (f"Backend `{backend}` is a wiring test. " if backend != "vllm" else "")
+            + (f"Only the first {info['limit']} questions per benchmark were used. " if info.get("limit") else "")
+            + "Do not quote these numbers.",
+            "",
+        ]
+    if sampled:
+        lines += [
+            f"> **Mini run:** {info['sample']} questions per benchmark, chosen at random (seed "
+            f"{info.get('sample_seed')}), not the full benchmarks. The ± column is the 95% margin of error "
+            "from sampling: a gap to the paper smaller than the margin is consistent with the paper. "
+            "The 9-benchmark average mixes benchmarks of very different sizes, so read it as rough.",
+            "",
+        ]
+    lines += [
+        "Accuracy in %. *Paper* = Table 4 of arXiv 2503.02240v2. *Ours* = this run, scored with the",
+        "paper's own evaluation scripts. Δ = ours − paper. TS = test-suite accuracy, EX = execution accuracy.",
+        "",
+    ]
+    for mode in MODE_INDEX:
+        if all(r[f"ours_{mode}"] is None for r in rows):
+            continue
+        moe_head, moe_rule = (" ± (95%) |", "---:|") if sampled else ("", "")
+        lines += [
+            f"## {MODE_LABEL[mode].capitalize()}",
+            "",
+            f"| Benchmark | Metric | Questions | Paper | Ours |{moe_head} Δ | {REFERENCE_MODEL} (paper) |",
+            f"|---|---|---:|---:|---:|{moe_rule}---:|---:|",
+        ]
+        for r in rows:
+            moe = f" {margin(r[f'ours_{mode}'], r[f'questions_{mode}'], r['key'])} |" if sampled else ""
+            lines.append(
+                f"| {r['title']} | {r['metric']} | {r[f'questions_{mode}'] or '—'} | {fmt(r[f'paper_{mode}'])} "
+                f"| **{fmt(r[f'ours_{mode}'])}** |{moe} {fmt_delta(r[f'ours_{mode}'], r[f'paper_{mode}'])} "
+                f"| {fmt(r[f'ref_{mode}'])} |"
+            )
+        ours_avg = average(rows, f"ours_{mode}")
+        paper_avg = PAPER[paper_model]["average"][MODE_INDEX[mode]]
+        ref_avg = PAPER[REFERENCE_MODEL]["average"][MODE_INDEX[mode]]
+        lines.append(
+            f"| **Average (9)** | | | {fmt(paper_avg)} | **{fmt(ours_avg)}** |{' |' if sampled else ''} "
+            f"{fmt_delta(ours_avg, paper_avg)} | {fmt(ref_avg)} |"
+        )
+        lines.append("")
+        ts_rows = [r for r in rows if r["metric"] == "TS" and r[f"ex_{mode}"] is not None]
+        if ts_rows:
+            lines.append(
+                "Plain execution accuracy (EX) for the TS benchmarks: "
+                + ", ".join(f"{r['title']} {r[f'ex_{mode}']:.1f}" for r in ts_rows)
+                + "."
+            )
+            lines.append("")
+
+    inference = info.get("inference", {})
+    too_long = sum(m.get("prompts_too_long", 0) for b in inference.values() for m in b.values())
+    seconds = sum(m.get("seconds", 0) for b in inference.values() for m in b.values())
+    lines += [
+        "## How this run was made",
+        "",
+        f"- Model: `{info.get('model')}` · backend `{backend}` · GPU {', '.join(info.get('gpu') or ['n/a'])}"
+        f" · dtype {info.get('dtype') or 'n/a'} · split over {info.get('tensor_parallel_size') or 'n/a'} GPU(s)",
+        f"- Software: vLLM {info.get('vllm')}, PyTorch {info.get('torch')}, Transformers {info.get('transformers')}, "
+        f"Python {info.get('python')}",
+        f"- Decoding: greedy = temperature 0; majority = {info.get('n_samples', 8)} samples at temperature "
+        f"{info.get('sampling_temperature', 0.8)}, vote by execution result (as in the paper)",
+        f"- Official code: OmniSQL repo commit `{(info.get('upstream_commit') or 'unknown')[:10]}`; prompts are the "
+        "pre-built ones the authors released",
+        f"- Generation time: {seconds / 3600:.1f} h in total",
+        f"- Prompts longer than the {info.get('max_model_len', 8192)}-token context (scored wrong): {too_long}",
+        "",
+        "Small differences from the paper (about a point) are expected: a different GPU and vLLM version",
+        "change floating-point rounding, which can flip a few greedy answers, and majority voting samples randomly.",
+        "",
+    ]
+    if info.get("dtype") == "float16":
+        lines += [
+            "This run used **float16** because the GPU has no bfloat16 (the paper used bfloat16). The authors'",
+            "own README runs OmniSQL in float16 too; it adds a little extra rounding noise.",
+            "",
+        ]
+    return "\n".join(lines)
+
+
+def chart(run_dir: Path, rows: list[dict], paper_model: str, sample: int | None = None) -> Path | None:
+    try:
+        # Notebooks (Kaggle, Colab) export MPLBACKEND pointing at their inline backend, which this
+        # project's environment does not have; matplotlib rejects it at import. We only write a PNG.
+        os.environ["MPLBACKEND"] = "Agg"
+        import matplotlib
+
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+    except Exception as exc:  # a missing or broken chart library must never cost the table
+        print(f"(chart skipped: {type(exc).__name__}: {exc})")
+        return None
+    mode = "greedy"
+    shown = [r for r in rows if r[f"ours_{mode}"] is not None]
+    if not shown:
+        return None
+
+    two_line = {"spider2_sqlite": "Spider2.0-\nSQLite", "sciencebenchmark": "Science-\nBenchmark",
+                "spider_realistic": "Spider-\nRealistic"}
+    labels = [two_line.get(r["key"], r["title"].replace(" (", "\n(")) for r in shown]
+    series = [
+        (f"Paper ({paper_model})", [r[f"paper_{mode}"] for r in shown], SERIES["paper"]),
+        ("Ours (reproduced)", [r[f"ours_{mode}"] for r in shown], SERIES["ours"]),
+        (f"{REFERENCE_MODEL} (paper)", [r[f"ref_{mode}"] for r in shown], SERIES["ref"]),
+    ]
+    width = 0.26
+    fig, ax = plt.subplots(figsize=(11, 4.8), dpi=200)
+    fig.patch.set_facecolor(SURFACE)
+    ax.set_facecolor(SURFACE)
+    for i, (name, values, color) in enumerate(series):
+        xs = [x + (i - 1) * width for x in range(len(shown))]
+        # surface-coloured edge = the 2px gap between adjacent bars
+        ax.bar(xs, values, width, label=name, color=color, edgecolor=SURFACE, linewidth=1.5, zorder=3)
+    ax.set_xticks(range(len(shown)), labels, fontsize=8.5, color=TEXT_2)
+    ax.set_ylabel("Accuracy (%)", color=TEXT_2, fontsize=9)
+    ax.set_ylim(0, 100)
+    ax.tick_params(axis="y", colors=TEXT_2, labelsize=8.5)
+    ax.tick_params(axis="x", length=0)
+    ax.grid(axis="y", color=GRID, linewidth=0.8, zorder=0)
+    for side in ("top", "right", "left"):
+        ax.spines[side].set_visible(False)
+    ax.spines["bottom"].set_color(GRID)
+    scope = f", mini run: {sample} random questions per benchmark" if sample else ""
+    ax.set_title(f"{paper_model}: paper vs. our reproduction (greedy decoding{scope})", loc="left",
+                 fontsize=11, color=TEXT, pad=26)
+    ax.legend(loc="lower left", bbox_to_anchor=(0, 1.0), ncol=3, frameon=False, fontsize=8.5,
+              labelcolor=TEXT_2, handlelength=1.2)
+    fig.tight_layout()
+    out = run_dir / "results.png"
+    fig.savefig(out, facecolor=SURFACE)
+    plt.close(fig)
+    return out
+
+
+def write_report(run_dir: Path, paper_model: str | None = None) -> Path:
+    run_dir = Path(run_dir)
+    scores = json.loads((run_dir / "scores.json").read_text()) if (run_dir / "scores.json").exists() else {}
+    info = json.loads((run_dir / "run_info.json").read_text()) if (run_dir / "run_info.json").exists() else {}
+    paper_model = paper_model or guess_paper_model(info)
+    rows = build_rows(scores, paper_model)
+    text = markdown(run_dir, rows, paper_model, info)
+    png = chart(run_dir, rows, paper_model, info.get("sample"))
+    if png:
+        text += f"\n![Paper vs. ours]({png.name})\n"
+    out = run_dir / "RESULTS.md"
+    out.write_text(text)
+    return out
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("run_dir", type=Path)
+    parser.add_argument("--paper-model", choices=sorted(PAPER))
+    args = parser.parse_args()
+    print(write_report(args.run_dir, args.paper_model))
+
+
+if __name__ == "__main__":
+    main()
