@@ -13,6 +13,17 @@ prompts, and score it with the authors' own scoring scripts.
 http://127.0.0.1:8765 (benchmark questions with OmniSQL's and Claude's answers run on the real databases,
 your own questions answered by Claude with the paper's prompt, and our synthetic data).
 
+**The real OmniSQL-7B, live, without a GPU:** the demo's "Ask your own question" tab can use OmniSQL-7B
+itself (4-bit GGUF, `hf.co/mradermacher/OmniSQL-7B-GGUF:Q4_K_M`) through Ollama on the laptop CPU, with the
+paper's prompt and greedy decoding. About 2-3 minutes per answer (4 for the first, which loads the model);
+use small databases (Spider), since the prompt must fit OmniSQL's 8,192 tokens. After a reboot, open the Big
+Boo drive once, then:
+
+```bash
+OLLAMA_MODELS="/media/muhammad-uzair/Big Boo/omnisql-store/ollama-models" nohup ollama serve >/dev/null 2>&1 &
+.venv/bin/python -I webapp/server.py      # the OmniSQL option appears when Ollama has the model
+```
+
 **No GPU?** The authors also published every SQL query their models wrote for the nine benchmarks.
 [Re-scoring those](#no-gpu-re-score-the-authors-released-predictions) with the official scorers needs only a CPU and
 checks Table 4 for all three model sizes (7B, 14B, 32B).

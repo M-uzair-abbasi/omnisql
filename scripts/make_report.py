@@ -396,9 +396,8 @@ def write_summary(run_dirs: list[Path], out: Path) -> Path:
         lines.append("| **Average (9)** | | " + " | ".join(cells) + " |")
         parts = [partial_average(rows, mode) for *_, rows in runs]
         if any(parts):
-            n = max(p[0] for p in parts if p)
-            cells = [summary_cell(p[1], p[2]) if p else "—" for p in parts]
-            lines.append(f"| **Average of the {n} scored** (paper over the same benchmarks) | | " + " | ".join(cells) + " |")
+            cells = [f"{summary_cell(p[1], p[2])} [{p[0]} scored]" if p else "—" for p in parts]
+            lines.append("| **Average of the scored benchmarks** (paper over the same ones) | | " + " | ".join(cells) + " |")
         lines.append("")
     out.write_text("\n".join(lines))
     return out

@@ -27,23 +27,23 @@ Spider dev, Spider-Syn and Spider-Realistic, EX (execution accuracy) elsewhere, 
 | Spider-Syn | TS | 69.7 → **69.7** (+0.0) | 69.0 → **69.0** (+0.0) | 69.7 → **69.7** (+0.0) |
 | Spider-Realistic | TS | 76.2 → **76.2** (+0.0) | 76.4 → **76.4** (+0.0) | 78.1 → **78.1** (+0.0) |
 | **Average (9)** | | 61.2 → — | 62.2 → — | 63.2 → — |
-| **Average of the 8 scored** (paper over the same benchmarks) | | 62.5 → **62.5** (-0.1) | 62.8 → **62.4** (-0.4) | 63.9 → **63.6** (-0.3) |
+| **Average of the scored benchmarks** (paper over the same ones) | | 62.5 → **62.5** (-0.1) [8 scored] | 62.8 → **62.4** (-0.4) [8 scored] | 63.9 → **63.6** (-0.3) [8 scored] |
 
 ## Majority of 8
 
 | Benchmark | Metric | OmniSQL-7B | OmniSQL-14B | OmniSQL-32B |
 |---|---|---:|---:|---:|
-| Spider (dev) | TS | 81.6 → **81.6** (+0.0) | 82.0 → — | 80.9 → — |
-| Spider (test) | EX | 88.9 → **88.9** (+0.0) | 88.3 → — | 89.8 → — |
+| Spider (dev) | TS | 81.6 → **81.6** (+0.0) | 82.0 → **82.0** (+0.0) | 80.9 → **80.9** (+0.0) |
+| Spider (test) | EX | 88.9 → **88.9** (+0.0) | 88.3 → **88.3** (+0.0) | 89.8 → **89.8** (+0.0) |
 | BIRD (dev) | EX | 66.1 → **65.9** (-0.2) | 65.9 → **65.8** (-0.1) | 67.0 → **65.7** (-1.3) |
-| Spider2.0-SQLite | EX | 10.4 → **8.2** (-2.2) | 13.3 → — | 13.3 → — |
+| Spider2.0-SQLite | EX | 10.4 → **8.2** (-2.2) | 13.3 → **11.8** (-1.5) | 13.3 → **10.4** (-2.9) |
 | ScienceBenchmark | EX | 55.9 → — | 56.9 → — | 58.5 → — |
 | EHRSQL | EX | 40.0 → **39.9** (-0.1) | 43.6 → **43.6** (+0.0) | 46.8 → **46.7** (-0.1) |
-| Spider-DK | EX | 77.8 → **77.8** (+0.0) | 74.8 → — | 77.6 → — |
-| Spider-Syn | TS | 69.6 → — | 72.0 → — | 72.1 → — |
-| Spider-Realistic | TS | 78.0 → — | 78.5 → — | 77.2 → — |
+| Spider-DK | EX | 77.8 → **77.8** (+0.0) | 74.8 → **74.4** (-0.4) | 77.6 → **77.8** (+0.2) |
+| Spider-Syn | TS | 69.6 → **69.6** (+0.0) | 72.0 → **72.0** (+0.0) | 72.1 → **72.1** (+0.0) |
+| Spider-Realistic | TS | 78.0 → **78.1** (+0.1) | 78.5 → **78.5** (+0.0) | 77.2 → **77.4** (+0.2) |
 | **Average (9)** | | 63.1 → — | 63.9 → — | 64.8 → — |
-| **Average of the 6 scored** (paper over the same benchmarks) | | 60.8 → **60.4** (-0.4) | 54.8 → **54.7** (-0.0) | 56.9 → **56.2** (-0.7) |
+| **Average of the scored benchmarks** (paper over the same ones) | | 64.0 → **63.7** (-0.3) [8 scored] | 64.8 → **64.6** (-0.2) [8 scored] | 65.6 → **65.1** (-0.5) [8 scored] |
 
 ## 2. Same questions: OmniSQL vs Claude
 

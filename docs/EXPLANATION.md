@@ -89,9 +89,9 @@ What they show:
 1. **The paper's numbers hold up.** Re-scoring the answers from the authors' own runs with their own
    scripts gives the published Table 4 numbers to within a few tenths of a point (for example BIRD,
    OmniSQL-7B: 63.8 vs 63.9 greedy, 65.9 vs 66.1 majority; EHRSQL 7B greedy: 34.9 vs 34.9), and Spider
-   test and Spider-DK match exactly for all three sizes. We traced the small gaps question by question on
+   dev, Spider test and Spider-Syn match exactly for all three sizes. We traced the small gaps question by question on
    EHRSQL: queries timing out on our slower 4-core laptop, and a few queries that compare against today's
-   date. Spider2.0-SQLite, whose queries are the heaviest, loses 1 to 3 of its 135 questions, consistent
+   date. Spider2.0-SQLite, whose queries are the heaviest, loses 1 to 4 of its 135 questions, consistent
    with the same timeouts (not traced one by one).
 2. **The synthesis pipeline works with Claude.** 30 web tables became 23 databases and 453 finished
    samples ($0.04 each), covering all 4 complexity levels and all 9 question styles. Claude builds bigger
@@ -131,12 +131,19 @@ The scoring scripts, prompts and filters are the authors' own and unchanged. The
 - **ScienceBenchmark** not re-scored (4 GB database).
 - **Scored once at the end.** The authors score every benchmark twice and keep the second result (a warm-up,
   so slow first reads do not time out). To finish in time, our last runs (Spider dev, Spider-Syn,
-  Spider-Realistic) were scored once; they still match the paper exactly.
+  Spider-Realistic) were scored once; they still match the paper to within 0.2 points.
 
 ## 8. Limitations of the paper worth noting
 
 - **SQLite only.** All training data and all benchmarks use the SQLite dialect. The authors say so
   themselves; performance on PostgreSQL or MySQL is untested.
+- **Synthetic databases hold only two rows per table.** By design: the model writes the schema with "two
+  example data rows" per table, and the builder inserts just those (in our run: 461 of 481 tables have 2
+  rows, 19 are empty because the builder silently skips rows whose values do not match the columns). That
+  is enough to teach schema-to-SQL translation, but it weakens the execution-based checks: on two rows,
+  many different queries (right and wrong) return the same result, often an empty one, so the "same
+  result" vote over chain-of-thought answers cannot always tell a correct query from a wrong one. Filling
+  the tables with more generated rows would make those checks meaningful; that is a natural extension.
 - **The training data is not perfect.** 86% of sampled examples were fully correct, so about one in seven
   teaches the model something slightly wrong.
 - **One model, one step.** OmniSQL is compared only as a single model answering in one go. Multi-step

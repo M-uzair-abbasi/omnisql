@@ -8,6 +8,15 @@
       "questions": 1034,
       "scorer": "upstream spider (greedy_search)",
       "seconds": 108.3
+    },
+    "majority": {
+      "benchmark": "spider_dev",
+      "mode": "majority",
+      "ex": 87.2,
+      "ts": 80.9,
+      "questions": 1034,
+      "scorer": "upstream spider (major_voting)",
+      "seconds": 192.7
     }
   },
   "spider_test": {
@@ -19,6 +28,15 @@
       "questions": 2147,
       "scorer": "upstream spider (greedy_search)",
       "seconds": 83.2
+    },
+    "majority": {
+      "benchmark": "spider_test",
+      "mode": "majority",
+      "ex": 89.8,
+      "ts": null,
+      "questions": 2147,
+      "scorer": "upstream spider (major_voting)",
+      "seconds": 89.2
     }
   },
   "bird_dev": {
@@ -50,6 +68,15 @@
       "questions": 135,
       "scorer": "upstream spider2.0 (greedy_search)",
       "seconds": 96.6
+    },
+    "majority": {
+      "benchmark": "spider2_sqlite",
+      "mode": "majority",
+      "ex": 10.37,
+      "ts": null,
+      "questions": 135,
+      "scorer": "upstream spider2.0 (major_voting)",
+      "seconds": 180.3
     }
   },
   "ehrsql": {
@@ -81,6 +108,15 @@
       "questions": 535,
       "scorer": "upstream spider (greedy_search)",
       "seconds": 72.2
+    },
+    "majority": {
+      "benchmark": "spider_dk",
+      "mode": "majority",
+      "ex": 77.8,
+      "ts": null,
+      "questions": 535,
+      "scorer": "upstream spider (major_voting)",
+      "seconds": 60.9
     }
   },
   "spider_syn": {
@@ -92,6 +128,15 @@
       "questions": 1034,
       "scorer": "upstream spider (greedy_search)",
       "seconds": 125.1
+    },
+    "majority": {
+      "benchmark": "spider_syn",
+      "mode": "majority",
+      "ex": 79.9,
+      "ts": 72.1,
+      "questions": 1034,
+      "scorer": "upstream spider (major_voting)",
+      "seconds": 130.5
     }
   },
   "spider_realistic": {
@@ -103,6 +148,15 @@
       "questions": 508,
       "scorer": "upstream spider (greedy_search)",
       "seconds": 49.2
+    },
+    "majority": {
+      "benchmark": "spider_realistic",
+      "mode": "majority",
+      "ex": 84.3,
+      "ts": 77.4,
+      "questions": 508,
+      "scorer": "upstream spider (major_voting)",
+      "seconds": 69.1
     }
   }
 }

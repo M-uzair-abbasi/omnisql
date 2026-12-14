@@ -1,0 +1,9 @@
+{
+  "benchmark": "spider_syn",
+  "mode": "majority",
+  "ex": 78.7,
+  "ts": 72.0,
+  "questions": 1034,
+  "scorer": "upstream spider (major_voting)",
+  "seconds": 122.4
+}

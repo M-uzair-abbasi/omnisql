@@ -128,6 +128,15 @@
       "questions": 1034,
       "scorer": "upstream spider (greedy_search)",
       "seconds": 95.7
+    },
+    "majority": {
+      "benchmark": "spider_syn",
+      "mode": "majority",
+      "ex": 77.6,
+      "ts": 69.6,
+      "questions": 1034,
+      "scorer": "upstream spider (major_voting)",
+      "seconds": 398.7
     }
   },
   "spider_realistic": {
@@ -139,6 +148,15 @@
       "questions": 508,
       "scorer": "upstream spider (greedy_search)",
       "seconds": 55.1
+    },
+    "majority": {
+      "benchmark": "spider_realistic",
+      "mode": "majority",
+      "ex": 83.7,
+      "ts": 78.1,
+      "questions": 508,
+      "scorer": "upstream spider (major_voting)",
+      "seconds": 82.7
     }
   }
 }

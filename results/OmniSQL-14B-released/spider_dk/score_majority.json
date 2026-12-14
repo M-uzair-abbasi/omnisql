@@ -1,0 +1,9 @@
+{
+  "benchmark": "spider_dk",
+  "mode": "majority",
+  "ex": 74.4,
+  "ts": null,
+  "questions": 535,
+  "scorer": "upstream spider (major_voting)",
+  "seconds": 126.9
+}

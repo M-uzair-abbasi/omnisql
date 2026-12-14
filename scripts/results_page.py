@@ -234,10 +234,10 @@ def main(out: Path) -> None:
         '<div class="card"><b>Beyond the paper</b><span>Claude Haiku 5.5 and Sonnet 5.5 against OmniSQL on the same questions</span></div>'
         "</div></header>",
         "<section><h2>1. The paper's main results hold up</h2><p>The answers OmniSQL-7B, 14B and 32B gave in the authors' own "
-        "runs (they published all of them), scored again on our laptop. A grey difference is within half a point; most "
-        "benchmarks match exactly. On EHRSQL we traced every gap question by question: queries that ran past the "
+        "runs (they published all of them), scored again on our laptop. A grey difference is within half a point; 27 of 48 "
+        "cells match exactly. On EHRSQL we traced every gap question by question: queries that ran past the "
         "scorer's 10-second limit on our slower 4-core laptop. Spider2.0-SQLite has the heaviest queries and loses 1 to "
-        "3 of its 135 questions, consistent with the same timeouts (not traced one by one). A dash means not scored yet.</p>",
+        "4 of its 135 questions, consistent with the same timeouts (not traced one by one). A dash means not scored yet.</p>",
         table4(), "</section>",
         "<section><h2>2. OmniSQL vs Claude on the same questions</h2><p>100 random questions per benchmark, the same ones for "
         "every model, the same prompt OmniSQL was given, the same scoring. The small grey number is the 95% margin of error "
@@ -258,7 +258,7 @@ def main(out: Path) -> None:
         "<li>ScienceBenchmark is not re-scored.</li>"
         "<li>The authors score every benchmark twice and keep the second result (so slow first reads do not time out). "
         "To finish in time, our last runs (Spider dev, Spider-Syn and Spider-Realistic) were scored once; they still match "
-        "the paper exactly.</li></ul>"
+        "the paper to within 0.2 points.</li></ul>"
         "<p>Code, data and every intermediate file: the project repository (<code>README.md</code>, "
         "<code>RESULTS_OVERVIEW.md</code>, <code>docs/EXPLANATION.md</code>).</p></section></div>",
     ]

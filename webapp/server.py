@@ -161,7 +161,9 @@ def ollama_answer(prompt: str) -> str:
     """The real OmniSQL-7B: the paper's chat format and greedy decoding (temperature 0), as in its infer.py."""
     import urllib.request
 
+    # keep_alive: stay in memory for an hour, so only the first question of a demo waits for loading
     body = json.dumps({"model": OMNISQL_LOCAL, "messages": [{"role": "user", "content": prompt}], "stream": False,
+                       "keep_alive": "60m",
                        "options": {"temperature": 0, "num_ctx": 8192, "num_predict": 2048}}).encode()
     req = urllib.request.Request(f"{OLLAMA}/api/chat", data=body, headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=900) as r:

@@ -27,17 +27,19 @@ Plain execution accuracy (EX) for the TS benchmarks: Spider (dev) 86.2, Spider-S
 
 | Benchmark | Metric | Questions | Paper | Ours | Δ | GPT-4o (paper) |
 |---|---|---:|---:|---:|---:|---:|
-| Spider (dev) | TS | — | 81.6 | **—** | — | 70.7 |
+| Spider (dev) | TS | 1034 | 81.6 | **81.6** | +0.0 | 70.7 |
 | Spider (test) | EX | 2147 | 88.9 | **88.9** | +0.0 | 84.9 |
 | BIRD (dev) | EX | 1534 | 66.1 | **65.9** | -0.2 | 64.0 |
 | Spider2.0-SQLite | EX | 135 | 10.4 | **8.2** | -2.2 | 15.6 |
 | ScienceBenchmark | EX | — | 55.9 | **—** | — | 56.2 |
 | EHRSQL | EX | 1008 | 40.0 | **39.9** | -0.1 | 45.5 |
 | Spider-DK | EX | 535 | 77.8 | **77.8** | +0.0 | 73.5 |
-| Spider-Syn | TS | — | 69.6 | **—** | — | 62.3 |
-| Spider-Realistic | TS | — | 78.0 | **—** | — | 66.7 |
+| Spider-Syn | TS | 1034 | 69.6 | **69.6** | +0.0 | 62.3 |
+| Spider-Realistic | TS | 508 | 78.0 | **78.1** | +0.1 | 66.7 |
 | **Average (9)** | | | 63.1 | **—** | — | 59.9 |
-| **Average of the 5 scored** | | | 56.6 | **56.1** | -0.5 | 56.7 |
+| **Average of the 8 scored** | | | 64.0 | **63.7** | -0.3 | 60.4 |
+
+Plain execution accuracy (EX) for the TS benchmarks: Spider (dev) 86.9, Spider-Syn 77.6, Spider-Realistic 83.7.
 
 ## How this run was made
 

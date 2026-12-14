@@ -8942,3 +8942,18 @@ len(execution_results): 8272
 /tmp/tmp56wi62ku.txt
 Execution accuracy:
 python3 -u test_suite_sql_eval/evaluation.py --gold /home/muhammad-uzair/omnisql/upstream/OmniSQL/train_and_evaluate/data/Spider-Syn/spider_syn_gold.sql --pred /tmp/tmp56wi62ku.txt --db /home/muhammad-uzair/omnisql/upstream/OmniSQL/train_and_evaluate/data/spider/database --etype exec
+
+                     easy                 medium               hard                 extra                all                 
+count                248                  440                  177                  169                  1034                
+=====================   EXECUTION ACCURACY     =====================
+execution            0.871                0.820                0.746                0.550                0.776               
+
+ex_acc: 0.776
+Test suit execution accuracy:
+
+                     easy                 medium               hard                 extra                all                 
+count                248                  440                  177                  169                  1034                
+=====================   EXECUTION ACCURACY     =====================
+execution            0.819                0.734                0.684                0.432                0.696               
+
+ts_acc: 0.696
