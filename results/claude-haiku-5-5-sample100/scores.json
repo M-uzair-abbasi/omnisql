@@ -1,0 +1,90 @@
+{
+  "spider_dev": {
+    "greedy": {
+      "benchmark": "spider_dev",
+      "mode": "greedy",
+      "ex": 83.0,
+      "ts": 76.0,
+      "questions": 100,
+      "scorer": "upstream spider (greedy_search)",
+      "seconds": 30.3
+    }
+  },
+  "spider_test": {
+    "greedy": {
+      "benchmark": "spider_test",
+      "mode": "greedy",
+      "ex": 88.0,
+      "ts": null,
+      "questions": 100,
+      "scorer": "upstream spider (greedy_search)",
+      "seconds": 38.1
+    }
+  },
+  "bird_dev": {
+    "greedy": {
+      "benchmark": "bird_dev",
+      "mode": "greedy",
+      "ex": 66.0,
+      "ts": null,
+      "questions": 100,
+      "scorer": "upstream bird (greedy_search)",
+      "seconds": 22.9
+    }
+  },
+  "spider2_sqlite": {
+    "greedy": {
+      "benchmark": "spider2_sqlite",
+      "mode": "greedy",
+      "ex": 23.0,
+      "ts": null,
+      "questions": 100,
+      "scorer": "upstream spider2.0 (greedy_search)",
+      "seconds": 175.3
+    }
+  },
+  "ehrsql": {
+    "greedy": {
+      "benchmark": "ehrsql",
+      "mode": "greedy",
+      "ex": 51.0,
+      "ts": null,
+      "questions": 100,
+      "scorer": "upstream bird (greedy_search)",
+      "seconds": 21.7
+    }
+  },
+  "spider_dk": {
+    "greedy": {
+      "benchmark": "spider_dk",
+      "mode": "greedy",
+      "ex": 71.0,
+      "ts": null,
+      "questions": 100,
+      "scorer": "upstream spider (greedy_search)",
+      "seconds": 46.6
+    }
+  },
+  "spider_syn": {
+    "greedy": {
+      "benchmark": "spider_syn",
+      "mode": "greedy",
+      "ex": 78.0,
+      "ts": 64.0,
+      "questions": 100,
+      "scorer": "upstream spider (greedy_search)",
+      "seconds": 39.0
+    }
+  },
+  "spider_realistic": {
+    "greedy": {
+      "benchmark": "spider_realistic",
+      "mode": "greedy",
+      "ex": 79.0,
+      "ts": 60.0,
+      "questions": 100,
+      "scorer": "upstream spider (greedy_search)",
+      "seconds": 20.5
+    }
+  }
+}

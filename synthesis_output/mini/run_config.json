@@ -1,0 +1,17 @@
+{
+  "started_at": "2026-12-14T09:25:34+00:00",
+  "backend": "claude",
+  "models": {
+    "db": "claude-sonnet-5-5",
+    "sql": "claude-haiku-5-5",
+    "question": "claude-haiku-5-5",
+    "cot": "claude-haiku-5-5"
+  },
+  "tables": 30,
+  "sqls_per_db": 20,
+  "samples": 8,
+  "seed": 42,
+  "budget_usd": 20.0,
+  "python": "3.12.3",
+  "upstream_commit": "a66d732010c89fac4353488d1c59e0b06f92b742"
+}

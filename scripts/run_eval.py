@@ -55,7 +55,7 @@ def run_name(args) -> str:
     if args.run_name:
         return args.run_name
     name = args.model.rstrip("/").split("/")[-1]
-    if args.backend != "vllm":
+    if args.backend not in ("vllm", "claude"):  # (a Claude model's name already says what it is)
         name += f"-{args.backend}"  # a mock run can never be mistaken for the model
     if args.limit:
         name += f"-limit{args.limit}"
@@ -195,9 +195,13 @@ def environment_info(args) -> dict:
     }
 
 
-def make_generator(args):
-    from omnisql_infer import MockGenerator, VLLMGenerator
+def make_generator(args, run_dir: Path):
+    from omnisql_infer import ClaudeGenerator, MockGenerator, VLLMGenerator
 
+    if args.backend == "claude":
+        if not args.model.startswith("claude-"):
+            raise SystemExit("--backend claude needs --model claude-haiku-5-5, claude-sonnet-5-5 or claude-opus-5-5")
+        return ClaudeGenerator(args.model, run_dir / "llm_cache", args.budget, args.workers)
     if args.backend == "vllm":
         return VLLMGenerator(
             args.model,
@@ -234,7 +238,7 @@ def run_infer(args, benches: list[Benchmark], run_dir: Path) -> None:
                 continue
             if generator is None:
                 print(f"loading {args.model} ({args.backend}) ...", flush=True)
-                generator = make_generator(args)
+                generator = make_generator(args, run_dir)
                 info["dtype"] = getattr(generator, "dtype", None)
                 info["tensor_parallel_size"] = getattr(generator, "tensor_parallel_size", None)
             print(f"[run ] {bench.key:17} {mode:8} {len(items)} questions x {settings['n']}", flush=True)
@@ -374,7 +378,10 @@ def main() -> None:
     parser.add_argument("--sample", type=int,
                         help="mini run: N random questions per benchmark (fixed seed, fair and repeatable)")
     parser.add_argument("--sample-seed", type=int, default=42)
-    parser.add_argument("--backend", default="vllm", choices=["vllm", "mock-gold", "mock-empty"])
+    parser.add_argument("--backend", default="vllm", choices=["vllm", "claude", "mock-gold", "mock-empty"],
+                        help="claude = a Claude model answers the same prompts (comparison, needs .env)")
+    parser.add_argument("--budget", type=float, default=10.0, help="claude only: stop before spending more (USD)")
+    parser.add_argument("--workers", type=int, default=8, help="claude only: requests in flight at once")
     parser.add_argument("--run-name", help="results/<run-name>; default derives from model/backend/limit")
     parser.add_argument("--gpu-mem", type=float, default=0.90, help="vLLM gpu_memory_utilization")
     parser.add_argument("--tp", type=int, default=0,
@@ -404,7 +411,12 @@ def main() -> None:
     print(f"results -> {run_dir}")
 
     if args.command in ("all", "infer"):
-        run_infer(args, benches, run_dir)
+        try:
+            run_infer(args, benches, run_dir)
+        except RuntimeError as e:  # Claude: budget reached or key refused; finished work is saved
+            if type(e).__name__ not in ("BudgetExceeded", "FatalAPIError"):
+                raise
+            print(f"\nSTOPPED: {e}\nScoring what is finished; rerun the same command to continue.")
     if args.command in ("all", "score"):
         run_score(args, benches, run_dir)
         from make_report import write_report

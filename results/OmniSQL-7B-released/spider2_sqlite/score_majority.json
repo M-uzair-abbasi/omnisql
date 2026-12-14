@@ -1,0 +1,9 @@
+{
+  "benchmark": "spider2_sqlite",
+  "mode": "majority",
+  "ex": 8.15,
+  "ts": null,
+  "questions": 135,
+  "scorer": "upstream spider2.0 (major_voting)",
+  "seconds": 221.3
+}

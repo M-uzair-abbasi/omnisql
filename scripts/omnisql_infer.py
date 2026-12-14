@@ -150,6 +150,35 @@ class VLLMGenerator:
         return replies, stats
 
 
+class ClaudeGenerator:
+    """Claude answering the same benchmark prompts: a comparison run, not OmniSQL.
+
+    Each benchmark item's own prompt (input_seq, the text OmniSQL was given) goes to Claude as the user
+    message; the answer's last ```sql block is the prediction, as for OmniSQL. Claude has no temperature
+    setting, so "greedy" here is one answer at Claude's default sampling, and majority voting uses 8 of them.
+    Replies are cached in results/<run>/llm_cache and spending stops at the budget (synthesis/claude_llm.py).
+    """
+
+    def __init__(self, model: str, cache_dir, budget_usd: float, workers: int = 8) -> None:
+        import sys
+        from pathlib import Path
+
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "synthesis"))
+        from claude_llm import ClaudeLLM
+        from pipeline import load_env_file
+
+        load_env_file()
+        self.llm = ClaudeLLM(Path(cache_dir), budget_usd, workers)
+        self.model = model
+        self.dtype = None
+        self.tensor_parallel_size = None
+
+    def generate(self, items: list[dict], n: int, temperature: float) -> tuple[list[list[str]], GenerationStats]:
+        step = "greedy" if n == 1 else f"sampling{n}"
+        replies = self.llm.generate(step, [item["input_seq"] for item in items], self.model, n=n, max_tokens=8000)
+        return [[r or "" for r in rs] for rs in replies], GenerationStats(prompts=len(items))
+
+
 class MockGenerator:
     """Wiring tests only. NEVER a model result: run names carry the mock's name.
 

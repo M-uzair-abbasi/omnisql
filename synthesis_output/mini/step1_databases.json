@@ -1,0 +1,338 @@
+[
+  {
+    "db_id": null,
+    "domain": "Health Research Media Curation and Annotation (COVID-19 Voice/Video Recording Collection)",
+    "web_table_index": 212,
+    "built": false,
+    "initial": [
+      16,
+      142
+    ],
+    "enhanced": [
+      43,
+      500
+    ]
+  },
+  {
+    "db_id": "urban_tree_inventory_and_arboriculture_management",
+    "domain": "Urban Tree Inventory and Arboriculture Management",
+    "web_table_index": 819,
+    "built": true,
+    "initial": [
+      6,
+      84
+    ],
+    "enhanced": [
+      22,
+      300
+    ]
+  },
+  {
+    "db_id": "epidemiological_modeling_and_climate_driven_vector_borne_disease__malaria__",
+    "domain": "Epidemiological Modeling and Climate-Driven Vector-Borne Disease (Malaria) Surveillance",
+    "web_table_index": 976,
+    "built": true,
+    "initial": [
+      4,
+      80
+    ],
+    "enhanced": [
+      18,
+      309
+    ]
+  },
+  {
+    "db_id": "amusement_park_attraction_management",
+    "domain": "Amusement Park Attraction Management",
+    "web_table_index": 1041,
+    "built": true,
+    "initial": [
+      6,
+      111
+    ],
+    "enhanced": [
+      21,
+      353
+    ]
+  },
+  {
+    "db_id": "infectious_disease_surveillance_and_epidemiological_reporting",
+    "domain": "Infectious Disease Surveillance and Epidemiological Reporting",
+    "web_table_index": 2848,
+    "built": true,
+    "initial": [
+      6,
+      69
+    ],
+    "enhanced": [
+      14,
+      260
+    ]
+  },
+  {
+    "db_id": "multiplayer_online_battle_arena__moba__game_hero_data_management_and_analyt",
+    "domain": "Multiplayer Online Battle Arena (MOBA) Game Hero Data Management and Analytics (Dota 2 hero attributes)",
+    "web_table_index": 3358,
+    "built": true,
+    "initial": [
+      19,
+      237
+    ],
+    "enhanced": [
+      26,
+      546
+    ]
+  },
+  {
+    "db_id": "video_based_object_tracking_and_spatial_annotation__computer_vision_frame_a",
+    "domain": "Video-Based Object Tracking and Spatial Annotation (Computer Vision Frame Annotation)",
+    "web_table_index": 3648,
+    "built": true,
+    "initial": [
+      7,
+      112
+    ],
+    "enhanced": [
+      26,
+      450
+    ]
+  },
+  {
+    "db_id": "professional_basketball_league_game_data_and_analytics",
+    "domain": "Professional Basketball League Game Data and Analytics",
+    "web_table_index": 4572,
+    "built": true,
+    "initial": [
+      10,
+      129
+    ],
+    "enhanced": [
+      28,
+      416
+    ]
+  },
+  {
+    "db_id": "cricket_match_records_and_tournament_analytics__indian_premier_league_",
+    "domain": "Cricket Match Records and Tournament Analytics (Indian Premier League)",
+    "web_table_index": 5231,
+    "built": true,
+    "initial": [
+      1,
+      33
+    ],
+    "enhanced": [
+      14,
+      203
+    ]
+  },
+  {
+    "db_id": "automotive_vehicle_specifications,_pricing_and_market_popularity",
+    "domain": "Automotive Vehicle Specifications, Pricing and Market Popularity",
+    "web_table_index": 6515,
+    "built": true,
+    "initial": [
+      8,
+      69
+    ],
+    "enhanced": [
+      20,
+      239
+    ]
+  },
+  {
+    "db_id": "software_defect_prediction_and_machine_learning_model_evaluation",
+    "domain": "Software Defect Prediction and Machine Learning Model Evaluation",
+    "web_table_index": 7164,
+    "built": true,
+    "initial": [
+      13,
+      188
+    ],
+    "enhanced": [
+      29,
+      435
+    ]
+  },
+  {
+    "db_id": "customer_contact_and_data_dictionary_management",
+    "domain": "Customer Contact and Data Dictionary Management",
+    "web_table_index": 9012,
+    "built": true,
+    "initial": [
+      4,
+      66
+    ],
+    "enhanced": [
+      11,
+      229
+    ]
+  },
+  {
+    "db_id": "website_privacy_disclosure_compliance_and_data_collection_practices",
+    "domain": "Website Privacy Disclosure Compliance and Data Collection Practices",
+    "web_table_index": 9115,
+    "built": true,
+    "initial": [
+      10,
+      131
+    ],
+    "enhanced": [
+      30,
+      392
+    ]
+  },
+  {
+    "db_id": "retail_product_catalog_and_merchandise_management",
+    "domain": "Retail Product Catalog and Merchandise Management",
+    "web_table_index": 13746,
+    "built": true,
+    "initial": [
+      12,
+      134
+    ],
+    "enhanced": [
+      29,
+      410
+    ]
+  },
+  {
+    "db_id": "urban_traffic_collision_monitoring_and_public_safety_analytics",
+    "domain": "Urban Traffic Collision Monitoring and Public Safety Analytics",
+    "web_table_index": 13825,
+    "built": true,
+    "initial": [
+      5,
+      91
+    ],
+    "enhanced": [
+      12,
+      308
+    ]
+  },
+  {
+    "db_id": "global_electoral_statistics_and_voter_turnout_analysis",
+    "domain": "Global Electoral Statistics and Voter Turnout Analysis",
+    "web_table_index": 13848,
+    "built": true,
+    "initial": [
+      3,
+      88
+    ],
+    "enhanced": [
+      16,
+      311
+    ]
+  },
+  {
+    "db_id": "library_catalog_and_book_inventory_management",
+    "domain": "Library Catalog and Book Inventory Management",
+    "web_table_index": 14719,
+    "built": true,
+    "initial": [
+      13,
+      119
+    ],
+    "enhanced": [
+      27,
+      367
+    ]
+  },
+  {
+    "db_id": "speech_corpus_collection_and_audio_recording_management",
+    "domain": "Speech Corpus Collection and Audio Recording Management",
+    "web_table_index": 16559,
+    "built": true,
+    "initial": [
+      7,
+      107
+    ],
+    "enhanced": [
+      12,
+      270
+    ]
+  },
+  {
+    "db_id": "neutron_scattering_data_reduction_and_workflow_algorithm_management",
+    "domain": "Neutron Scattering Data Reduction and Workflow Algorithm Management",
+    "web_table_index": 17856,
+    "built": true,
+    "initial": [
+      16,
+      178
+    ],
+    "enhanced": [
+      16,
+      329
+    ]
+  },
+  {
+    "db_id": "geopolitical_and_demographic_country_reference_data",
+    "domain": "Geopolitical and Demographic Country Reference Data",
+    "web_table_index": 17870,
+    "built": true,
+    "initial": [
+      10,
+      88
+    ],
+    "enhanced": [
+      31,
+      369
+    ]
+  },
+  {
+    "db_id": "robotic_sensor_telemetry_and_gripper_attachment_monitoring",
+    "domain": "Robotic Sensor Telemetry and Gripper Attachment Monitoring",
+    "web_table_index": 18390,
+    "built": true,
+    "initial": [
+      8,
+      81
+    ],
+    "enhanced": [
+      16,
+      259
+    ]
+  },
+  {
+    "db_id": "fantasy_football__premier_league__player_performance_and_gameweek_analytics",
+    "domain": "Fantasy Football (Premier League) Player Performance and Gameweek Analytics",
+    "web_table_index": 19309,
+    "built": true,
+    "initial": [
+      7,
+      89
+    ],
+    "enhanced": [
+      24,
+      390
+    ]
+  },
+  {
+    "db_id": "monster_attack_simulation_and_city_defense_management",
+    "domain": "Monster Attack Simulation and City Defense Management",
+    "web_table_index": 19349,
+    "built": true,
+    "initial": [
+      5,
+      132
+    ],
+    "enhanced": [
+      15,
+      343
+    ]
+  },
+  {
+    "db_id": "social_media_discussion_forum_and_community_content_analytics",
+    "domain": "Social Media Discussion Forum and Community Content Analytics",
+    "web_table_index": 19726,
+    "built": true,
+    "initial": [
+      11,
+      116
+    ],
+    "enhanced": [
+      25,
+      458
+    ]
+  }
+]

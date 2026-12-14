@@ -1,0 +1,81 @@
+{
+  "backend": "authors-released",
+  "predictions_source": "https://drive.google.com/file/d/1Mj6uNQxg-eghNK3-u7Zr0Z7iVuQKSgmz/view",
+  "predictions_zip": "OmniSQL_eval_results.zip",
+  "predictions_zip_sha256": "4319fb3534debf020c6930ff4f7c50a21269cd43f6f0daaa9310a720cb173cd2",
+  "limit": null,
+  "sample": 100,
+  "n_samples": 8,
+  "sampling_temperature": 0.8,
+  "scored_on_cpu": "Intel(R) Core(TM) i7-7500U CPU @ 2.70GHz",
+  "python": "3.12.3",
+  "sqlite": "3.45.1",
+  "upstream_commit": "a66d732010c89fac4353488d1c59e0b06f92b742",
+  "model": "seeklhy/OmniSQL-7B",
+  "sample_seed": 42,
+  "imported": {
+    "spider_dev": {
+      "greedy": {
+        "file": "OmniSQL_eval_results/OmniSQL-7B_dev_spider/greedy_search_.json",
+        "questions": 100,
+        "check": "same prompts in the same order as our prompt file"
+      }
+    },
+    "spider_test": {
+      "greedy": {
+        "file": "OmniSQL_eval_results/OmniSQL-7B_test_spider/greedy_search_.json",
+        "questions": 100,
+        "check": "same prompts in the same order as our prompt file"
+      }
+    },
+    "bird_dev": {
+      "greedy": {
+        "file": "OmniSQL_eval_results/OmniSQL-7B_dev_bird/greedy_search_.json",
+        "questions": 100,
+        "check": "same prompts in the same order as our prompt file"
+      }
+    },
+    "sciencebenchmark": {
+      "greedy": {
+        "file": "OmniSQL_eval_results/OmniSQL-7B_dev_sciencebenchmark/greedy_search_.json",
+        "questions": 100,
+        "check": "same prompts in the same order as our prompt file"
+      }
+    },
+    "ehrsql": {
+      "greedy": {
+        "file": "OmniSQL_eval_results/OmniSQL-7B_dev_ehrsql/greedy_search_.json",
+        "questions": 100,
+        "check": "same prompts in the same order as our prompt file"
+      }
+    },
+    "spider_dk": {
+      "greedy": {
+        "file": "OmniSQL_eval_results/OmniSQL-7B_dev_spider_dk/greedy_search_.json",
+        "questions": 100,
+        "check": "same prompts in the same order as our prompt file"
+      }
+    },
+    "spider_syn": {
+      "greedy": {
+        "file": "OmniSQL_eval_results/OmniSQL-7B_dev_spider_syn/greedy_search_.json",
+        "questions": 100,
+        "check": "same prompts in the same order as our prompt file"
+      }
+    },
+    "spider_realistic": {
+      "greedy": {
+        "file": "OmniSQL_eval_results/OmniSQL-7B_dev_spider_realistic/greedy_search_.json",
+        "questions": 100,
+        "check": "same prompts in the same order as our prompt file"
+      }
+    },
+    "spider2_sqlite": {
+      "greedy": {
+        "file": "OmniSQL_eval_results/OmniSQL-7B_test_spider2_sqlite/greedy_search_.json",
+        "questions": 100,
+        "check": "same prompts in the same order as our prompt file"
+      }
+    }
+  }
+}

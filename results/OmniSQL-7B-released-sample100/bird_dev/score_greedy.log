@@ -1,0 +1,1310 @@
+Done: 0 0
+Done: 6 0
+Done: 12 1
+Done: 3 1
+Done: 1 1
+Done: 23 0
+Done: 16 0
+Done: 26 0
+Done: 25 1
+Done: 22 1
+Done: 2 1
+Done: 30 1
+Done: 9 1
+Done: 31 0
+Done: 18 1
+Done: 11 1
+Done: 17 0
+Done: 20 0
+Done: 4 1
+Done: 21 1
+Done: 39 1
+Done: 19 0
+Done: 41 1
+Done: 42 1
+Done: 32 1
+Done: 44 0
+Done: 28 1
+Done: 27 1
+Done: 37 1
+Done: 24 0
+Done: 49 0
+Done: 5 0
+Done: 43 1
+Done: 52 0
+Done: 53 1
+Done: 51 0
+Done: 55 1
+Done: 56 1
+Done: 57 1
+Done: 58 1
+Done: 47 1
+Done: 60 0
+Done: 59 1
+Done: 62 1
+Done: 34 0
+Done: 46 1
+Done: 61 1
+Done: 63 0
+Done: 64 1
+Done: 65 1
+Done: 40 1
+Done: 70 0
+Done: 69 0
+Done: 54 1
+Done: 67 0
+Done: 68 0
+Done: 72 1
+Done: 74 1
+Done: 36 1
+Done: 78 0
+Done: 66 0
+Done: 15 0
+Done: 81 1
+Done: 82 1
+Done: 83 0
+Done: 84 1
+Done: 85 1
+Done: 86 1
+Done: 87 1
+Done: 88 1
+Done: 89 1
+Done: 90 1
+Done: 91 1
+Done: 92 1
+Done: 93 1
+Done: 94 1
+Done: 95 1
+Done: 79 1
+Done: 97 1
+Done: 33 1
+Done: 99 1
+Done: 29 0
+Done: 77 1
+Done: 35 1
+Done: 75 0
+Done: 96 0
+Done: 73 0
+Done: 76 1
+Done: 38 1
+Done: 71 0
+Done: 80 0
+Done: 98 0
+Done: 50 1
+Done: 48 1
+Done: 8 0
+Done: 7 0
+Done: 45 0
+Done: 13 1
+Done: 10 0
+Done: 14 0
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+question: Please list the lowest three eligible free rates for students aged 5-17 in continuation schools.
+GT: SELECT `Free Meal Count (Ages 5-17)` / `Enrollment (Ages 5-17)` FROM frpm WHERE `Educational Option Type` = 'Continuation School' AND `Free Meal Count (Ages 5-17)` / `Enrollment (Ages 5-17)` IS NOT NULL ORDER BY `Free Meal Count (Ages 5-17)` / `Enrollment (Ages 5-17)` ASC LIMIT 3
+Pred: SELECT 
+    frpm.`Free Meal Count (Ages 5-17)`, 
+    frpm.`Enrollment (Ages 5-17)`, 
+    (frpm.`Free Meal Count (Ages 5-17)` * 1.0 / frpm.`Enrollment (Ages 5-17)`) AS EligibleFreeRate
+FROM 
+    frpm
+INNER JOIN 
+    schools 
+ON 
+    frpm.CDSCode = schools.CDSCode
+WHERE 
+    schools.`Educational Option Type` = 'Continuation School'
+ORDER BY 
+    EligibleFreeRate ASC
+LIMIT 3;
+------------------------------
+question: List out the account numbers of clients who are youngest and have highest average salary?
+GT: SELECT T1.account_id  FROM account AS T1 INNER JOIN disp AS T2 ON T1.account_id = T2.account_id INNER JOIN client AS T3 ON T2.client_id = T3.client_id INNER JOIN district AS T4 on T4.district_id = T1.district_id WHERE T2.client_id = ( SELECT client_id FROM client ORDER BY birth_date DESC LIMIT 1) GROUP BY T4.A11, T1.account_id
+Pred: SELECT A.account_id
+FROM client AS C
+INNER JOIN district AS D ON C.district_id = D.district_id
+INNER JOIN account AS A ON C.district_id = A.district_id
+ORDER BY C.birth_date DESC, D.A11 DESC
+LIMIT 1;
+------------------------------
+question: Among the accounts who have approved loan date in 1997, list out the accounts that have the lowest approved amount and choose weekly issuance statement.
+GT: SELECT T2.account_id FROM loan AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id WHERE STRFTIME('%Y', T1.date) = '1997' AND T2.frequency = 'POPLATEK TYDNE' ORDER BY T1.amount LIMIT 1
+Pred: SELECT A.account_id
+FROM loan AS L
+INNER JOIN account AS A ON L.account_id = A.account_id
+WHERE L.date LIKE '1997%'
+  AND L.status = 'A'
+  AND A.frequency = 'POPLATEK TYDNE'
+  AND L.amount = (
+    SELECT MIN(amount)
+    FROM loan
+    WHERE date LIKE '1997%'
+      AND status = 'A'
+  );
+------------------------------
+question: State different accounts who have account opening date before 1997 and own an amount of money greater than 3000USD
+GT: SELECT DISTINCT T2.account_id FROM trans AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id WHERE STRFTIME('%Y', T2.date) < '1997' AND T1.amount > 3000
+Pred: SELECT DISTINCT T1.account_id
+FROM account AS T1
+INNER JOIN trans AS T2 ON T1.account_id = T2.account_id
+WHERE T1.date < '1997-01-01' AND T2.balance > 3000;
+------------------------------
+question: From Year 1995 to 2000, who are the accounts holders from 'east Bohemia'. State the account ID the frequency of statement issuance.
+GT: SELECT T1.account_id, T1.frequency FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T2.A3 = 'east Bohemia' AND STRFTIME('%Y', T1.date) BETWEEN '1995' AND '2000'
+Pred: SELECT DISTINCT 
+    account.account_id, 
+    account.frequency
+FROM 
+    account
+INNER JOIN 
+    district 
+ON 
+    account.district_id = district.district_id
+INNER JOIN 
+    trans 
+ON 
+    account.account_id = trans.account_id
+WHERE 
+    district.A3 = 'east Bohemia'
+    AND trans.date BETWEEN '1995-01-01' AND '2000-12-31';
+------------------------------
+question: Which districts have transactions greater than USS$10,000 in 1997?
+GT: SELECT T1.district_id FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN trans AS T3 ON T1.account_id = T3.account_id WHERE STRFTIME('%Y', T3.date) = '1997' GROUP BY T1.district_id HAVING SUM(T3.amount) > 10000
+Pred: SELECT 
+    D.A2 AS district_name
+FROM 
+    trans AS T1
+INNER JOIN 
+    account AS A ON T1.account_id = A.account_id
+INNER JOIN 
+    district AS D ON A.district_id = D.district_id
+WHERE 
+    STRFTIME('%Y', T1.date) = '1997'
+GROUP BY 
+    D.district_id, D.A2
+HAVING 
+    SUM(T1.amount) > 10000;
+------------------------------
+question: How much, in total, did client number 617 pay for all of the transactions in 1998?
+GT: SELECT SUM(T3.amount) FROM client AS T1 INNER JOIN disp AS T4 ON T1.client_id = T4.client_id INNER JOIN account AS T2 ON T4.account_id = T2.account_id INNER JOIN trans AS T3 ON T2.account_id = T3.account_id WHERE STRFTIME('%Y', T3.date)= '1998' AND T1.client_id = 617
+Pred: SELECT SUM(T3.amount) AS total_paid
+FROM client AS T1
+INNER JOIN disp AS T2 ON T1.client_id = T2.client_id
+INNER JOIN trans AS T3 ON T2.account_id = T3.account_id
+WHERE T1.client_id = 617
+  AND strftime('%Y', T3.date) = '1998'
+  AND T3.type = 'VYDAJ';
+------------------------------
+question: What elements are in a double type bond?
+GT: SELECT DISTINCT T1.element FROM atom AS T1 INNER JOIN bond AS T2 ON T1.molecule_id = T2.molecule_id INNER JOIN connected AS T3 ON T1.atom_id = T3.atom_id WHERE T2.bond_type = '='
+Pred: SELECT DISTINCT atom.element
+FROM atom
+INNER JOIN bond ON atom.molecule_id = bond.molecule_id
+WHERE bond.bond_type = '=';
+------------------------------
+question: What percentage of carcinogenic-type molecules does not contain fluorine?
+GT: SELECT CAST(COUNT(DISTINCT CASE WHEN T1.element <> 'f' THEN T2.molecule_id ELSE NULL END) AS REAL) * 100 / COUNT(DISTINCT T2.molecule_id) FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.label = '+'
+Pred: -- SQL query to calculate the percentage of carcinogenic molecules without fluorine
+SELECT 
+    CAST(
+        (COUNT(DISTINCT m1.molecule_id) * 100.0) / COUNT(DISTINCT m2.molecule_id) AS REAL
+    ) AS percentage_without_fluorine
+FROM 
+    molecule m1
+LEFT JOIN 
+    atom a ON m1.molecule_id = a.molecule_id
+WHERE 
+    m1.label = '+'
+    AND (a.element != 'f' OR a.element IS NULL)
+GROUP BY 
+    m1.molecule_id;
+------------------------------
+question: What are the atoms that are bonded in the molecule TR001 with the bond ID of TR001_2_6?
+GT: SELECT SUBSTR(T.bond_id, 1, 7) AS atom_id1 , T.molecule_id || SUBSTR(T.bond_id, 8, 2) AS atom_id2 FROM bond AS T WHERE T.molecule_id = 'TR001' AND T.bond_id = 'TR001_2_6'
+Pred: SELECT DISTINCT T2.atom_id
+FROM bond AS T1
+INNER JOIN connected AS T2 ON T1.bond_id = T2.bond_id
+WHERE T1.molecule_id = 'TR001' AND T1.bond_id = 'TR001_2_6';
+------------------------------
+question: What percentage of bonds have the most common combination of atoms' elements?
+GT: SELECT CAST((SELECT COUNT(T1.atom_id) FROM connected AS T1 INNER JOIN bond AS T2 ON T1.bond_id = T2.bond_id GROUP BY T2.bond_type ORDER BY COUNT(T2.bond_id) DESC LIMIT 1 ) AS REAL) * 100 / ( SELECT COUNT(atom_id) FROM connected )
+Pred: -- Step 1: Find the most common element
+WITH ElementCounts AS (
+    SELECT element, COUNT(*) AS atom_count
+    FROM atom
+    GROUP BY element
+),
+MostCommonElement AS (
+    SELECT element
+    FROM ElementCounts
+    ORDER BY atom_count DESC
+    LIMIT 1
+),
+
+-- Step 2: Count bonds for the most common element
+BondsForMostCommonElement AS (
+    SELECT COUNT(DISTINCT b.bond_id) AS bond_count
+    FROM atom a
+    INNER JOIN bond b ON a.molecule_id = b.molecule_id
+    WHERE a.element = (SELECT element FROM MostCommonElement)
+),
+
+-- Step 3: Calculate the percentage
+TotalAtoms AS (
+    SELECT COUNT(*) AS total_atom_count
+    FROM atom
+)
+SELECT 
+    (CAST(BondsForMostCommonElement.bond_count AS REAL) / TotalAtoms.total_atom_count) * 100 AS percentage
+FROM 
+    BondsForMostCommonElement, TotalAtoms;
+------------------------------
+question: List down the bond type for molecules from molecule id TR000 to TR050.
+GT: SELECT T2.molecule_id, T2.bond_type FROM molecule AS T1 INNER JOIN bond AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.molecule_id BETWEEN 'TR000' AND 'TR050'
+Pred: SELECT DISTINCT bond.bond_type
+FROM molecule
+INNER JOIN bond ON molecule.molecule_id = bond.molecule_id
+WHERE molecule.molecule_id BETWEEN 'TR000' AND 'TR050';
+------------------------------
+question: List all the elements with double bond, consisted in molecule TR024.
+GT: SELECT T1.element FROM atom AS T1 INNER JOIN bond AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.molecule_id = 'TR024' AND T2.bond_type = '='
+Pred: -- Your SQL query
+SELECT DISTINCT A1.element
+FROM atom AS A1
+INNER JOIN bond AS B ON A1.atom_id = B.atom_id
+WHERE B.molecule_id = 'TR024' AND B.bond_type = '='
+
+UNION
+
+SELECT DISTINCT A2.element
+FROM atom AS A2
+INNER JOIN bond AS B ON A2.atom_id = B.atom_id2
+WHERE B.molecule_id = 'TR024' AND B.bond_type = '=';
+------------------------------
+question: Lists all types of cards available in arena.
+GT: SELECT DISTINCT subtypes, supertypes FROM cards WHERE availability = 'arena' AND subtypes IS NOT NULL AND supertypes IS NOT NULL
+Pred: SELECT subtypes AS type
+FROM cards
+WHERE availability = 'arena'
+UNION
+SELECT supertypes AS type
+FROM cards
+WHERE availability = 'arena';
+------------------------------
+question: What percentage of Japanese translated sets are expansion sets?
+GT: SELECT CAST(SUM(CASE WHEN T2.language = 'Japanese' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(T1.id) FROM sets AS T1 INNER JOIN set_translations AS T2 ON T1.code = T2.setCode WHERE T1.type = 'expansion'
+Pred: SELECT 
+    CAST(SUM(CASE WHEN sets.type = 'expansion' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*) AS percentage
+FROM 
+    set_translations
+INNER JOIN 
+    sets
+ON 
+    set_translations.setCode = sets.code
+WHERE 
+    set_translations.language = 'Japanese';
+------------------------------
+question: What's the German type of the card "Ancestor's Chosen"?
+GT: SELECT DISTINCT T1.type FROM cards AS T1 INNER JOIN foreign_data AS T2 ON T2.uuid = T1.uuid WHERE T1.name = 'Ancestor''s Chosen' AND T2.language = 'German'
+Pred: SELECT foreign_data.type
+FROM cards
+INNER JOIN foreign_data ON cards.uuid = foreign_data.uuid
+WHERE cards.name = 'Ancestor''s Chosen' AND foreign_data.language = 'German';
+------------------------------
+question: Find and list the names of sets which doesn't have Japanese translation but have Korean translation.
+GT: SELECT name FROM sets WHERE code IN ( SELECT setCode FROM set_translations WHERE language = 'Korean' AND language NOT LIKE '%Japanese%' )
+Pred: SELECT DISTINCT s.name
+FROM sets s
+JOIN set_translations st ON s.code = st.setCode
+WHERE st.language = 'Korean'
+  AND s.code NOT IN (
+    SELECT st2.setCode
+    FROM set_translations st2
+    WHERE st2.language LIKE '%Japanese%'
+  );
+------------------------------
+question: Who is the owner of the post "Eliciting priors from experts"?
+GT: SELECT T2.DisplayName FROM posts AS T1 INNER JOIN users AS T2 ON T1.OwnerUserId = T2.Id WHERE T1.Title = 'Eliciting priors from experts'
+Pred: SELECT OwnerDisplayName 
+FROM posts 
+WHERE Title = 'Eliciting priors from experts';
+------------------------------
+question: State all the tags used by Mark Meckes in his posts that doesn't have comments.
+GT: SELECT T3.Tags FROM users AS T1 INNER JOIN postHistory AS T2 ON T1.Id = T2.UserId INNER JOIN posts AS T3 ON T3.Id = T2.PostId WHERE T1.DisplayName = 'Mark Meckes' AND T3.CommentCount = 0
+Pred: SELECT value AS TagName
+FROM posts AS p
+INNER JOIN users AS u ON p.OwnerUserId = u.Id
+CROSS JOIN json_each('[' || REPLACE(p.Tags, ' ', '') || ']')
+WHERE u.DisplayName = 'Mark Meckes' AND p.CommentCount = 0;
+------------------------------
+question: Describe the post history counts and last edit date of the post title "What is the best introductory Bayesian statistics textbook?"
+GT: SELECT T1.Id, T2.LastEditDate FROM postHistory AS T1 INNER JOIN posts AS T2 ON T1.PostId = T2.Id WHERE T2.Title = 'What is the best introductory Bayesian statistics textbook?'
+Pred: SELECT 
+    COUNT(ph.Id) AS PostHistoryCount, 
+    MAX(ph.CreationDate) AS LastEditDate
+FROM 
+    posts p
+INNER JOIN 
+    postHistory ph
+ON 
+    p.Id = ph.PostId
+WHERE 
+    p.Title = 'What is the best introductory Bayesian statistics textbook?';
+------------------------------
+question: How many posts did Jay Stevens have in 2010?
+GT: SELECT COUNT(T1.Id) FROM users AS T1 INNER JOIN posts AS T2 ON T1.Id = T2.OwnerUserId WHERE STRFTIME('%Y', T2.CreaionDate) = '2010' AND T1.DisplayName = 'Jay Stevens'
+Pred: SELECT COUNT(p.Id) AS PostCount
+FROM users u
+INNER JOIN posts p ON u.Id = p.OwnerUserId
+WHERE u.DisplayName = 'Jay Stevens'
+  AND STRFTIME('%Y', p.CreationDate) = '2010';
+------------------------------
+question: Identify the display name and location of the user, who was the last to edit the post with ID 183.
+GT: SELECT T2.DisplayName, T2.Location FROM posts AS T1 INNER JOIN users AS T2 ON T1.OwnerUserId = T2.Id WHERE T1.Id = 183 ORDER BY T1.LastEditDate DESC LIMIT 1
+Pred: SELECT 
+    users.DisplayName, 
+    users.Location
+FROM 
+    posts
+INNER JOIN 
+    users 
+ON 
+    posts.LastEditorUserId = users.Id
+WHERE 
+    posts.Id = 183;
+------------------------------
+question: How long did it take the user, known by his or her display name 'Zolomon' to get the badge? Count from the date the user's account was created.
+GT: SELECT T1.Date - T2.CreationDate FROM badges AS T1 INNER JOIN users AS T2 ON T1.UserId = T2.Id WHERE T2.DisplayName = 'Zolomon'
+Pred: SELECT 
+    julianday(badges.CreationDate) - julianday(users.CreationDate) AS DaysUntilBadge
+FROM 
+    users
+INNER JOIN 
+    badges
+ON 
+    users.Id = badges.UserId
+WHERE 
+    users.DisplayName = 'Zolomon';
+------------------------------
+question: List down at least five full names of superheroes with blue eyes.
+GT: SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id WHERE T2.colour = 'Blue' LIMIT 5
+Pred: SELECT superhero.full_name
+FROM superhero
+INNER JOIN colour ON superhero.eye_colour_id = colour.id
+WHERE colour.colour = 'Blue'
+LIMIT 5;
+------------------------------
+question: What is his number of the driver who finished 0:01:54 in the Q3 of qualifying race No.903?
+GT: SELECT T2.number FROM qualifying AS T1 INNER JOIN drivers AS T2 ON T2.driverId = T1.driverId WHERE T1.raceId = 903 AND T1.q3 LIKE '1:54%'
+Pred: SELECT number 
+FROM qualifying 
+WHERE raceId = 903 AND q3 = '0:01:54';
+------------------------------
+question: In which Formula_1 race did Lewis Hamilton rank the highest?
+GT: SELECT name FROM races WHERE raceId IN ( SELECT raceId FROM results WHERE rank = 1 AND driverId = ( SELECT driverId FROM drivers WHERE forename = 'Lewis' AND surname = 'Hamilton' ) )
+Pred: SELECT T3.name
+FROM drivers AS T1
+INNER JOIN results AS T2 ON T1.driverId = T2.driverId
+INNER JOIN races AS T3 ON T2.raceId = T3.raceId
+WHERE T1.forename = 'Lewis' AND T1.surname = 'Hamilton'
+ORDER BY T2.rank ASC
+LIMIT 1;
+------------------------------
+question: What is the average fastest lap time of the top 10 drivers in the 2006 United States Grand Prix?
+GT: SELECT AVG(T1.fastestLapTime) FROM results AS T1 INNER JOIN races AS T2 on T1.raceId = T2.raceId WHERE T1.rank < 11 AND T2.year = 2006 AND T2.name = 'United States Grand Prix'
+Pred: SELECT AVG(
+    CAST(SUBSTR(T2.fastestLapTime, 1, INSTR(T2.fastestLapTime, ':') - 1) AS INTEGER) * 60 +
+    CAST(SUBSTR(T2.fastestLapTime, INSTR(T2.fastestLapTime, ':') + 1, INSTR(T2.fastestLapTime, '.') - INSTR(T2.fastestLapTime, ':') - 1) AS INTEGER) +
+    CAST(SUBSTR(T2.fastestLapTime, INSTR(T2.fastestLapTime, '.') + 1) AS REAL) / 1000
+) AS average_fastest_lap_time
+FROM races AS T1
+INNER JOIN results AS T2 ON T1.raceId = T2.raceId
+WHERE T1.year = 2006
+  AND T1.name = 'United States Grand Prix'
+  AND T2.rank < 11;
+------------------------------
+question: What is the constructor reference name of the champion in the 2009 Singapore Grand Prix? Please give its website.
+GT: SELECT T3.constructorRef, T3.url FROM results AS T1 INNER JOIN races AS T2 on T1.raceId = T2.raceId INNER JOIN constructors AS T3 on T1.constructorId = T3.constructorId WHERE T2.name = 'Singapore Grand Prix' AND T2.year = 2009 AND T1.time LIKE '_:%:__.___'
+Pred: SELECT 
+    constructors.constructorRef, 
+    constructors.url
+FROM 
+    races
+INNER JOIN 
+    constructorStandings 
+ON 
+    races.raceId = constructorStandings.raceId
+INNER JOIN 
+    constructors 
+ON 
+    constructorStandings.constructorId = constructors.constructorId
+WHERE 
+    races.year = 2009 
+    AND races.name = 'Singapore Grand Prix'
+ORDER BY 
+    constructorStandings.points DESC
+LIMIT 1;
+------------------------------
+question: Find the full name, Wiki Pedia page link, and date of birth of German drivers born between 1971 and 1985. List it in descending order of date of birth.
+GT: SELECT forename, surname, url, dob FROM drivers WHERE nationality = 'German' AND STRFTIME('%Y', dob) BETWEEN '1971' AND '1985' ORDER BY dob DESC
+Pred: SELECT 
+    forename || ' ' || surname AS fullName, 
+    url, 
+    dob 
+FROM 
+    drivers 
+WHERE 
+    nationality = 'German' 
+    AND STRFTIME('%Y', dob) BETWEEN '1971' AND '1985' 
+ORDER BY 
+    dob DESC;
+------------------------------
+question: Please list the time each driver spent at the pit stop during the 2011 Australian Grand Prix.
+GT: SELECT T1.duration FROM pitStops AS T1 INNER JOIN races AS T2 on T1.raceId = T2.raceId WHERE T2.year = 2011 AND T2.name = 'Australian Grand Prix'
+Pred: SELECT 
+    pitStops.driverId, 
+    pitStops.duration 
+FROM 
+    pitStops 
+INNER JOIN 
+    races 
+ON 
+    pitStops.raceId = races.raceId 
+WHERE 
+    races.year = 2011 
+    AND races.name = 'Australian Grand Prix';
+------------------------------
+question: Who are the top 5 players who perform better in crossing actions? Indicate their player id.
+GT: SELECT id FROM Player_Attributes ORDER BY crossing DESC LIMIT 5
+Pred: SELECT P.player_api_id
+FROM Player AS P
+INNER JOIN Player_Attributes AS PA
+ON P.player_api_id = PA.player_api_id
+ORDER BY PA.crossing DESC
+LIMIT 5;
+------------------------------
+question: List the players' api id who had the highest above average overall ratings in 2010.
+GT: SELECT player_api_id FROM Player_Attributes WHERE SUBSTR(`date`, 1, 4) = '2010' ORDER BY overall_rating DESC LIMIT 1
+Pred: -- SQL query to find players with the highest above-average overall ratings in 2010
+WITH AverageRating AS (
+    SELECT AVG(overall_rating) AS avg_rating
+    FROM Player_Attributes
+    WHERE SUBSTR(date, 1, 4) = '2010'
+),
+MaxRating AS (
+    SELECT MAX(overall_rating) AS max_rating
+    FROM Player_Attributes
+    WHERE SUBSTR(date, 1, 4) = '2010'
+      AND overall_rating > (SELECT avg_rating FROM AverageRating)
+)
+SELECT player_api_id
+FROM Player_Attributes
+WHERE SUBSTR(date, 1, 4) = '2010'
+  AND overall_rating = (SELECT max_rating FROM MaxRating);
+------------------------------
+question: Among the players whose height is over 180, how many of them have a volley score of over 70?
+GT: SELECT COUNT(DISTINCT t1.id) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.height > 180 AND t2.volleys > 70
+Pred: SELECT COUNT(P.player_api_id)
+FROM Player AS P
+INNER JOIN Player_Attributes AS PA
+ON P.player_api_id = PA.player_api_id
+WHERE P.height > 180 AND PA.volleys > 70;
+------------------------------
+question: What was the build up play speed class for "Willem II" on 2011/2/22?
+GT: SELECT t2.buildUpPlaySpeedClass FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t1.team_long_name = 'Willem II' AND SUBSTR(t2.`date`, 1, 10) = '2011-02-22'
+Pred: SELECT 
+    Team_Attributes.buildUpPlaySpeedClass
+FROM 
+    Team
+INNER JOIN 
+    Team_Attributes 
+ON 
+    Team.team_api_id = Team_Attributes.team_api_id
+WHERE 
+    Team.team_long_name = 'Willem II' 
+    AND Team_Attributes.date = '2011-02-22';
+------------------------------
+question: What is the percentage of players that are under 180 cm who have an overall strength of more than 70?
+GT: SELECT CAST(COUNT(CASE WHEN t2.overall_rating > 70 THEN t1.id ELSE NULL END) AS REAL) * 100 / COUNT(t1.id) percent FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.height < 180
+Pred: SELECT 
+    CAST(SUM(CASE WHEN P.height < 180 AND PA.overall_rating > 70 THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(P.id) AS percentage
+FROM 
+    Player AS P
+INNER JOIN 
+    Player_Attributes AS PA
+ON 
+    P.player_api_id = PA.player_api_id;
+------------------------------
+question: Lists all patients by ID who were diagnosed with Behcet's and had their exams between 01/01/197 and 12/31/1997.
+GT: SELECT ID FROM Examination WHERE `Examination Date` BETWEEN '1997-01-01' AND '1997-12-31' AND Diagnosis = 'Behcet'
+Pred: SELECT DISTINCT Patient.ID
+FROM Patient
+INNER JOIN Examination ON Patient.ID = Examination.ID
+WHERE Patient.Diagnosis = 'Behcet'
+  AND Examination.`Examination Date` BETWEEN '1997-01-01' AND '1997-12-31';
+------------------------------
+question: In 2012, who had the least consumption in LAM?
+GT: SELECT T1.CustomerID FROM customers AS T1 INNER JOIN yearmonth AS T2 ON T1.CustomerID = T2.CustomerID WHERE T1.Segment = 'LAM' AND SUBSTR(T2.Date, 1, 4) = '2012' GROUP BY T1.CustomerID ORDER BY SUM(T2.Consumption) ASC LIMIT 1
+Pred: SELECT T1.CustomerID
+FROM customers AS T1
+INNER JOIN yearmonth AS T2 ON T1.CustomerID = T2.CustomerID
+WHERE T1.Segment = 'LAM' AND T2.Date BETWEEN '201201' AND '201212'
+ORDER BY T2.Consumption ASC
+LIMIT 1;
+------------------------------
+question: What is the highest monthly consumption in the year 2012?
+GT: SELECT SUM(Consumption) FROM yearmonth WHERE SUBSTR(Date, 1, 4) = '2012' GROUP BY SUBSTR(Date, 5, 2) ORDER BY SUM(Consumption) DESC LIMIT 1
+Pred: SELECT MAX(Consumption) AS HighestMonthlyConsumption
+FROM yearmonth
+WHERE SUBSTR(`Date`, 1, 4) = '2012';
+------------------------------
+EX Accuracy (greedy search): 0.62
+Done: 0 0
+Done: 6 0
+Done: 16 0
+Done: 12 1
+Done: 23 0
+Done: 22 1
+Done: 9 1
+Done: 11 1
+Done: 2 1
+Done: 25 1
+Done: 26 0
+Done: 30 1
+Done: 18 1
+Done: 31 0
+Done: 3 1
+Done: 21 1
+Done: 4 1
+Done: 17 0
+Done: 20 0
+Done: 1 1
+Done: 39 1
+Done: 32 1
+Done: 41 1
+Done: 27 1
+Done: 42 1
+Done: 44 0
+Done: 28 1
+Done: 19 0
+Done: 40 1
+Done: 24 0
+Done: 49 0
+Done: 37 1
+Done: 47 1
+Done: 51 0
+Done: 52 0
+Done: 53 1
+Done: 55 1
+Done: 56 1
+Done: 57 1
+Done: 58 1
+Done: 59 1
+Done: 60 0
+Done: 61 1
+Done: 62 1
+Done: 63 0
+Done: 64 1
+Done: 36 1
+Done: 34 0
+Done: 46 1
+Done: 67 0
+Done: 15 0
+Done: 5 0
+Done: 69 0
+Done: 70 0
+Done: 72 1
+Done: 68 0
+Done: 74 1
+Done: 54 1
+Done: 43 1
+Done: 78 0
+Done: 66 0
+Done: 65 1
+Done: 81 1
+Done: 82 1
+Done: 83 0
+Done: 48 1
+Done: 85 1
+Done: 86 1
+Done: 87 1
+Done: 88 1
+Done: 89 1
+Done: 90 1
+Done: 91 1
+Done: 92 1
+Done: 93 1
+Done: 94 1
+Done: 95 1
+Done: 84 1
+Done: 97 1
+Done: 33 1
+Done: 99 1
+Done: 7 0
+Done: 35 1
+Done: 77 1
+Done: 8 0
+Done: 75 0
+Done: 29 0
+Done: 79 1
+Done: 38 1
+Done: 71 0
+Done: 76 1
+Done: 96 0
+Done: 73 0
+Done: 50 1
+Done: 80 0
+Done: 98 0
+Done: 10 0
+Done: 13 0
+Done: 14 0
+Done: 45 0
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+question: Please list the lowest three eligible free rates for students aged 5-17 in continuation schools.
+GT: SELECT `Free Meal Count (Ages 5-17)` / `Enrollment (Ages 5-17)` FROM frpm WHERE `Educational Option Type` = 'Continuation School' AND `Free Meal Count (Ages 5-17)` / `Enrollment (Ages 5-17)` IS NOT NULL ORDER BY `Free Meal Count (Ages 5-17)` / `Enrollment (Ages 5-17)` ASC LIMIT 3
+Pred: SELECT 
+    frpm.`Free Meal Count (Ages 5-17)`, 
+    frpm.`Enrollment (Ages 5-17)`, 
+    (frpm.`Free Meal Count (Ages 5-17)` * 1.0 / frpm.`Enrollment (Ages 5-17)`) AS EligibleFreeRate
+FROM 
+    frpm
+INNER JOIN 
+    schools 
+ON 
+    frpm.CDSCode = schools.CDSCode
+WHERE 
+    schools.`Educational Option Type` = 'Continuation School'
+ORDER BY 
+    EligibleFreeRate ASC
+LIMIT 3;
+------------------------------
+question: List out the account numbers of clients who are youngest and have highest average salary?
+GT: SELECT T1.account_id  FROM account AS T1 INNER JOIN disp AS T2 ON T1.account_id = T2.account_id INNER JOIN client AS T3 ON T2.client_id = T3.client_id INNER JOIN district AS T4 on T4.district_id = T1.district_id WHERE T2.client_id = ( SELECT client_id FROM client ORDER BY birth_date DESC LIMIT 1) GROUP BY T4.A11, T1.account_id
+Pred: SELECT A.account_id
+FROM client AS C
+INNER JOIN district AS D ON C.district_id = D.district_id
+INNER JOIN account AS A ON C.district_id = A.district_id
+ORDER BY C.birth_date DESC, D.A11 DESC
+LIMIT 1;
+------------------------------
+question: Among the accounts who have approved loan date in 1997, list out the accounts that have the lowest approved amount and choose weekly issuance statement.
+GT: SELECT T2.account_id FROM loan AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id WHERE STRFTIME('%Y', T1.date) = '1997' AND T2.frequency = 'POPLATEK TYDNE' ORDER BY T1.amount LIMIT 1
+Pred: SELECT A.account_id
+FROM loan AS L
+INNER JOIN account AS A ON L.account_id = A.account_id
+WHERE L.date LIKE '1997%'
+  AND L.status = 'A'
+  AND A.frequency = 'POPLATEK TYDNE'
+  AND L.amount = (
+    SELECT MIN(amount)
+    FROM loan
+    WHERE date LIKE '1997%'
+      AND status = 'A'
+  );
+------------------------------
+question: State different accounts who have account opening date before 1997 and own an amount of money greater than 3000USD
+GT: SELECT DISTINCT T2.account_id FROM trans AS T1 INNER JOIN account AS T2 ON T1.account_id = T2.account_id WHERE STRFTIME('%Y', T2.date) < '1997' AND T1.amount > 3000
+Pred: SELECT DISTINCT T1.account_id
+FROM account AS T1
+INNER JOIN trans AS T2 ON T1.account_id = T2.account_id
+WHERE T1.date < '1997-01-01' AND T2.balance > 3000;
+------------------------------
+question: From Year 1995 to 2000, who are the accounts holders from 'east Bohemia'. State the account ID the frequency of statement issuance.
+GT: SELECT T1.account_id, T1.frequency FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id WHERE T2.A3 = 'east Bohemia' AND STRFTIME('%Y', T1.date) BETWEEN '1995' AND '2000'
+Pred: SELECT DISTINCT 
+    account.account_id, 
+    account.frequency
+FROM 
+    account
+INNER JOIN 
+    district 
+ON 
+    account.district_id = district.district_id
+INNER JOIN 
+    trans 
+ON 
+    account.account_id = trans.account_id
+WHERE 
+    district.A3 = 'east Bohemia'
+    AND trans.date BETWEEN '1995-01-01' AND '2000-12-31';
+------------------------------
+question: Which districts have transactions greater than USS$10,000 in 1997?
+GT: SELECT T1.district_id FROM account AS T1 INNER JOIN district AS T2 ON T1.district_id = T2.district_id INNER JOIN trans AS T3 ON T1.account_id = T3.account_id WHERE STRFTIME('%Y', T3.date) = '1997' GROUP BY T1.district_id HAVING SUM(T3.amount) > 10000
+Pred: SELECT 
+    D.A2 AS district_name
+FROM 
+    trans AS T1
+INNER JOIN 
+    account AS A ON T1.account_id = A.account_id
+INNER JOIN 
+    district AS D ON A.district_id = D.district_id
+WHERE 
+    STRFTIME('%Y', T1.date) = '1997'
+GROUP BY 
+    D.district_id, D.A2
+HAVING 
+    SUM(T1.amount) > 10000;
+------------------------------
+question: How many credit card withdrawals were recorded after 1995?
+GT: SELECT COUNT(account_id) FROM trans WHERE STRFTIME('%Y', date) > '1995' AND operation = 'VYBER KARTOU'
+Pred: SELECT COUNT(trans_id) 
+FROM trans 
+WHERE SUBSTR(date, 1, 4) > '1995' 
+  AND operation = 'VYBER KARTOU';
+------------------------------
+question: How much, in total, did client number 617 pay for all of the transactions in 1998?
+GT: SELECT SUM(T3.amount) FROM client AS T1 INNER JOIN disp AS T4 ON T1.client_id = T4.client_id INNER JOIN account AS T2 ON T4.account_id = T2.account_id INNER JOIN trans AS T3 ON T2.account_id = T3.account_id WHERE STRFTIME('%Y', T3.date)= '1998' AND T1.client_id = 617
+Pred: SELECT SUM(T3.amount) AS total_paid
+FROM client AS T1
+INNER JOIN disp AS T2 ON T1.client_id = T2.client_id
+INNER JOIN trans AS T3 ON T2.account_id = T3.account_id
+WHERE T1.client_id = 617
+  AND strftime('%Y', T3.date) = '1998'
+  AND T3.type = 'VYDAJ';
+------------------------------
+question: What elements are in a double type bond?
+GT: SELECT DISTINCT T1.element FROM atom AS T1 INNER JOIN bond AS T2 ON T1.molecule_id = T2.molecule_id INNER JOIN connected AS T3 ON T1.atom_id = T3.atom_id WHERE T2.bond_type = '='
+Pred: SELECT DISTINCT atom.element
+FROM atom
+INNER JOIN bond ON atom.molecule_id = bond.molecule_id
+WHERE bond.bond_type = '=';
+------------------------------
+question: What percentage of carcinogenic-type molecules does not contain fluorine?
+GT: SELECT CAST(COUNT(DISTINCT CASE WHEN T1.element <> 'f' THEN T2.molecule_id ELSE NULL END) AS REAL) * 100 / COUNT(DISTINCT T2.molecule_id) FROM atom AS T1 INNER JOIN molecule AS T2 ON T1.molecule_id = T2.molecule_id WHERE T2.label = '+'
+Pred: -- SQL query to calculate the percentage of carcinogenic molecules without fluorine
+SELECT 
+    CAST(
+        (COUNT(DISTINCT m1.molecule_id) * 100.0) / COUNT(DISTINCT m2.molecule_id) AS REAL
+    ) AS percentage_without_fluorine
+FROM 
+    molecule m1
+LEFT JOIN 
+    atom a ON m1.molecule_id = a.molecule_id
+WHERE 
+    m1.label = '+'
+    AND (a.element != 'f' OR a.element IS NULL)
+GROUP BY 
+    m1.molecule_id;
+------------------------------
+question: What are the atoms that are bonded in the molecule TR001 with the bond ID of TR001_2_6?
+GT: SELECT SUBSTR(T.bond_id, 1, 7) AS atom_id1 , T.molecule_id || SUBSTR(T.bond_id, 8, 2) AS atom_id2 FROM bond AS T WHERE T.molecule_id = 'TR001' AND T.bond_id = 'TR001_2_6'
+Pred: SELECT DISTINCT T2.atom_id
+FROM bond AS T1
+INNER JOIN connected AS T2 ON T1.bond_id = T2.bond_id
+WHERE T1.molecule_id = 'TR001' AND T1.bond_id = 'TR001_2_6';
+------------------------------
+question: What percentage of bonds have the most common combination of atoms' elements?
+GT: SELECT CAST((SELECT COUNT(T1.atom_id) FROM connected AS T1 INNER JOIN bond AS T2 ON T1.bond_id = T2.bond_id GROUP BY T2.bond_type ORDER BY COUNT(T2.bond_id) DESC LIMIT 1 ) AS REAL) * 100 / ( SELECT COUNT(atom_id) FROM connected )
+Pred: -- Step 1: Find the most common element
+WITH ElementCounts AS (
+    SELECT element, COUNT(*) AS atom_count
+    FROM atom
+    GROUP BY element
+),
+MostCommonElement AS (
+    SELECT element
+    FROM ElementCounts
+    ORDER BY atom_count DESC
+    LIMIT 1
+),
+
+-- Step 2: Count bonds for the most common element
+BondsForMostCommonElement AS (
+    SELECT COUNT(DISTINCT b.bond_id) AS bond_count
+    FROM atom a
+    INNER JOIN bond b ON a.molecule_id = b.molecule_id
+    WHERE a.element = (SELECT element FROM MostCommonElement)
+),
+
+-- Step 3: Calculate the percentage
+TotalAtoms AS (
+    SELECT COUNT(*) AS total_atom_count
+    FROM atom
+)
+SELECT 
+    (CAST(BondsForMostCommonElement.bond_count AS REAL) / TotalAtoms.total_atom_count) * 100 AS percentage
+FROM 
+    BondsForMostCommonElement, TotalAtoms;
+------------------------------
+question: List down the bond type for molecules from molecule id TR000 to TR050.
+GT: SELECT T2.molecule_id, T2.bond_type FROM molecule AS T1 INNER JOIN bond AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.molecule_id BETWEEN 'TR000' AND 'TR050'
+Pred: SELECT DISTINCT bond.bond_type
+FROM molecule
+INNER JOIN bond ON molecule.molecule_id = bond.molecule_id
+WHERE molecule.molecule_id BETWEEN 'TR000' AND 'TR050';
+------------------------------
+question: List all the elements with double bond, consisted in molecule TR024.
+GT: SELECT T1.element FROM atom AS T1 INNER JOIN bond AS T2 ON T1.molecule_id = T2.molecule_id WHERE T1.molecule_id = 'TR024' AND T2.bond_type = '='
+Pred: -- Your SQL query
+SELECT DISTINCT A1.element
+FROM atom AS A1
+INNER JOIN bond AS B ON A1.atom_id = B.atom_id
+WHERE B.molecule_id = 'TR024' AND B.bond_type = '='
+
+UNION
+
+SELECT DISTINCT A2.element
+FROM atom AS A2
+INNER JOIN bond AS B ON A2.atom_id = B.atom_id2
+WHERE B.molecule_id = 'TR024' AND B.bond_type = '=';
+------------------------------
+question: Lists all types of cards available in arena.
+GT: SELECT DISTINCT subtypes, supertypes FROM cards WHERE availability = 'arena' AND subtypes IS NOT NULL AND supertypes IS NOT NULL
+Pred: SELECT subtypes AS type
+FROM cards
+WHERE availability = 'arena'
+UNION
+SELECT supertypes AS type
+FROM cards
+WHERE availability = 'arena';
+------------------------------
+question: What percentage of Japanese translated sets are expansion sets?
+GT: SELECT CAST(SUM(CASE WHEN T2.language = 'Japanese' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(T1.id) FROM sets AS T1 INNER JOIN set_translations AS T2 ON T1.code = T2.setCode WHERE T1.type = 'expansion'
+Pred: SELECT 
+    CAST(SUM(CASE WHEN sets.type = 'expansion' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*) AS percentage
+FROM 
+    set_translations
+INNER JOIN 
+    sets
+ON 
+    set_translations.setCode = sets.code
+WHERE 
+    set_translations.language = 'Japanese';
+------------------------------
+question: What's the German type of the card "Ancestor's Chosen"?
+GT: SELECT DISTINCT T1.type FROM cards AS T1 INNER JOIN foreign_data AS T2 ON T2.uuid = T1.uuid WHERE T1.name = 'Ancestor''s Chosen' AND T2.language = 'German'
+Pred: SELECT foreign_data.type
+FROM cards
+INNER JOIN foreign_data ON cards.uuid = foreign_data.uuid
+WHERE cards.name = 'Ancestor''s Chosen' AND foreign_data.language = 'German';
+------------------------------
+question: Find and list the names of sets which doesn't have Japanese translation but have Korean translation.
+GT: SELECT name FROM sets WHERE code IN ( SELECT setCode FROM set_translations WHERE language = 'Korean' AND language NOT LIKE '%Japanese%' )
+Pred: SELECT DISTINCT s.name
+FROM sets s
+JOIN set_translations st ON s.code = st.setCode
+WHERE st.language = 'Korean'
+  AND s.code NOT IN (
+    SELECT st2.setCode
+    FROM set_translations st2
+    WHERE st2.language LIKE '%Japanese%'
+  );
+------------------------------
+question: Who is the owner of the post "Eliciting priors from experts"?
+GT: SELECT T2.DisplayName FROM posts AS T1 INNER JOIN users AS T2 ON T1.OwnerUserId = T2.Id WHERE T1.Title = 'Eliciting priors from experts'
+Pred: SELECT OwnerDisplayName 
+FROM posts 
+WHERE Title = 'Eliciting priors from experts';
+------------------------------
+question: State all the tags used by Mark Meckes in his posts that doesn't have comments.
+GT: SELECT T3.Tags FROM users AS T1 INNER JOIN postHistory AS T2 ON T1.Id = T2.UserId INNER JOIN posts AS T3 ON T3.Id = T2.PostId WHERE T1.DisplayName = 'Mark Meckes' AND T3.CommentCount = 0
+Pred: SELECT value AS TagName
+FROM posts AS p
+INNER JOIN users AS u ON p.OwnerUserId = u.Id
+CROSS JOIN json_each('[' || REPLACE(p.Tags, ' ', '') || ']')
+WHERE u.DisplayName = 'Mark Meckes' AND p.CommentCount = 0;
+------------------------------
+question: Describe the post history counts and last edit date of the post title "What is the best introductory Bayesian statistics textbook?"
+GT: SELECT T1.Id, T2.LastEditDate FROM postHistory AS T1 INNER JOIN posts AS T2 ON T1.PostId = T2.Id WHERE T2.Title = 'What is the best introductory Bayesian statistics textbook?'
+Pred: SELECT 
+    COUNT(ph.Id) AS PostHistoryCount, 
+    MAX(ph.CreationDate) AS LastEditDate
+FROM 
+    posts p
+INNER JOIN 
+    postHistory ph
+ON 
+    p.Id = ph.PostId
+WHERE 
+    p.Title = 'What is the best introductory Bayesian statistics textbook?';
+------------------------------
+question: How many posts did Jay Stevens have in 2010?
+GT: SELECT COUNT(T1.Id) FROM users AS T1 INNER JOIN posts AS T2 ON T1.Id = T2.OwnerUserId WHERE STRFTIME('%Y', T2.CreaionDate) = '2010' AND T1.DisplayName = 'Jay Stevens'
+Pred: SELECT COUNT(p.Id) AS PostCount
+FROM users u
+INNER JOIN posts p ON u.Id = p.OwnerUserId
+WHERE u.DisplayName = 'Jay Stevens'
+  AND STRFTIME('%Y', p.CreationDate) = '2010';
+------------------------------
+question: Identify the display name and location of the user, who was the last to edit the post with ID 183.
+GT: SELECT T2.DisplayName, T2.Location FROM posts AS T1 INNER JOIN users AS T2 ON T1.OwnerUserId = T2.Id WHERE T1.Id = 183 ORDER BY T1.LastEditDate DESC LIMIT 1
+Pred: SELECT 
+    users.DisplayName, 
+    users.Location
+FROM 
+    posts
+INNER JOIN 
+    users 
+ON 
+    posts.LastEditorUserId = users.Id
+WHERE 
+    posts.Id = 183;
+------------------------------
+question: How long did it take the user, known by his or her display name 'Zolomon' to get the badge? Count from the date the user's account was created.
+GT: SELECT T1.Date - T2.CreationDate FROM badges AS T1 INNER JOIN users AS T2 ON T1.UserId = T2.Id WHERE T2.DisplayName = 'Zolomon'
+Pred: SELECT 
+    julianday(badges.CreationDate) - julianday(users.CreationDate) AS DaysUntilBadge
+FROM 
+    users
+INNER JOIN 
+    badges
+ON 
+    users.Id = badges.UserId
+WHERE 
+    users.DisplayName = 'Zolomon';
+------------------------------
+question: List down at least five full names of superheroes with blue eyes.
+GT: SELECT T1.superhero_name FROM superhero AS T1 INNER JOIN colour AS T2 ON T1.eye_colour_id = T2.id WHERE T2.colour = 'Blue' LIMIT 5
+Pred: SELECT superhero.full_name
+FROM superhero
+INNER JOIN colour ON superhero.eye_colour_id = colour.id
+WHERE colour.colour = 'Blue'
+LIMIT 5;
+------------------------------
+question: What is his number of the driver who finished 0:01:54 in the Q3 of qualifying race No.903?
+GT: SELECT T2.number FROM qualifying AS T1 INNER JOIN drivers AS T2 ON T2.driverId = T1.driverId WHERE T1.raceId = 903 AND T1.q3 LIKE '1:54%'
+Pred: SELECT number 
+FROM qualifying 
+WHERE raceId = 903 AND q3 = '0:01:54';
+------------------------------
+question: In which Formula_1 race did Lewis Hamilton rank the highest?
+GT: SELECT name FROM races WHERE raceId IN ( SELECT raceId FROM results WHERE rank = 1 AND driverId = ( SELECT driverId FROM drivers WHERE forename = 'Lewis' AND surname = 'Hamilton' ) )
+Pred: SELECT T3.name
+FROM drivers AS T1
+INNER JOIN results AS T2 ON T1.driverId = T2.driverId
+INNER JOIN races AS T3 ON T2.raceId = T3.raceId
+WHERE T1.forename = 'Lewis' AND T1.surname = 'Hamilton'
+ORDER BY T2.rank ASC
+LIMIT 1;
+------------------------------
+question: What is the average fastest lap time of the top 10 drivers in the 2006 United States Grand Prix?
+GT: SELECT AVG(T1.fastestLapTime) FROM results AS T1 INNER JOIN races AS T2 on T1.raceId = T2.raceId WHERE T1.rank < 11 AND T2.year = 2006 AND T2.name = 'United States Grand Prix'
+Pred: SELECT AVG(
+    CAST(SUBSTR(T2.fastestLapTime, 1, INSTR(T2.fastestLapTime, ':') - 1) AS INTEGER) * 60 +
+    CAST(SUBSTR(T2.fastestLapTime, INSTR(T2.fastestLapTime, ':') + 1, INSTR(T2.fastestLapTime, '.') - INSTR(T2.fastestLapTime, ':') - 1) AS INTEGER) +
+    CAST(SUBSTR(T2.fastestLapTime, INSTR(T2.fastestLapTime, '.') + 1) AS REAL) / 1000
+) AS average_fastest_lap_time
+FROM races AS T1
+INNER JOIN results AS T2 ON T1.raceId = T2.raceId
+WHERE T1.year = 2006
+  AND T1.name = 'United States Grand Prix'
+  AND T2.rank < 11;
+------------------------------
+question: What is the constructor reference name of the champion in the 2009 Singapore Grand Prix? Please give its website.
+GT: SELECT T3.constructorRef, T3.url FROM results AS T1 INNER JOIN races AS T2 on T1.raceId = T2.raceId INNER JOIN constructors AS T3 on T1.constructorId = T3.constructorId WHERE T2.name = 'Singapore Grand Prix' AND T2.year = 2009 AND T1.time LIKE '_:%:__.___'
+Pred: SELECT 
+    constructors.constructorRef, 
+    constructors.url
+FROM 
+    races
+INNER JOIN 
+    constructorStandings 
+ON 
+    races.raceId = constructorStandings.raceId
+INNER JOIN 
+    constructors 
+ON 
+    constructorStandings.constructorId = constructors.constructorId
+WHERE 
+    races.year = 2009 
+    AND races.name = 'Singapore Grand Prix'
+ORDER BY 
+    constructorStandings.points DESC
+LIMIT 1;
+------------------------------
+question: Find the full name, Wiki Pedia page link, and date of birth of German drivers born between 1971 and 1985. List it in descending order of date of birth.
+GT: SELECT forename, surname, url, dob FROM drivers WHERE nationality = 'German' AND STRFTIME('%Y', dob) BETWEEN '1971' AND '1985' ORDER BY dob DESC
+Pred: SELECT 
+    forename || ' ' || surname AS fullName, 
+    url, 
+    dob 
+FROM 
+    drivers 
+WHERE 
+    nationality = 'German' 
+    AND STRFTIME('%Y', dob) BETWEEN '1971' AND '1985' 
+ORDER BY 
+    dob DESC;
+------------------------------
+question: Please list the time each driver spent at the pit stop during the 2011 Australian Grand Prix.
+GT: SELECT T1.duration FROM pitStops AS T1 INNER JOIN races AS T2 on T1.raceId = T2.raceId WHERE T2.year = 2011 AND T2.name = 'Australian Grand Prix'
+Pred: SELECT 
+    pitStops.driverId, 
+    pitStops.duration 
+FROM 
+    pitStops 
+INNER JOIN 
+    races 
+ON 
+    pitStops.raceId = races.raceId 
+WHERE 
+    races.year = 2011 
+    AND races.name = 'Australian Grand Prix';
+------------------------------
+question: Who are the top 5 players who perform better in crossing actions? Indicate their player id.
+GT: SELECT id FROM Player_Attributes ORDER BY crossing DESC LIMIT 5
+Pred: SELECT P.player_api_id
+FROM Player AS P
+INNER JOIN Player_Attributes AS PA
+ON P.player_api_id = PA.player_api_id
+ORDER BY PA.crossing DESC
+LIMIT 5;
+------------------------------
+question: List the players' api id who had the highest above average overall ratings in 2010.
+GT: SELECT player_api_id FROM Player_Attributes WHERE SUBSTR(`date`, 1, 4) = '2010' ORDER BY overall_rating DESC LIMIT 1
+Pred: -- SQL query to find players with the highest above-average overall ratings in 2010
+WITH AverageRating AS (
+    SELECT AVG(overall_rating) AS avg_rating
+    FROM Player_Attributes
+    WHERE SUBSTR(date, 1, 4) = '2010'
+),
+MaxRating AS (
+    SELECT MAX(overall_rating) AS max_rating
+    FROM Player_Attributes
+    WHERE SUBSTR(date, 1, 4) = '2010'
+      AND overall_rating > (SELECT avg_rating FROM AverageRating)
+)
+SELECT player_api_id
+FROM Player_Attributes
+WHERE SUBSTR(date, 1, 4) = '2010'
+  AND overall_rating = (SELECT max_rating FROM MaxRating);
+------------------------------
+question: Among the players whose height is over 180, how many of them have a volley score of over 70?
+GT: SELECT COUNT(DISTINCT t1.id) FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.height > 180 AND t2.volleys > 70
+Pred: SELECT COUNT(P.player_api_id)
+FROM Player AS P
+INNER JOIN Player_Attributes AS PA
+ON P.player_api_id = PA.player_api_id
+WHERE P.height > 180 AND PA.volleys > 70;
+------------------------------
+question: What was the build up play speed class for "Willem II" on 2011/2/22?
+GT: SELECT t2.buildUpPlaySpeedClass FROM Team AS t1 INNER JOIN Team_Attributes AS t2 ON t1.team_api_id = t2.team_api_id WHERE t1.team_long_name = 'Willem II' AND SUBSTR(t2.`date`, 1, 10) = '2011-02-22'
+Pred: SELECT 
+    Team_Attributes.buildUpPlaySpeedClass
+FROM 
+    Team
+INNER JOIN 
+    Team_Attributes 
+ON 
+    Team.team_api_id = Team_Attributes.team_api_id
+WHERE 
+    Team.team_long_name = 'Willem II' 
+    AND Team_Attributes.date = '2011-02-22';
+------------------------------
+question: What is the percentage of players that are under 180 cm who have an overall strength of more than 70?
+GT: SELECT CAST(COUNT(CASE WHEN t2.overall_rating > 70 THEN t1.id ELSE NULL END) AS REAL) * 100 / COUNT(t1.id) percent FROM Player AS t1 INNER JOIN Player_Attributes AS t2 ON t1.player_api_id = t2.player_api_id WHERE t1.height < 180
+Pred: SELECT 
+    CAST(SUM(CASE WHEN P.height < 180 AND PA.overall_rating > 70 THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(P.id) AS percentage
+FROM 
+    Player AS P
+INNER JOIN 
+    Player_Attributes AS PA
+ON 
+    P.player_api_id = PA.player_api_id;
+------------------------------
+question: Lists all patients by ID who were diagnosed with Behcet's and had their exams between 01/01/197 and 12/31/1997.
+GT: SELECT ID FROM Examination WHERE `Examination Date` BETWEEN '1997-01-01' AND '1997-12-31' AND Diagnosis = 'Behcet'
+Pred: SELECT DISTINCT Patient.ID
+FROM Patient
+INNER JOIN Examination ON Patient.ID = Examination.ID
+WHERE Patient.Diagnosis = 'Behcet'
+  AND Examination.`Examination Date` BETWEEN '1997-01-01' AND '1997-12-31';
+------------------------------
+question: In 2012, who had the least consumption in LAM?
+GT: SELECT T1.CustomerID FROM customers AS T1 INNER JOIN yearmonth AS T2 ON T1.CustomerID = T2.CustomerID WHERE T1.Segment = 'LAM' AND SUBSTR(T2.Date, 1, 4) = '2012' GROUP BY T1.CustomerID ORDER BY SUM(T2.Consumption) ASC LIMIT 1
+Pred: SELECT T1.CustomerID
+FROM customers AS T1
+INNER JOIN yearmonth AS T2 ON T1.CustomerID = T2.CustomerID
+WHERE T1.Segment = 'LAM' AND T2.Date BETWEEN '201201' AND '201212'
+ORDER BY T2.Consumption ASC
+LIMIT 1;
+------------------------------
+question: What is the highest monthly consumption in the year 2012?
+GT: SELECT SUM(Consumption) FROM yearmonth WHERE SUBSTR(Date, 1, 4) = '2012' GROUP BY SUBSTR(Date, 5, 2) ORDER BY SUM(Consumption) DESC LIMIT 1
+Pred: SELECT MAX(Consumption) AS HighestMonthlyConsumption
+FROM yearmonth
+WHERE SUBSTR(`Date`, 1, 4) = '2012';
+------------------------------
+EX Accuracy (greedy search): 0.61

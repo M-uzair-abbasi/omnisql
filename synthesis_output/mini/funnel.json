@@ -1,0 +1,21 @@
+{
+  "web_tables": 30,
+  "schemas_parsed": 30,
+  "schemas_enhanced": 24,
+  "databases_built": 23,
+  "sql_prompts": 460,
+  "sql_parsed": 460,
+  "sql_select_only": 460,
+  "sql_no_syntax_error": 455,
+  "sql_no_timeout": 454,
+  "sql_deduplicated": 454,
+  "question_prompts": 454,
+  "question_candidates_valid": 3630,
+  "question_candidates_requested": 3632,
+  "pairs": 454,
+  "cot_prompts": 454,
+  "cot_dropped_fewer_than_3_valid": 1,
+  "cot_dropped_without_sql": 0,
+  "final_samples": 453,
+  "llm_calls_failed": 11
+}

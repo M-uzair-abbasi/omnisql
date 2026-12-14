@@ -47,16 +47,28 @@ Spider test set, 63.9% on BIRD dev) but is still behind GPT-4o on the hardest un
 
 ## 4. What we did
 
-Rebuilding the dataset and retraining the model is out of reach: the authors report 6 days on eight
-80 GB A800 GPUs for the 7B model alone. A reproduction does not need that. The authors released the
-trained models, the pre-built evaluation prompts and their scoring scripts, so we can check their main
-claim (Table 4) directly: run the released **OmniSQL-7B** on the same nine benchmarks, with the same
-prompts and the same decoding settings, and score the answers with their own scripts. If our numbers
-match theirs, the published results hold up.
+We had no GPU, so we implemented every part of the paper that does not need one, and replaced the one
+part that does (training) with the model the authors released. Training is out of reach anyway: the
+authors report 6 days on eight 80 GB A800 GPUs for the 7B model alone.
 
-The model runs on one GPU through vLLM, an inference engine. For each benchmark question it receives a
-prompt containing the database schema (as `CREATE TABLE` statements with two example values per column)
-and the question, writes its reasoning, and ends with a SQL query in a code block.
+| Paper part | What we did | Where |
+|---|---|---|
+| **Data synthesis** (Section 3, the main contribution) | Ran the authors' four-step pipeline end to end with their prompts and filters, Claude as the language model: 30 web tables → 23 databases → 454 SQL queries → 454 questions → **453 finished samples** | `synthesis/pipeline.py` |
+| **Dataset statistics** (Tables 2, 3) | Same statistics on our data, next to SynSQL-2.5M, Spider and BIRD | `synthesis_output/mini/DATASET.md` |
+| **Quality check** (Section 4.5.1, Figure 3) | The authors' four GPT-4o judging prompts, with Claude Sonnet 5.5 as the judge, on 100 of our samples and 100 BIRD samples | `synthesis/judge.py` |
+| **Training** | Not repeated (GPU). We use the trained OmniSQL models the authors released | — |
+| **Main results** (Table 4) | Re-scored the answers OmniSQL-7B/14B/32B gave in the authors' own runs (they published every one) with the paper's own scoring scripts, on 8 of the 9 benchmarks | `scripts/import_released.py`, `rescore_released.sh` |
+| **Comparison with a frontier model** | Claude Haiku 5.5 and Sonnet 5.5 answered the same 100 random questions per benchmark with the same prompt, scored the same way, next to OmniSQL's answers to those questions | `scripts/run_eval.py --backend claude` |
+| **Demo** | A web app: benchmark questions with OmniSQL's and Claude's answers run live, your own questions, our synthetic data | `webapp/` |
+
+We skipped **ScienceBenchmark** in the re-scoring: its database alone is a 4 GB download, too slow on our
+connection in the time we had. Every average we report is therefore over the same 8 benchmarks for us and
+for the paper.
+
+For each benchmark question the model receives a prompt containing the database schema (as `CREATE TABLE`
+statements with two example values per column) and the question, writes its reasoning, and ends with a SQL
+query in a code block. The prompts are the pre-built ones the authors released, so Claude gets exactly the
+text OmniSQL got.
 
 ## 5. How answers are scored
 
@@ -71,20 +83,55 @@ and the question, writes its reasoning, and ends with a SQL query in a code bloc
 
 ## 6. Our results
 
-*To be filled in after the GPU run, from `results/OmniSQL-7B/RESULTS.md`, which puts the paper's number
-and ours side by side for every benchmark.*
+Every table is in **`RESULTS_OVERVIEW.md`** (rebuilt from the result files by `scripts/overview.py`).
+What they show:
+
+1. **The paper's numbers hold up.** Re-scoring the answers from the authors' own runs with their own
+   scripts gives the published Table 4 numbers to within a few tenths of a point (for example BIRD,
+   OmniSQL-7B: 63.8 vs 63.9 greedy, 65.9 vs 66.1 majority; EHRSQL 7B greedy: 34.9 vs 34.9), and Spider
+   test and Spider-DK match exactly for all three sizes. We traced the small gaps question by question on
+   EHRSQL: queries timing out on our slower 4-core laptop, and a few queries that compare against today's
+   date. Spider2.0-SQLite, whose queries are the heaviest, loses 1 to 3 of its 135 questions, consistent
+   with the same timeouts (not traced one by one).
+2. **The synthesis pipeline works with Claude.** 30 web tables became 23 databases and 453 finished
+   samples ($0.04 each), covering all 4 complexity levels and all 9 question styles. Claude builds bigger
+   databases than the paper's models (21 tables and 344 columns per database vs 10 and 74) and writes more
+   complex SQL (2.4 joins per query vs 1.75), because it follows the "enrich the schema" prompt very
+   generously; 8 of 30 enrichment replies even hit the output limit.
+3. **The quality finding reproduces.** With the authors' four judging prompts and Claude as the judge, our
+   synthetic data is rated above BIRD on 13 of 16 criteria (the paper, with GPT-4o: 15 of 16). It loses on
+   normalization (our schemas are huge), unambiguous phrasing (two of the nine styles are vague on purpose)
+   and, narrowly, SQL efficiency.
+4. **A 7B open model matches a small frontier model; a large one is ahead.** On the same 100 questions
+   per benchmark (8 benchmarks), OmniSQL-7B averages 62.5, Claude Haiku 5.5 62.4 and Claude Sonnet 5.5
+   71.0 (GPT-4o on the full benchmarks, from the paper: 59.3). OmniSQL-7B still wins Spider dev (85 vs 81
+   for Sonnet) and Spider-DK, and beats Haiku clearly on the Spider robustness tests (Syn, Realistic).
+   Sonnet's lead comes from the hardest, least familiar benchmarks: Spider2.0-SQLite (31 vs 10) and EHRSQL
+   (69 vs 34). That fits the paper's own picture: OmniSQL is strongest on benchmarks like its training data
+   and weakest on unfamiliar enterprise and medical databases, while being small enough to run privately on
+   one GPU. With 100 questions the margin of error is about ±6-9 points, so only the larger gaps are
+   conclusive.
 
 ## 7. Where our setup differs from the authors'
 
-The scoring scripts and prompts are the authors' own and unchanged. The differences are in how the
-model is run, and none of them changes what the model is asked:
+The scoring scripts, prompts and filters are the authors' own and unchanged. The differences:
 
-- one GPU instead of two;
-- a newer version of vLLM (the authors' version does not support current NVIDIA RTX 50-series cards);
-- no 42 GB CPU memory reservation, which their script requests but our machine does not have.
-
-Because of the different GPU and software versions, small differences of around one point are expected:
-floating-point rounding can flip a handful of answers, and majority voting samples randomly.
+- **Re-scoring, not re-generating.** The SQL we score is the SQL the authors' runs produced. This checks
+  their numbers and their scoring, not the model generation itself (that needs a GPU; our code for it is
+  ready, `run_all.sh`).
+- **A slower computer runs the scorer.** The scorer runs 20 queries at once and counts any query slower
+  than 10 seconds as wrong. On our 4-core laptop a few slow queries time out, which costs a few tenths of
+  a point; we traced every such case on EHRSQL (see the README).
+- **Synthesis with Claude** instead of the paper's open models (Qwen2.5, Llama-3.1, DeepSeek-Coder), at
+  Claude's default temperature (1.0, the only one it accepts) instead of 0.8, and at small scale (30 web
+  tables instead of 19,935; 20 SQL prompts per database instead of 300).
+- **Question selector** uses the same all-mpnet-base-v2 model through ONNX instead of PyTorch.
+- **Judge:** Claude Sonnet 5.5 instead of GPT-4o, 100 + 100 samples instead of 1,000 + 1,000, BIRD dev
+  instead of BIRD train.
+- **ScienceBenchmark** not re-scored (4 GB database).
+- **Scored once at the end.** The authors score every benchmark twice and keep the second result (a warm-up,
+  so slow first reads do not time out). To finish in time, our last runs (Spider dev, Spider-Syn,
+  Spider-Realistic) were scored once; they still match the paper exactly.
 
 ## 8. Limitations of the paper worth noting
 

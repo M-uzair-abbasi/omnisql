@@ -1,0 +1,9 @@
+{
+  "benchmark": "ehrsql",
+  "mode": "majority",
+  "ex": 43.65,
+  "ts": null,
+  "questions": 1008,
+  "scorer": "upstream bird (major_voting)",
+  "seconds": 484.4
+}

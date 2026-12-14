@@ -1,0 +1,9 @@
+{
+  "benchmark": "spider_dk",
+  "mode": "greedy",
+  "ex": 76.3,
+  "ts": null,
+  "questions": 535,
+  "scorer": "upstream spider (greedy_search)",
+  "seconds": 89.9
+}

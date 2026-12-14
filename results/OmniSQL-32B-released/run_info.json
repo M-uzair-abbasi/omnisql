@@ -1,0 +1,130 @@
+{
+  "backend": "authors-released",
+  "predictions_source": "https://drive.google.com/file/d/1Mj6uNQxg-eghNK3-u7Zr0Z7iVuQKSgmz/view",
+  "predictions_zip": "OmniSQL_eval_results.zip",
+  "predictions_zip_sha256": "4319fb3534debf020c6930ff4f7c50a21269cd43f6f0daaa9310a720cb173cd2",
+  "limit": null,
+  "sample": null,
+  "n_samples": 8,
+  "sampling_temperature": 0.8,
+  "scored_on_cpu": "Intel(R) Core(TM) i7-7500U CPU @ 2.70GHz",
+  "python": "3.12.3",
+  "sqlite": "3.45.1",
+  "upstream_commit": "a66d732010c89fac4353488d1c59e0b06f92b742",
+  "model": "seeklhy/OmniSQL-32B",
+  "imported_at": "2026-12-13T22:46:13+00:00",
+  "imported": {
+    "ehrsql": {
+      "greedy": {
+        "file": "OmniSQL_eval_results/OmniSQL-32B_dev_ehrsql/greedy_search_.json",
+        "sha256": "1598b7c8d3b51db2610bf85a40e77b71a1e2575ba4fb5f188f55506ecaab65b0",
+        "questions": 1008,
+        "check": "same prompts in the same order as our prompt file"
+      },
+      "majority": {
+        "file": "OmniSQL_eval_results/OmniSQL-32B_dev_ehrsql/sampling_.json",
+        "sha256": "001fd6cf6075c39c0b9b8e1819e7c6b6504f617b59744e7f88cbf13e27d3bb9d",
+        "questions": 1008,
+        "check": "same prompts in the same order as our prompt file"
+      }
+    },
+    "bird_dev": {
+      "greedy": {
+        "file": "OmniSQL_eval_results/OmniSQL-32B_dev_bird/greedy_search_.json",
+        "sha256": "484b6da6a9356836fda20862ffd3c72ac0b92b13932fdce64967ba79a78b580d",
+        "questions": 1534,
+        "check": "same prompts in the same order as our prompt file"
+      },
+      "majority": {
+        "file": "OmniSQL_eval_results/OmniSQL-32B_dev_bird/sampling_.json",
+        "sha256": "5eb8ed3ba31f2731cf856d04553ebce441680538783f5742a7b2f73e6fc3dbfc",
+        "questions": 1534,
+        "check": "same prompts in the same order as our prompt file"
+      }
+    },
+    "spider_test": {
+      "greedy": {
+        "file": "OmniSQL_eval_results/OmniSQL-32B_test_spider/greedy_search_.json",
+        "sha256": "07d062f9a5a116a912310d4b8aed4525ee88ce96530b191d95edbd47050999f5",
+        "questions": 2147,
+        "check": "same prompts in the same order as our prompt file"
+      },
+      "majority": {
+        "file": "OmniSQL_eval_results/OmniSQL-32B_test_spider/sampling_.json",
+        "sha256": "da4daa285f75e2d54901c08f1d7f4e0dbaa1babc1d271be4578da39b181cc919",
+        "questions": 2147,
+        "check": "same prompts in the same order as our prompt file"
+      }
+    },
+    "spider_dk": {
+      "greedy": {
+        "file": "OmniSQL_eval_results/OmniSQL-32B_dev_spider_dk/greedy_search_.json",
+        "sha256": "cbf0915865cc582b033eae215aae55d3f9bb6ab94d401088185d348a3089a4ee",
+        "questions": 535,
+        "check": "same prompts in the same order as our prompt file"
+      },
+      "majority": {
+        "file": "OmniSQL_eval_results/OmniSQL-32B_dev_spider_dk/sampling_.json",
+        "sha256": "2fa693fe57c279cd00c2343f1ef33e7d49c6d76fc8af6bcbf6a23c66f0f2add1",
+        "questions": 535,
+        "check": "same prompts in the same order as our prompt file"
+      }
+    },
+    "spider2_sqlite": {
+      "greedy": {
+        "file": "OmniSQL_eval_results/OmniSQL-32B_test_spider2_sqlite/greedy_search_.json",
+        "sha256": "3bd34ee687d48c48eb32cca913b19e2af11325b814733092e0213e03486a1cf1",
+        "questions": 135,
+        "check": "same prompts in the same order as our prompt file"
+      },
+      "majority": {
+        "file": "OmniSQL_eval_results/OmniSQL-32B_test_spider2_sqlite/sampling_.json",
+        "sha256": "9a62b66ed479fae6dccae564e8c442ba713045392cf2c8136a06de8875c47b9e",
+        "questions": 135,
+        "check": "same prompts in the same order as our prompt file"
+      }
+    },
+    "spider_dev": {
+      "greedy": {
+        "file": "OmniSQL_eval_results/OmniSQL-32B_dev_spider/greedy_search_.json",
+        "sha256": "77c16fb492a22204cb307502027bd1e372393d77599b98cec1aba6ac815c039f",
+        "questions": 1034,
+        "check": "same prompts in the same order as our prompt file"
+      },
+      "majority": {
+        "file": "OmniSQL_eval_results/OmniSQL-32B_dev_spider/sampling_.json",
+        "sha256": "c0ec05b5e681623e713609979d5beee91d08dba42b7319b5d7828f908420597f",
+        "questions": 1034,
+        "check": "same prompts in the same order as our prompt file"
+      }
+    },
+    "spider_syn": {
+      "greedy": {
+        "file": "OmniSQL_eval_results/OmniSQL-32B_dev_spider_syn/greedy_search_.json",
+        "sha256": "241ac064452ffcc3885eb327fb1dcd650d81c33af89a2a20dd0e7b816fc5f7a7",
+        "questions": 1034,
+        "check": "same prompts in the same order as our prompt file"
+      },
+      "majority": {
+        "file": "OmniSQL_eval_results/OmniSQL-32B_dev_spider_syn/sampling_.json",
+        "sha256": "75664be242e3f8aaf1f58bfb179360d013f537e34af792caf1706f8e565bedb8",
+        "questions": 1034,
+        "check": "same prompts in the same order as our prompt file"
+      }
+    },
+    "spider_realistic": {
+      "greedy": {
+        "file": "OmniSQL_eval_results/OmniSQL-32B_dev_spider_realistic/greedy_search_.json",
+        "sha256": "2be5d97bccd5ee3954ded54bc07f031c0716eaf5ebc03f46926f7a62c360e977",
+        "questions": 508,
+        "check": "same prompts in the same order as our prompt file"
+      },
+      "majority": {
+        "file": "OmniSQL_eval_results/OmniSQL-32B_dev_spider_realistic/sampling_.json",
+        "sha256": "9cd3b4e2d6aadeec5e36d0a65422928902251130114ca7f9d7fdc4e2773d7a96",
+        "questions": 508,
+        "check": "same prompts in the same order as our prompt file"
+      }
+    }
+  }
+}

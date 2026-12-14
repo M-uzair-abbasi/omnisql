@@ -1,0 +1,1947 @@
+Done: 2 0
+Done: 0 0
+Done: 1 0
+Done: 8 0
+Done: 3 1
+Done: 6 0
+Done: 5 0
+Done: 4 0
+Done: 17 1
+Done: 21 0
+Done: 14 1
+Done: 22 0
+Done: 28 0
+Done: 29 0
+Done: 13 1
+Done: 27 0
+Done: 23 0
+Done: 36 0
+Done: 7 0
+Done: 25 0
+Done: 37 0
+Done: 38 0
+Done: 40 0
+Done: 35 0
+Done: 24 1
+Done: 42 1
+Done: 45 1
+Done: 10 1
+Done: 16 1
+Done: 43 0
+Done: 41 0
+Done: 39 0
+Done: 44 0
+Done: 49 1
+Done: 53 0
+Done: 50 1
+Done: 9 0
+Done: 56 1
+Done: 57 0
+Done: 58 0
+Done: 30 0
+Done: 59 0
+Done: 18 1
+Done: 62 0
+Done: 12 0
+Done: 32 0
+Done: 33 0
+Done: 60 0
+Done: 64 1
+Done: 63 1
+Done: 15 0
+Done: 61 0
+Done: 67 0
+Done: 66 1
+Done: 68 1
+Done: 74 1
+Done: 75 1
+Done: 76 0
+Done: 46 0
+Done: 70 1
+Done: 78 0
+Done: 79 1
+Done: 80 1
+Done: 77 1
+Done: 71 0
+Done: 84 0
+Done: 85 1
+Done: 69 1
+Done: 52 0
+Done: 81 0
+Done: 82 0
+Done: 51 1
+Done: 72 1
+Done: 86 1
+Done: 91 0
+Done: 88 1
+Done: 93 1
+Done: 96 0
+Done: 87 1
+Done: 26 0
+Done: 11 1
+Done: 94 0
+Done: 98 0
+Done: 89 1
+Done: 65 0
+Done: 73 0
+Done: 99 0
+Done: 97 1
+Done: 90 1
+Done: 34 0
+Done: 31 0
+Done: 54 1
+Done: 83 0
+Done: 95 1
+Done: 20 0
+Done: 19 0
+Done: 47 0
+Done: 48 0
+Done: 55 0
+Exception ignored in thread started by: <bound method Thread._bootstrap of <StoppableThread(Thread-2 (funcwrap), started daemon 133989067880128)>>
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/threading.py", line 1030, in _bootstrap
+    self._bootstrap_inner()
+  File "/usr/lib/python3.12/threading.py", line 1077, in _bootstrap_inner
+    self._delete()
+  File "/usr/lib/python3.12/threading.py", line 1106, in _delete
+    def _delete(self):
+
+func_timeout.dafunc.FunctionTimedOut-5471581006386499453: Function compare_sql (args=(48, '/home/muhammad-uzair/omnisql/upstream/OmniSQL/train_and_evaluate/data/EHRSQL/database/mimic_iii/mimic_iii.sqlite', 'cost of ziprasidone and how much does it cost.', "select distinct cost.cost from cost where cost.event_type = 'prescriptions' and cost.event_id in ( select prescriptions.row_id from prescriptions where prescriptions.drug = 'ziprasidone' )", "SELECT SUM(COST) AS total_cost\nFROM COST\nJOIN PRESCRIPTIONS ON COST.HADM_ID = PRESCRIPTIONS.HADM_ID\nWHERE PRESCRIPTIONS.DRUG = 'ziprasidone';")) (kwargs={}) timed out after 10.000000 seconds.
+
+Done: 92 0
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+question: what is the cost of taking a urinary sodium lab test?
+GT: select distinct cost.cost from cost where cost.eventtype = 'lab' and cost.eventid in ( select lab.labid from lab where lab.labname = 'urinary sodium' )
+Pred: SELECT cost.cost
+FROM lab
+JOIN cost ON lab.patientunitstayid = cost.patientunitstayid
+WHERE lab.labname = 'urinary sodium';
+------------------------------
+question: tell me the cost of a prescription drug called lorazepam 0.5 mg tab?
+GT: select distinct cost.cost from cost where cost.eventtype = 'medication' and cost.eventid in ( select medication.medicationid from medication where medication.drugname = 'lorazepam 0.5 mg tab' )
+Pred: SELECT cost.cost
+FROM medication
+JOIN cost ON medication.patientunitstayid = cost.patientunitstayid
+WHERE medication.drugname = 'lorazepam 0.5 mg tab';
+------------------------------
+question: how much is the cost of the drug overdose- general - multiple agents ingested diagnosing?
+GT: select distinct cost.cost from cost where cost.eventtype = 'diagnosis' and cost.eventid in ( select diagnosis.diagnosisid from diagnosis where diagnosis.diagnosisname = 'drug overdose- general - multiple agents ingested' )
+Pred: SELECT cost.cost
+FROM diagnosis
+JOIN cost ON diagnosis.patientunitstayid = cost.patientunitstayid
+WHERE diagnosis.diagnosisname = 'drug overdose- general - multiple agents ingested';
+------------------------------
+question: what is patient 017-101426's change in weight from the last value measured on the last hospital visit compared to the first value measured on the last hospital visit?
+GT: select ( select patient.admissionweight from patient where patient.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '017-101426' and patient.hospitaldischargetime is not null order by patient.hospitaladmittime desc limit 1 ) and patient.admissionweight is not null order by patient.unitadmittime desc limit 1 ) - ( select patient.admissionweight from patient where patient.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '017-101426' and patient.hospitaldischargetime is not null order by patient.hospitaladmittime desc limit 1 ) and patient.admissionweight is not null order by patient.unitadmittime asc limit 1 )
+Pred: SELECT 
+    dischargeweight - admissionweight AS weight_change
+FROM 
+    patient
+WHERE 
+    uniquepid = '017-101426'
+ORDER BY 
+    hospitaladmittime DESC
+LIMIT 1;
+------------------------------
+question: how many days have elapsed since patient 027-165214 was admitted to the hospital currently?
+GT: select 1 * ( strftime('%j',current_time) - strftime('%j',patient.hospitaladmittime) ) from patient where patient.uniquepid = '027-165214' and patient.hospitaldischargetime is null
+Pred: SELECT julianday('now') - julianday(hospitaladmittime) AS days_since_admission
+FROM patient
+WHERE uniquepid = '027-165214';
+------------------------------
+question: how many hours have passed since patient 021-80293 was admitted to icu?
+GT: select 24 * ( strftime('%j',current_time) - strftime('%j',patient.unitadmittime) ) from patient where patient.uniquepid = '021-80293' and patient.unitdischargetime is null
+Pred: SELECT 
+    (julianday(datetime('now')) - julianday(unitadmittime)) * 24 AS hours_since_admission
+FROM 
+    patient
+WHERE 
+    uniquepid = '021-80293';
+------------------------------
+question: how many hours have elapsed since patient 021-111547 was last diagnosed with esrd (end stage renal disease) during the current hospital encounter?
+GT: select 24 * ( strftime('%j',current_time) - strftime('%j',diagnosis.diagnosistime) ) from diagnosis where diagnosis.patientunitstayid in ( select patient.patientunitstayid from patient where patient.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '021-111547' and patient.hospitaldischargetime is null ) ) and diagnosis.diagnosisname = 'esrd (end stage renal disease)' order by diagnosis.diagnosistime desc limit 1
+Pred: SELECT 
+    (julianday(datetime('now')) - julianday(MAX(T2.diagnosistime))) * 24 AS hours_since_diagnosis
+FROM 
+    patient AS T1
+JOIN 
+    diagnosis AS T2
+ON 
+    T1.patientunitstayid = T2.patientunitstayid
+WHERE 
+    T1.uniquepid = '021-111547' 
+    AND T2.diagnosisname = 'esrd (end stage renal disease)';
+------------------------------
+question: how many days have elapsed since patient 022-78423 had his first propofol prescription during the current hospital encounter?
+GT: select 1 * ( strftime('%j',current_time) - strftime('%j',medication.drugstarttime) ) from medication where medication.patientunitstayid in ( select patient.patientunitstayid from patient where patient.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '022-78423' ) and patient.hospitaldischargetime is null ) and medication.drugname = 'propofol' order by medication.drugstarttime asc limit 1
+Pred: T2.drugstarttime = (
+         SELECT MIN(drugstarttime)
+         FROM medication
+         WHERE drugname = 'propofol'
+     )
+------------------------------
+question: how many hours have elapsed since the first time that patient 030-52327 had a continuous infusion meds intake on the current intensive care unit visit?
+GT: select 24 * ( strftime('%j',current_time) - strftime('%j',intakeoutput.intakeoutputtime) ) from intakeoutput where intakeoutput.patientunitstayid in ( select patient.patientunitstayid from patient where patient.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '030-52327' ) and patient.unitdischargetime is null ) and intakeoutput.celllabel = 'continuous infusion meds' and intakeoutput.cellpath like '%intake%' order by intakeoutput.intakeoutputtime asc limit 1
+Pred: SELECT 
+    (julianday('now') - julianday(MIN(T2.intakeoutputtime))) * 24 AS hours_since_intake
+FROM 
+    patient AS T1
+JOIN 
+    intakeoutput AS T2
+ON 
+    T1.patientunitstayid = T2.patientunitstayid
+WHERE 
+    T1.uniquepid = '030-52327'
+    AND T2.celllabel = 'continuous infusion meds';
+------------------------------
+question: what is patient 013-11660's maximum wbc x 1000 value?
+GT: select max(lab.labresult) from lab where lab.patientunitstayid in ( select patient.patientunitstayid from patient where patient.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '013-11660' ) ) and lab.labname = 'wbc x 1000'
+Pred: SELECT MAX(labresult) AS max_wbc
+FROM patient AS p
+JOIN lab AS l ON p.patientunitstayid = l.patientunitstayid
+WHERE p.uniquepid = '013-11660' AND l.labname = 'WBC x 1000';
+------------------------------
+question: how much is patient 030-16826's total hospital bill during their stay until 2104?
+GT: select sum(cost.cost) from cost where cost.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '030-16826' ) and strftime('%y',cost.chargetime) <= '2104'
+Pred: SELECT SUM(cost) AS total_bill
+FROM cost
+WHERE uniquepid = '030-16826'
+  AND chargetime LIKE '2104%';
+------------------------------
+question: tell me the time when patient 027-136480 measured respiration for the last time since 238 days ago?
+GT: select vitalperiodic.observationtime from vitalperiodic where vitalperiodic.patientunitstayid in ( select patient.patientunitstayid from patient where patient.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '027-136480' ) ) and vitalperiodic.respiration is not null and datetime(vitalperiodic.observationtime) >= datetime(current_time,'-238 day') order by vitalperiodic.observationtime desc limit 1
+Pred: SELECT MAX(T2.observationtime) AS last_respiration_time
+FROM patient AS T1
+JOIN vitalperiodic AS T2
+ON T1.patientunitstayid = T2.patientunitstayid
+WHERE T1.uniquepid = '027-136480'
+  AND T2.respiration IS NOT NULL
+  AND T2.observationtime >= datetime('now', '-238 days');
+------------------------------
+question: what was the first time that the sao2 of patient 017-9785 was, , greater than 88.0?
+GT: select vitalperiodic.observationtime from vitalperiodic where vitalperiodic.patientunitstayid in ( select patient.patientunitstayid from patient where patient.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '017-9785' ) ) and vitalperiodic.sao2 > 88.0 and vitalperiodic.sao2 is not null order by vitalperiodic.observationtime asc limit 1
+Pred: SELECT 
+    T2.observationtime 
+FROM 
+    patient AS T1 
+JOIN 
+    vitalperiodic AS T2 
+ON 
+    T1.patientunitstayid = T2.patientunitstayid 
+WHERE 
+    T1.uniquepid = '017-9785' 
+    AND T2.sao2 > 88.0 
+ORDER BY 
+    T2.observationtime ASC 
+LIMIT 1;
+------------------------------
+question: patient 004-32407 was admitted into the hospital the last year?
+GT: select count(*)>0 from patient where patient.uniquepid = '004-32407' and datetime(patient.hospitaladmittime,'start of year') = datetime(current_time,'start of year','-1 year')
+Pred: SELECT uniquepid
+FROM patient
+WHERE uniquepid = '004-32407'
+  AND strftime('%Y', hospitaladmittime) >= strftime('%Y', 'now') - 1;
+------------------------------
+question: was patient 012-63427 admitted into an emergency room since 3 years ago?
+GT: select count(*)>0 from patient where patient.uniquepid = '012-63427' and patient.hospitaladmitsource = 'emergency department' and datetime(patient.unitadmittime) >= datetime(current_time,'-3 year')
+Pred: SELECT uniquepid
+FROM patient
+WHERE uniquepid = '012-63427'
+  AND hospitaladmitsource = 'emergency room'
+  AND hospitaladmittime >= datetime('now', '-3 years');
+------------------------------
+question: patient 007-8693 has undergone therapeutic antibacterials - penicillins last year?
+GT: select count(*)>0 from treatment where treatment.patientunitstayid in ( select patient.patientunitstayid from patient where patient.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '007-8693' ) ) and treatment.treatmentname = 'therapeutic antibacterials - penicillins' and datetime(treatment.treatmenttime,'start of year') = datetime(current_time,'start of year','-1 year')
+Pred: SELECT 1
+FROM patient AS p
+JOIN treatment AS t ON p.patientunitstayid = t.patientunitstayid
+WHERE p.uniquepid = '007-8693'
+  AND t.treatmentname = 'therapeutic antibacterials - penicillins'
+  AND t.treatmenttime >= datetime('now', '-1 year')
+LIMIT 1;
+------------------------------
+question: until 02/2105 has morphine, ondansetron or vancomycin consult to pharmacy been prescribed for patient 029-22492?
+GT: select count(*)>0 from medication where medication.patientunitstayid in ( select patient.patientunitstayid from patient where patient.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '029-22492' ) ) and medication.drugname in ( 'morphine', 'ondansetron', 'vancomycin consult to pharmacy' ) and strftime('%y-%m',medication.drugstarttime) <= '2105-02'
+Pred: SELECT 
+    medication.drugname 
+FROM 
+    medication 
+JOIN 
+    patient 
+ON 
+    medication.patientunitstayid = patient.patientunitstayid 
+WHERE 
+    patient.uniquepid = '029-22492' 
+    AND medication.drugname IN ('morphine', 'ondansetron', 'vancomycin consult to pharmacy') 
+    AND medication.drugstarttime <= '2005-02-21 00:00:00';
+------------------------------
+question: have patient 011-41829 got any lab test in 02/last year?
+GT: select count(*)>0 from lab where lab.patientunitstayid in ( select patient.patientunitstayid from patient where patient.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '011-41829' ) ) and datetime(lab.labresulttime,'start of year') = datetime(current_time,'start of year','-1 year') and strftime('%m',lab.labresulttime) = '02'
+Pred: SELECT labname
+FROM lab
+JOIN patient ON lab.patientunitstayid = patient.patientunitstayid
+WHERE patient.uniquepid = '011-41829'
+  AND strftime('%Y-%m', lab.labresulttime) = strftime('%Y', date('now', '-1 year')) || '-02';
+------------------------------
+question: was patient 016-30273 ever allergic to anything since 3 years ago?
+GT: select count(*)>0 from allergy where allergy.patientunitstayid in ( select patient.patientunitstayid from patient where patient.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '016-30273' ) ) and datetime(allergy.allergytime) >= datetime(current_time,'-3 year')
+Pred: SELECT 
+    allergy.allergyname
+FROM 
+    patient
+JOIN 
+    allergy
+ON 
+    patient.patientunitstayid = allergy.patientunitstayid
+WHERE 
+    patient.uniquepid = '016-30273'
+    AND allergy.allergytime >= datetime('now', '-3 years');
+------------------------------
+question: is there any microbiology test history of patient 031-4423 in 07/last year?
+GT: select count(*)>0 from microlab where microlab.patientunitstayid in ( select patient.patientunitstayid from patient where patient.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '031-4423' ) ) and datetime(microlab.culturetakentime,'start of year') = datetime(current_time,'start of year','-1 year') and strftime('%m',microlab.culturetakentime) = '07'
+Pred: SELECT *
+FROM microlab AS T1
+JOIN patient AS T2 ON T1.patientunitstayid = T2.patientunitstayid
+WHERE T2.uniquepid = '031-4423'
+  AND strftime('%Y', T1.culturetakentime) = strftime('%Y', 'now', '-1 year')
+  AND strftime('%m', T1.culturetakentime) = '07';
+------------------------------
+question: in 09/last year there was any organism found in the first other test of patient 031-16123?
+GT: select count(*)>0 from microlab where microlab.patientunitstayid in ( select patient.patientunitstayid from patient where patient.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '031-16123' ) ) and microlab.culturesite = 'other' and datetime(microlab.culturetakentime,'start of year') = datetime(current_time,'start of year','-1 year') and strftime('%m',microlab.culturetakentime) = '09' order by microlab.culturetakentime asc limit 1
+Pred: SELECT 
+    CASE 
+        WHEN T2.organism IS NOT NULL THEN 'Yes' 
+        ELSE 'No' 
+    END AS organism_found
+FROM 
+    patient AS T1
+JOIN 
+    microlab AS T2 
+ON 
+    T1.patientunitstayid = T2.patientunitstayid
+WHERE 
+    T1.uniquepid = '031-16123' 
+    AND T2.culturesite = 'other' 
+    AND strftime('%Y-%m', T2.culturetakentime) = strftime('%Y-%m', 'now', '-1 year', 'start of month', '+8 months')
+ORDER BY 
+    T2.culturetakentime ASC
+LIMIT 1;
+------------------------------
+question: tell me whether patient 027-149724 experienced any event of urine catheter since 06/05/2103?
+GT: select count(*)>0 from intakeoutput where intakeoutput.patientunitstayid in ( select patient.patientunitstayid from patient where patient.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '027-149724' ) ) and intakeoutput.cellpath like '%output%' and intakeoutput.celllabel = 'urine catheter' and strftime('%y-%m-%d',intakeoutput.intakeoutputtime) >= '2103-06-05'
+Pred: SELECT COUNT(*) 
+FROM patient AS T1 
+JOIN intakeoutput AS T2 
+ON T1.patientunitstayid = T2.patientunitstayid 
+WHERE T1.uniquepid = '027-149724' 
+  AND T2.celllabel = 'urine catheter' 
+  AND T2.intakeoutputtime >= '2003-06-05 00:00:00';
+------------------------------
+question: tell me whether patient 021-172222's systemicsystolic was ever greater than 103.0 in 11/last year?
+GT: select count(*)>0 from vitalperiodic where vitalperiodic.patientunitstayid in ( select patient.patientunitstayid from patient where patient.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '021-172222' ) ) and vitalperiodic.systemicsystolic > 103.0 and vitalperiodic.systemicsystolic is not null and datetime(vitalperiodic.observationtime,'start of year') = datetime(current_time,'start of year','-1 year') and strftime('%m',vitalperiodic.observationtime) = '11'
+Pred: SELECT 
+    T1.uniquepid, 
+    T2.systemicsystolic 
+FROM 
+    patient AS T1 
+JOIN 
+    vitalperiodic AS T2 
+ON 
+    T1.patientunitstayid = T2.patientunitstayid 
+WHERE 
+    T1.uniquepid = '021-172222' 
+    AND T2.systemicsystolic > 103.0 
+    AND strftime('%Y', T2.observationtime) = strftime('%Y', 'now') - 1 
+    AND strftime('%m', T2.observationtime) = '11';
+------------------------------
+question: what is the monthly maximum mcv level of patient 027-94756 in their first hospital visit?
+GT: select max(lab.labresult) from lab where lab.patientunitstayid in ( select patient.patientunitstayid from patient where patient.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '027-94756' and patient.hospitaldischargetime is not null order by patient.hospitaladmittime asc limit 1 ) ) and lab.labname = 'mcv' group by strftime('%y-%m',lab.labresulttime)
+Pred: SELECT 
+    strftime('%Y-%m', labresulttime) AS month,
+    MAX(labresult) AS max_mcv
+FROM 
+    patient AS p
+JOIN 
+    lab AS l
+ON 
+    p.patientunitstayid = l.patientunitstayid
+WHERE 
+    p.uniquepid = '027-94756'
+    AND l.labname = 'mcv'
+    AND p.hospitaladmittime = (
+        SELECT MIN(hospitaladmittime)
+        FROM patient
+        WHERE uniquepid = '027-94756'
+    )
+GROUP BY 
+    strftime('%Y-%m', labresulttime)
+ORDER BY 
+    strftime('%Y-%m', labresulttime);
+------------------------------
+question: show me patient 013-17922's daily maximum mchc since 160 months ago.
+GT: select max(lab.labresult) from lab where lab.patientunitstayid in ( select patient.patientunitstayid from patient where patient.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '013-17922' ) ) and lab.labname = 'mchc' and datetime(lab.labresulttime) >= datetime(current_time,'-160 month') group by strftime('%y-%m-%d',lab.labresulttime)
+Pred: SELECT 
+    strftime('%Y-%m-%d', labresulttime) AS date, 
+    MAX(labresult) AS daily_max_mchc
+FROM 
+    patient AS p
+JOIN 
+    lab AS l
+ON 
+    p.patientunitstayid = l.patientunitstayid
+WHERE 
+    p.uniquepid = '013-17922' 
+    AND l.labname = 'mchc' 
+    AND l.labresulttime >= datetime('now', '-160 months')
+GROUP BY 
+    strftime('%Y-%m-%d', labresulttime);
+------------------------------
+question: i would like to know the yearly average sao2 of patient 007-16517 since 1 month ago.
+GT: select avg(vitalperiodic.sao2) from vitalperiodic where vitalperiodic.patientunitstayid in ( select patient.patientunitstayid from patient where patient.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '007-16517' ) ) and vitalperiodic.sao2 is not null and datetime(vitalperiodic.observationtime) >= datetime(current_time,'-1 month') group by strftime('%y',vitalperiodic.observationtime)
+Pred: SELECT 
+    strftime('%Y', T2.observationtime) AS year, 
+    AVG(T2.sao2) AS yearly_average_sao2
+FROM 
+    patient AS T1
+JOIN 
+    vitalperiodic AS T2 
+ON 
+    T1.patientunitstayid = T2.patientunitstayid
+WHERE 
+    T1.uniquepid = '007-16517' 
+    AND T2.observationtime >= datetime('now', '-1 month')
+GROUP BY 
+    year;
+------------------------------
+question: how many times is warfarin sodium 5 mg po tabs ordered for patient 028-50921 since 2100?
+GT: select count(*) from medication where medication.patientunitstayid in ( select patient.patientunitstayid from patient where patient.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '028-50921' ) ) and medication.drugname = 'warfarin sodium 5 mg po tabs' and strftime('%y',medication.drugstarttime) >= '2100'
+Pred: SELECT COUNT(*) 
+FROM medication AS T1 
+JOIN patient AS T2 
+ON T1.patientunitstayid = T2.patientunitstayid 
+WHERE T1.drugname = 'warfarin sodium 5 mg po tabs' 
+  AND T2.uniquepid = '028-50921' 
+  AND T1.drugstarttime >= '2100-01-01 00:00:00';
+------------------------------
+question: how many people are current patients aged 50s?
+GT: select count( distinct patient.uniquepid ) from patient where patient.hospitaldischargetime is null and patient.age between 50 and 59
+Pred: SELECT COUNT(*) 
+FROM patient 
+WHERE CAST(SUBSTR(age, 1, 2) AS INTEGER) BETWEEN 50 AND 59 
+  AND hospitaldischargestatus != 'expired';
+------------------------------
+question: for patients diagnosed with sepsis - sepsis with single organ dysfunction- metabolic encephalopathy, give me the two year survival probability.
+GT: select sum( case when patient.hospitaldischargestatus = 'alive' then 1 when strftime('%j',patient.hospitaldischargetime) - strftime('%j',t2.diagnosistime) > 2 * 365 then 1 else 0 end ) * 100 / count(*) from ( select t1.uniquepid, t1.diagnosistime from ( select patient.uniquepid, diagnosis.diagnosistime from diagnosis join patient on diagnosis.patientunitstayid = patient.patientunitstayid where diagnosis.diagnosisname = 'sepsis - sepsis with single organ dysfunction- metabolic encephalopathy' group by patient.uniquepid having min(diagnosis.diagnosistime) = diagnosis.diagnosistime ) as t1 where strftime('%j',current_time) - strftime('%j',t1.diagnosistime) > 2 * 365 ) as t2 join patient on t2.uniquepid = patient.uniquepid
+Pred: SELECT 
+    CAST(SUM(CASE WHEN T2.hospitaldischargestatus = 'alive' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*) AS survival_probability
+FROM 
+    diagnosis AS T1
+JOIN 
+    patient AS T2
+ON 
+    T1.patientunitstayid = T2.patientunitstayid
+WHERE 
+    T1.diagnosisname IN ('sepsis', 'sepsis with single organ dysfunction', 'metabolic encephalopathy');
+------------------------------
+question: among patients diagnosed with ventricular tachycardia, get me the four year survival probability.
+GT: select sum( case when patient.hospitaldischargestatus = 'alive' then 1 when strftime('%j',patient.hospitaldischargetime) - strftime('%j',t2.diagnosistime) > 4 * 365 then 1 else 0 end ) * 100 / count(*) from ( select t1.uniquepid, t1.diagnosistime from ( select patient.uniquepid, diagnosis.diagnosistime from diagnosis join patient on diagnosis.patientunitstayid = patient.patientunitstayid where diagnosis.diagnosisname = 'ventricular tachycardia' group by patient.uniquepid having min(diagnosis.diagnosistime) = diagnosis.diagnosistime ) as t1 where strftime('%j',current_time) - strftime('%j',t1.diagnosistime) > 4 * 365 ) as t2 join patient on t2.uniquepid = patient.uniquepid
+Pred: SELECT 
+    CAST(SUM(CASE WHEN T1.hospitaldischargestatus = 'alive' THEN 1 ELSE 0 END) AS REAL) / COUNT(*) AS survival_probability
+FROM 
+    patient AS T1
+JOIN 
+    diagnosis AS T2
+ON 
+    T1.patientunitstayid = T2.patientunitstayid
+WHERE 
+    T2.diagnosisname = 'ventricular tachycardia';
+------------------------------
+question: what was the four year survival rate for patients who were prescribed warfarin sodium 7.5 mg po tabs after having been diagnosed with anemia - chronic blood loss anemia?
+GT: select sum( case when patient.hospitaldischargestatus = 'alive' then 1 when strftime('%j',patient.hospitaldischargetime) - strftime('%j',t4.diagnosistime) > 4 * 365 then 1 else 0 end ) * 100 / count(*) from ( select t2.uniquepid, t2.diagnosistime from ( select t1.uniquepid, t1.diagnosistime from ( select patient.uniquepid, diagnosis.diagnosistime from diagnosis join patient on diagnosis.patientunitstayid = patient.patientunitstayid where diagnosis.diagnosisname = 'anemia - chronic blood loss anemia' group by patient.uniquepid having min(diagnosis.diagnosistime) = diagnosis.diagnosistime ) as t1 ) as t2 join ( select patient.uniquepid, medication.drugstarttime from medication join patient on medication.patientunitstayid = patient.patientunitstayid where medication.drugname = 'warfarin sodium 7.5 mg po tabs' ) as t3 on t2.uniquepid = t3.uniquepid where t2.diagnosistime < t3.drugstarttime ) as t4 join patient on t4.uniquepid = patient.uniquepid
+Pred: SELECT 
+    CAST(SUM(CASE 
+        WHEN julianday(T3.hospitaldischargetime) - julianday(T1.diagnosistime) >= 1461 THEN 1 
+        ELSE 0 
+    END) AS REAL) * 100 / COUNT(*) AS survival_rate
+FROM 
+    diagnosis AS T1
+JOIN 
+    medication AS T2 
+    ON T1.patientunitstayid = T2.patientunitstayid
+JOIN 
+    patient AS T3 
+    ON T1.patientunitstayid = T3.patientunitstayid
+WHERE 
+    T1.diagnosisname = 'anemia - chronic blood loss anemia'
+    AND T2.drugname = 'warfarin sodium 7.5 mg po tabs'
+    AND T3.hospitaldischargestatus = 'alive';
+------------------------------
+question: what is the minimum hospital bill that includes pneumonia - aspiration?
+GT: select min(t1.c1) from ( select sum(cost.cost) as c1 from cost where cost.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.patientunitstayid in ( select diagnosis.patientunitstayid from diagnosis where diagnosis.diagnosisname = 'pneumonia - aspiration' ) ) group by cost.patienthealthsystemstayid ) as t1
+Pred: SELECT MIN(total_cost) AS minimum_cost
+FROM (
+    SELECT SUM(cost) AS total_cost
+    FROM cost AS T1
+    JOIN diagnosis AS T2
+    ON T1.patientunitstayid = T2.patientunitstayid
+    WHERE T2.diagnosisname = 'pneumonia - aspiration'
+    GROUP BY T1.patientunitstayid
+);
+------------------------------
+question: count the number of patients who were diagnosed with leukemia - acute lymphocytic within 2 months until 2102 after a antiemetic - promethazine procedure.
+GT: select count( distinct t1.uniquepid ) from ( select patient.uniquepid, treatment.treatmenttime from treatment join patient on treatment.patientunitstayid = patient.patientunitstayid where treatment.treatmentname = 'antiemetic - promethazine' and strftime('%y',treatment.treatmenttime) <= '2102' ) as t1 join ( select patient.uniquepid, diagnosis.diagnosistime from diagnosis join patient on diagnosis.patientunitstayid = patient.patientunitstayid where diagnosis.diagnosisname = 'leukemia - acute lymphocytic' and strftime('%y',diagnosis.diagnosistime) <= '2102' ) as t2 where t1.treatmenttime < t2.diagnosistime and datetime(t2.diagnosistime) between datetime(t1.treatmenttime) and datetime(t1.treatmenttime,'+2 month')
+Pred: SELECT COUNT(DISTINCT p.uniquepid)
+FROM treatment t
+JOIN diagnosis d ON t.patientunitstayid = d.patientunitstayid
+JOIN patient p ON t.patientunitstayid = p.patientunitstayid
+WHERE t.treatmentname = 'antiemetic - promethazine'
+  AND d.diagnosisname = 'leukemia - acute lymphocytic'
+  AND JULIANDAY(d.diagnosistime) - JULIANDAY(t.treatmenttime) <= 60;
+------------------------------
+question: what were the numbers of patients who received antiplatelet agent - aspirin within the same month following the diagnosis of chest pain in the last year?
+GT: select count( distinct t1.uniquepid ) from ( select patient.uniquepid, diagnosis.diagnosistime from diagnosis join patient on diagnosis.patientunitstayid = patient.patientunitstayid where diagnosis.diagnosisname = 'chest pain' and datetime(diagnosis.diagnosistime,'start of year') = datetime(current_time,'start of year','-1 year') ) as t1 join ( select patient.uniquepid, treatment.treatmenttime from treatment join patient on treatment.patientunitstayid = patient.patientunitstayid where treatment.treatmentname = 'antiplatelet agent - aspirin' and datetime(treatment.treatmenttime,'start of year') = datetime(current_time,'start of year','-1 year') ) as t2 where t1.diagnosistime < t2.treatmenttime and datetime(t1.diagnosistime,'start of month') = datetime(t2.treatmenttime,'start of month')
+Pred: SELECT COUNT(*)
+FROM diagnosis AS d
+JOIN treatment AS t
+ON d.patientunitstayid = t.patientunitstayid
+WHERE d.diagnosisname = 'chest pain'
+  AND t.treatmentname = 'antiplatelet agent - aspirin'
+  AND d.diagnosistime >= datetime('now', '-1 year')
+  AND strftime('%Y-%m', t.treatmenttime) = strftime('%Y-%m', d.diagnosistime);
+------------------------------
+question: how many patients received mechanical ventilation during the same month after having been diagnosed with hypothyroidism, since 2105?
+GT: select count( distinct t1.uniquepid ) from ( select patient.uniquepid, diagnosis.diagnosistime from diagnosis join patient on diagnosis.patientunitstayid = patient.patientunitstayid where diagnosis.diagnosisname = 'hypothyroidism' and strftime('%y',diagnosis.diagnosistime) >= '2105' ) as t1 join ( select patient.uniquepid, treatment.treatmenttime from treatment join patient on treatment.patientunitstayid = patient.patientunitstayid where treatment.treatmentname = 'mechanical ventilation' and strftime('%y',treatment.treatmenttime) >= '2105' ) as t2 where t1.diagnosistime < t2.treatmenttime and datetime(t1.diagnosistime,'start of month') = datetime(t2.treatmenttime,'start of month')
+Pred: SELECT COUNT(*)
+FROM diagnosis AS d
+JOIN treatment AS t
+ON d.patientunitstayid = t.patientunitstayid
+WHERE d.diagnosisname = 'hypothyroidism'
+  AND t.treatmentname = 'mechanical ventilation'
+  AND strftime('%Y', d.diagnosistime) > '2005'
+  AND strftime('%Y', t.treatmenttime) > '2005'
+  AND strftime('%Y-%m', d.diagnosistime) = strftime('%Y-%m', t.treatmenttime);
+------------------------------
+question: what were the three most prescribed drugs that patients were prescribed within 2 months after the beta blocker - metoprolol procedure since 1 year ago?
+GT: select t3.drugname from ( select t2.drugname, dense_rank() over ( order by count(*) desc ) as c1 from ( select patient.uniquepid, treatment.treatmenttime from treatment join patient on treatment.patientunitstayid = patient.patientunitstayid where treatment.treatmentname = 'beta blocker - metoprolol' and datetime(treatment.treatmenttime) >= datetime(current_time,'-1 year') ) as t1 join ( select patient.uniquepid, medication.drugname, medication.drugstarttime from medication join patient on medication.patientunitstayid = patient.patientunitstayid where datetime(medication.drugstarttime) >= datetime(current_time,'-1 year') ) as t2 on t1.uniquepid = t2.uniquepid where t1.treatmenttime < t2.drugstarttime and datetime(t2.drugstarttime) between datetime(t1.treatmenttime) and datetime(t1.treatmenttime,'+2 month') group by t2.drugname ) as t3 where t3.c1 <= 3
+Pred: SELECT 
+    m.drugname, 
+    COUNT(*) AS prescription_count
+FROM 
+    treatment t
+JOIN 
+    medication m 
+ON 
+    t.patientunitstayid = m.patientunitstayid
+WHERE 
+    t.treatmentname = 'beta blocker - metoprolol'
+    AND t.treatmenttime >= datetime('now', '-1 year')
+    AND m.drugstarttime BETWEEN t.treatmenttime AND datetime(t.treatmenttime, '+2 months')
+GROUP BY 
+    m.drugname
+ORDER BY 
+    prescription_count DESC
+LIMIT 3;
+------------------------------
+question: for patients who were given alpha/beta blocker since 4 years ago, what are the top three most common lab tests that followed within 2 months?
+GT: select t3.labname from ( select t2.labname, dense_rank() over ( order by count(*) desc ) as c1 from ( select patient.uniquepid, treatment.treatmenttime from treatment join patient on treatment.patientunitstayid = patient.patientunitstayid where treatment.treatmentname = 'alpha/beta blocker' and datetime(treatment.treatmenttime) >= datetime(current_time,'-4 year') ) as t1 join ( select patient.uniquepid, lab.labname, lab.labresulttime from lab join patient on lab.patientunitstayid = patient.patientunitstayid where datetime(lab.labresulttime) >= datetime(current_time,'-4 year') ) as t2 on t1.uniquepid = t2.uniquepid where t1.treatmenttime < t2.labresulttime and datetime(t2.labresulttime) between datetime(t1.treatmenttime) and datetime(t1.treatmenttime,'+2 month') group by t2.labname ) as t3 where t3.c1 <= 3
+Pred: SELECT T2.labname, COUNT(*) AS lab_count
+FROM treatment AS T1
+JOIN lab AS T2
+ON T1.patientunitstayid = T2.patientunitstayid
+WHERE T1.treatmentname = 'alpha/beta blocker'
+  AND T1.treatmenttime >= datetime('now', '-4 years')
+  AND T2.labresulttime >= T1.treatmenttime
+  AND T2.labresulttime <= datetime(T1.treatmenttime, '+2 months')
+GROUP BY T2.labname
+ORDER BY lab_count DESC
+LIMIT 3;
+------------------------------
+question: cost of ziprasidone and how much does it cost.
+GT: select distinct cost.cost from cost where cost.event_type = 'prescriptions' and cost.event_id in ( select prescriptions.row_id from prescriptions where prescriptions.drug = 'ziprasidone' )
+Pred: SELECT SUM(COST) AS total_cost
+FROM COST
+JOIN PRESCRIPTIONS ON COST.HADM_ID = PRESCRIPTIONS.HADM_ID
+WHERE PRESCRIPTIONS.DRUG = 'ziprasidone';
+------------------------------
+question: what difference is there in patient 20166's weight second measured on the first hospital visit compared to the first value measured on the first hospital visit?
+GT: select ( select chartevents.valuenum from chartevents where chartevents.icustay_id in ( select icustays.icustay_id from icustays where icustays.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 20166 and admissions.dischtime is not null order by admissions.admittime asc limit 1 ) ) and chartevents.itemid in ( select d_items.itemid from d_items where d_items.label = 'admit wt' and d_items.linksto = 'chartevents' ) order by chartevents.charttime asc limit 1 offset 1 ) - ( select chartevents.valuenum from chartevents where chartevents.icustay_id in ( select icustays.icustay_id from icustays where icustays.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 20166 and admissions.dischtime is not null order by admissions.admittime asc limit 1 ) ) and chartevents.itemid in ( select d_items.itemid from d_items where d_items.label = 'admit wt' and d_items.linksto = 'chartevents' ) order by chartevents.charttime asc limit 1 )
+Pred: -- SQL query to calculate the difference in weight measurements for patient 20166
+WITH FirstAdmission AS (
+    SELECT HADM_ID
+    FROM ADMISSIONS
+    WHERE SUBJECT_ID = 20166
+    ORDER BY ADMITTIME
+    LIMIT 1
+),
+WeightMeasurements AS (
+    SELECT CHARTTIME, VALUENUM
+    FROM CHARTEVENTS
+    WHERE HADM_ID = (SELECT HADM_ID FROM FirstAdmission)
+      AND ITEMID = 501
+    ORDER BY CHARTTIME
+    LIMIT 2
+)
+SELECT 
+    (SELECT VALUENUM FROM WeightMeasurements ORDER BY CHARTTIME DESC LIMIT 1) -
+    (SELECT VALUENUM FROM WeightMeasurements ORDER BY CHARTTIME ASC LIMIT 1) AS weight_difference;
+------------------------------
+question: what is patient 13806's weight difference from the last value measured on the last hospital visit compared to the first value measured on the last hospital visit?
+GT: select ( select chartevents.valuenum from chartevents where chartevents.icustay_id in ( select icustays.icustay_id from icustays where icustays.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 13806 and admissions.dischtime is not null order by admissions.admittime desc limit 1 ) ) and chartevents.itemid in ( select d_items.itemid from d_items where d_items.label = 'admit wt' and d_items.linksto = 'chartevents' ) order by chartevents.charttime desc limit 1 ) - ( select chartevents.valuenum from chartevents where chartevents.icustay_id in ( select icustays.icustay_id from icustays where icustays.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 13806 and admissions.dischtime is not null order by admissions.admittime desc limit 1 ) ) and chartevents.itemid in ( select d_items.itemid from d_items where d_items.label = 'admit wt' and d_items.linksto = 'chartevents' ) order by chartevents.charttime asc limit 1 )
+Pred: (SELECT VALUENUM ...) - (SELECT VALUENUM ...)
+------------------------------
+question: compared to last measured on the first icu visit, was patient 14054's arterial bp [systolic] greater than the value first measured on the first icu visit?
+GT: select ( select chartevents.valuenum from chartevents where chartevents.icustay_id in ( select icustays.icustay_id from icustays where icustays.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 14054 ) and icustays.outtime is not null order by icustays.intime asc limit 1 ) and chartevents.itemid in ( select d_items.itemid from d_items where d_items.label = 'arterial bp [systolic]' and d_items.linksto = 'chartevents' ) order by chartevents.charttime desc limit 1 ) > ( select chartevents.valuenum from chartevents where chartevents.icustay_id in ( select icustays.icustay_id from icustays where icustays.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 14054 ) and icustays.outtime is not null order by icustays.intime asc limit 1 ) and chartevents.itemid in ( select d_items.itemid from d_items where d_items.label = 'arterial bp [systolic]' and d_items.linksto = 'chartevents' ) order by chartevents.charttime asc limit 1 )
+Pred: -- SQL query to compare the last measured value of "arterial bp [systolic]" 
+-- to the first measured value during the first ICU stay for patient 14054
+
+WITH FirstICUStay AS (
+    SELECT 
+        ICUSTAY_ID
+    FROM 
+        ICUSTAYS
+    WHERE 
+        SUBJECT_ID = 14054
+    ORDER BY 
+        INTIME
+    LIMIT 1
+),
+ArterialBPMeasurements AS (
+    SELECT 
+        T1.CHARTTIME,
+        T1.VALUENUM
+    FROM 
+        CHARTEVENTS AS T1
+    INNER JOIN 
+        D_ITEMS AS T2
+    ON 
+        T1.ITEMID = T2.ITEMID
+    INNER JOIN 
+        FirstICUStay AS T3
+    ON 
+        T1.ICUSTAY_ID = T3.ICUSTAY_ID
+    WHERE 
+        T2.LABEL = 'arterial bp [systolic]'
+)
+SELECT 
+    CASE 
+        WHEN MAX(VALUENUM) > MIN(VALUENUM) THEN 'Yes'
+        ELSE 'No'
+    END AS IsLastMeasurementGreater
+FROM 
+    ArterialBPMeasurements;
+------------------------------
+question: how many days has it been since the admission of patient 11826 to the hospital?
+GT: select 1 * ( strftime('%j',current_time) - strftime('%j',admissions.admittime) ) from admissions where admissions.subject_id = 11826 and admissions.dischtime is null
+Pred: SELECT julianday('now') - julianday(ADMITTIME) AS days_since_admission
+FROM ADMISSIONS
+WHERE SUBJECT_ID = 11826;
+------------------------------
+question: how many days have elapsed since patient 5828 was admitted to the intensive care unit currently?
+GT: select 1 * ( strftime('%j',current_time) - strftime('%j',icustays.intime) ) from icustays where icustays.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 5828 ) and icustays.outtime is null
+Pred: SELECT julianday('now') - julianday(INTIME) AS elapsed_days
+FROM ICUSTAYS
+WHERE SUBJECT_ID = 5828;
+------------------------------
+question: how many hours have passed since patient 90663 went to the icu?
+GT: select 24 * ( strftime('%j',current_time) - strftime('%j',icustays.intime) ) from icustays where icustays.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 90663 ) and icustays.outtime is null
+Pred: SELECT 
+    (julianday(datetime('now')) - julianday(INTIME)) * 24 AS hours_since_icu
+FROM 
+    ICUSTAYS
+WHERE 
+    SUBJECT_ID = 90663;
+------------------------------
+question: how many days has it been since patient 1561 first received a .45% normal saline intake on the current icu visit?
+GT: select 1 * ( strftime('%j',current_time) - strftime('%j',inputevents_cv.charttime) ) from inputevents_cv where inputevents_cv.icustay_id in ( select icustays.icustay_id from icustays where icustays.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 1561 ) and icustays.outtime is null ) and inputevents_cv.itemid in ( select d_items.itemid from d_items where d_items.label = '.45% normal saline' and d_items.linksto = 'inputevents_cv' ) order by inputevents_cv.charttime asc limit 1
+Pred: SELECT 
+    JULIANDAY('now') - JULIANDAY(MIN(T1.CHARTTIME)) AS days_since_intake
+FROM 
+    CHARTEVENTS AS T1
+JOIN 
+    D_ITEMS AS T2 ON T1.ITEMID = T2.ITEMID
+JOIN 
+    ICUSTAYS AS T3 ON T1.SUBJECT_ID = T3.SUBJECT_ID
+WHERE 
+    T1.SUBJECT_ID = 1561
+    AND T2.LABEL = '.45% normal saline'
+    AND T1.CHARTTIME >= T3.INTIME;
+------------------------------
+question: how much patient 14203 weighs during the first hospital encounter for the first time.
+GT: select chartevents.valuenum from chartevents where chartevents.icustay_id in ( select icustays.icustay_id from icustays where icustays.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 14203 and admissions.dischtime is not null order by admissions.admittime asc limit 1 ) ) and chartevents.itemid in ( select d_items.itemid from d_items where d_items.label = 'admit wt' and d_items.linksto = 'chartevents' ) order by chartevents.charttime asc limit 1
+Pred: SELECT 
+    T2.VALUENUM AS weight, 
+    T2.VALUEUOM AS unit
+FROM 
+    ADMISSIONS AS T1
+JOIN 
+    CHARTEVENTS AS T2 
+ON 
+    T1.HADM_ID = T2.HADM_ID
+WHERE 
+    T1.SUBJECT_ID = 14203 
+    AND T2.ITEMID = 762 
+    AND T1.ADMITTIME = (
+        SELECT MIN(ADMITTIME) 
+        FROM ADMISSIONS 
+        WHERE SUBJECT_ID = 14203
+    );
+------------------------------
+question: what procedure did patient 30171 receive for the first time in the last hospital encounter?
+GT: select d_icd_procedures.short_title from d_icd_procedures where d_icd_procedures.icd9_code in ( select procedures_icd.icd9_code from procedures_icd where procedures_icd.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 30171 and admissions.dischtime is not null order by admissions.admittime desc limit 1 ) order by procedures_icd.charttime asc limit 1 )
+Pred: SELECT T2.ICD9_CODE
+FROM ADMISSIONS AS T1
+JOIN PROCEDURES_ICD AS T2
+ON T1.HADM_ID = T2.HADM_ID
+WHERE T1.SUBJECT_ID = 30171
+ORDER BY T1.ADMITTIME DESC, T2.CHARTTIME ASC
+LIMIT 1;
+------------------------------
+question: what is the total of d10w intake that patient 17694 has received on the last intensive care unit visit?
+GT: select sum(inputevents_cv.amount) from inputevents_cv where inputevents_cv.icustay_id in ( select icustays.icustay_id from icustays where icustays.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 17694 ) and icustays.outtime is not null order by icustays.intime desc limit 1 ) and inputevents_cv.itemid in ( select d_items.itemid from d_items where d_items.label = 'd10w' and d_items.linksto = 'inputevents_cv' )
+Pred: SELECT 
+    SUM(T3.VALUENUM) AS total_d10w_intake
+FROM 
+    D_ITEMS AS T1
+INNER JOIN 
+    CHARTEVENTS AS T3 
+    ON T1.ITEMID = T3.ITEMID
+INNER JOIN 
+    ICUSTAYS AS T2 
+    ON T3.ICUSTAY_ID = T2.ICUSTAY_ID
+WHERE 
+    T1.LABEL = 'd10w'
+    AND T2.SUBJECT_ID = 17694
+ORDER BY 
+    T2.INTIME DESC
+LIMIT 1;
+------------------------------
+question: get me patient 739's total input on 12/23/this year.
+GT: select sum(inputevents_cv.amount) from inputevents_cv where inputevents_cv.icustay_id in ( select icustays.icustay_id from icustays where icustays.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 739 ) ) and datetime(inputevents_cv.charttime,'start of year') = datetime(current_time,'start of year','-0 year') and strftime('%m-%d',inputevents_cv.charttime) = '12-23'
+Pred: SELECT SUM(AMOUNT) AS total_input
+FROM INPUTEVENTS_CV
+WHERE SUBJECT_ID = 739
+  AND CHARTTIME LIKE '%-12-23%';
+------------------------------
+question: give me patient 1114's total volume of output on 12/24/this year.
+GT: select sum(outputevents.value) from outputevents where outputevents.icustay_id in ( select icustays.icustay_id from icustays where icustays.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 1114 ) ) and datetime(outputevents.charttime,'start of year') = datetime(current_time,'start of year','-0 year') and strftime('%m-%d',outputevents.charttime) = '12-24'
+Pred: SELECT SUM(VALUE) AS total_output_volume
+FROM OUTPUTEVENTS
+WHERE SUBJECT_ID = 1114
+  AND STRFTIME('%m-%d', CHARTTIME) = '12-24';
+------------------------------
+question: how much is the total hospital cost of patient 8245 in the last year?
+GT: select sum(cost.cost) from cost where cost.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 8245 ) and datetime(cost.chargetime,'start of year') = datetime(current_time,'start of year','-1 year')
+Pred: SELECT SUM(COST) AS total_cost
+FROM COST
+WHERE SUBJECT_ID = 8245
+  AND CHARGETIME >= datetime('now', '-1 year');
+------------------------------
+question: calculate the length of stay of the first stay of patient 27392 in the icu.
+GT: select strftime('%j',icustays.outtime) - strftime('%j',icustays.intime) from icustays where icustays.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 27392 ) and icustays.outtime is not null order by icustays.intime asc limit 1
+Pred: SELECT 
+    julianday(OUTTIME) - julianday(INTIME) AS LENGTH_OF_STAY
+FROM 
+    ICUSTAYS
+WHERE 
+    SUBJECT_ID = 27392
+ORDER BY 
+    INTIME
+LIMIT 1;
+------------------------------
+question: has patient 12775 had any kind of diagnosis in this year?
+GT: select count(*)>0 from diagnoses_icd where diagnoses_icd.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 12775 ) and datetime(diagnoses_icd.charttime,'start of year') = datetime(current_time,'start of year','-0 year')
+Pred: SELECT SUBJECT_ID
+FROM DIAGNOSES_ICD
+WHERE SUBJECT_ID = 12775
+  AND strftime('%Y', CHARTTIME) = strftime('%Y', 'now');
+------------------------------
+question: have vial been prescribed to patient 23475?
+GT: select count(*)>0 from prescriptions where prescriptions.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 23475 ) and prescriptions.drug = 'vial'
+Pred: SELECT * 
+FROM PRESCRIPTIONS 
+WHERE DRUG = "vial" 
+  AND SUBJECT_ID = 23475;
+------------------------------
+question: has metoclopramide ever been prescribed to patient 10855 in 2105?
+GT: select count(*)>0 from prescriptions where prescriptions.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 10855 ) and prescriptions.drug = 'metoclopramide' and strftime('%y',prescriptions.startdate) = '2105'
+Pred: SELECT 
+    CASE 
+        WHEN COUNT(*) > 0 THEN 1 
+        ELSE 0 
+    END AS result
+FROM PRESCRIPTIONS
+WHERE 
+    SUBJECT_ID = 10855 
+    AND STARTDATE LIKE '2105%' 
+    AND DRUG = 'metoclopramide';
+------------------------------
+question: patient 60136 has been tested for granular casts in this hospital encounter?
+GT: select count(*)>0 from labevents where labevents.itemid in ( select d_labitems.itemid from d_labitems where d_labitems.label = 'granular casts' ) and labevents.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 60136 and admissions.dischtime is null )
+Pred: SELECT 
+    T1.SUBJECT_ID
+FROM 
+    PATIENTS AS T1
+JOIN 
+    ADMISSIONS AS T2 
+    ON T1.SUBJECT_ID = T2.SUBJECT_ID
+JOIN 
+    LABEVENTS AS T3 
+    ON T2.HADM_ID = T3.HADM_ID
+JOIN 
+    D_LABITEMS AS T4 
+    ON T3.ITEMID = T4.ITEMID
+WHERE 
+    T1.SUBJECT_ID = 60136 
+    AND T4.LABEL = 'granular casts';
+------------------------------
+question: is there any microbiology test history for patient 71558's viral culture: r/o cytomegalovirus since 10/2102?
+GT: select count(*)>0 from microbiologyevents where microbiologyevents.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 71558 ) and microbiologyevents.spec_type_desc = 'viral culture: r/o cytomegalovirus' and strftime('%y-%m',microbiologyevents.charttime) >= '2102-10'
+Pred: SELECT EXISTS (
+    SELECT 1
+    FROM MICROBIOLOGYEVENTS
+    WHERE SUBJECT_ID = 71558
+      AND SPEC_TYPE_DESC = 'viral culture: r/o cytomegalovirus'
+      AND CHARTTIME >= '2002-10-21'
+);
+------------------------------
+question: what is the minimum monthly number of patients with backache nos in a year before?
+GT: select min(t1.c1) from ( select count( distinct diagnoses_icd.hadm_id ) as c1 from diagnoses_icd where diagnoses_icd.icd9_code = ( select d_icd_diagnoses.icd9_code from d_icd_diagnoses where d_icd_diagnoses.short_title = 'backache nos' ) and datetime(diagnoses_icd.charttime,'start of year') = datetime(current_time,'start of year','-1 year') group by strftime('%y-%m',diagnoses_icd.charttime) ) as t1
+Pred: SELECT MIN(patient_count) AS min_monthly_count
+FROM (
+    SELECT COUNT(DISTINCT T1.SUBJECT_ID) AS patient_count
+    FROM DIAGNOSES_ICD AS T1
+    JOIN D_ICD_DIAGNOSES AS T2
+    ON T1.ICD9_CODE = T2.ICD9_CODE
+    WHERE T2.SHORT_TITLE = 'backache nos'
+    GROUP BY strftime('%Y-%m', T1.CHARTTIME)
+);
+------------------------------
+question: how many patients were diagnosed with cardiomyopath in oth dis and not readmitted within 2 months since 2 years ago?
+GT: select ( select count( distinct t1.subject_id ) from ( select admissions.subject_id, diagnoses_icd.charttime from diagnoses_icd join admissions on diagnoses_icd.hadm_id = admissions.hadm_id where diagnoses_icd.icd9_code = ( select d_icd_diagnoses.icd9_code from d_icd_diagnoses where d_icd_diagnoses.short_title = 'cardiomyopath in oth dis' ) and datetime(diagnoses_icd.charttime) >= datetime(current_time,'-2 year') ) as t1 ) - ( select count( distinct t2.subject_id ) from ( select admissions.subject_id, diagnoses_icd.charttime from diagnoses_icd join admissions on diagnoses_icd.hadm_id = admissions.hadm_id where diagnoses_icd.icd9_code = ( select d_icd_diagnoses.icd9_code from d_icd_diagnoses where d_icd_diagnoses.short_title = 'cardiomyopath in oth dis' ) and datetime(diagnoses_icd.charttime) >= datetime(current_time,'-2 year') ) as t2 join admissions on t2.subject_id = admissions.subject_id where t2.charttime < admissions.admittime and datetime(admissions.admittime) >= datetime(current_time,'-2 year') and datetime(admissions.admittime) between datetime(t2.charttime) and datetime(t2.charttime,'+2 month') )
+Pred: SELECT COUNT(DISTINCT T1.SUBJECT_ID)
+FROM DIAGNOSES_ICD AS T1
+JOIN D_ICD_DIAGNOSES AS T2
+    ON T1.ICD9_CODE = T2.ICD9_CODE
+WHERE T2.SHORT_TITLE = 'cardiomyopath in oth dis'
+  AND T1.CHARTTIME >= DATETIME('now', '-2 years')
+  AND NOT EXISTS (
+      SELECT 1
+      FROM ADMISSIONS AS T3
+      WHERE T3.SUBJECT_ID = T1.SUBJECT_ID
+        AND T3.ADMITTIME >= T1.CHARTTIME
+        AND T3.ADMITTIME <= DATETIME(T1.CHARTTIME, '+2 months')
+  );
+------------------------------
+question: how many patients were prescribed with ciprofloxacin iv within the same month during a year before after diagnosis of ileostomy status?
+GT: select count( distinct t1.subject_id ) from ( select admissions.subject_id, diagnoses_icd.charttime from diagnoses_icd join admissions on diagnoses_icd.hadm_id = admissions.hadm_id where diagnoses_icd.icd9_code = ( select d_icd_diagnoses.icd9_code from d_icd_diagnoses where d_icd_diagnoses.short_title = 'ileostomy status' ) and datetime(diagnoses_icd.charttime,'start of year') = datetime(current_time,'start of year','-1 year') ) as t1 join ( select admissions.subject_id, prescriptions.startdate from prescriptions join admissions on prescriptions.hadm_id = admissions.hadm_id where prescriptions.drug = 'ciprofloxacin iv' and datetime(prescriptions.startdate,'start of year') = datetime(current_time,'start of year','-1 year') ) as t2 on t1.subject_id = t2.subject_id where t1.charttime < t2.startdate and datetime(t1.charttime,'start of month') = datetime(t2.startdate,'start of month')
+Pred: SELECT COUNT(DISTINCT T1.SUBJECT_ID)
+FROM DIAGNOSES_ICD AS T1
+JOIN D_ICD_DIAGNOSES AS T2 ON T1.ICD9_CODE = T2.ICD9_CODE
+JOIN PRESCRIPTIONS AS T3 ON T1.SUBJECT_ID = T3.SUBJECT_ID
+WHERE T2.LONG_TITLE = 'ileostomy status'
+  AND T3.DRUG = 'ciprofloxacin iv'
+  AND T3.STARTDATE BETWEEN DATETIME(T1.CHARTTIME, '-1 year') AND DATETIME(T1.CHARTTIME, '+1 year')
+  AND STRFTIME('%Y-%m', T3.STARTDATE) = STRFTIME('%Y-%m', T1.CHARTTIME);
+------------------------------
+question: how many patients received a tissue test during a year before?
+GT: select count( distinct admissions.subject_id ) from admissions where admissions.hadm_id in ( select microbiologyevents.hadm_id from microbiologyevents where microbiologyevents.spec_type_desc = 'tissue' and datetime(microbiologyevents.charttime,'start of year') = datetime(current_time,'start of year','-1 year') )
+Pred: SELECT COUNT(DISTINCT SUBJECT_ID)
+FROM MICROBIOLOGYEVENTS
+WHERE SPEC_TYPE_DESC = 'tissue'
+  AND CHARTTIME >= DATE('now', '-1 year');
+------------------------------
+question: tell me the top three of the most common diagnoses of patients 50s since 6 years ago?
+GT: select d_icd_diagnoses.short_title from d_icd_diagnoses where d_icd_diagnoses.icd9_code in ( select t1.icd9_code from ( select diagnoses_icd.icd9_code, dense_rank() over ( order by count(*) desc ) as c1 from diagnoses_icd where diagnoses_icd.hadm_id in ( select admissions.hadm_id from admissions where admissions.age between 50 and 59 ) and datetime(diagnoses_icd.charttime) >= datetime(current_time,'-6 year') group by diagnoses_icd.icd9_code ) as t1 where t1.c1 <= 3 )
+Pred: SELECT 
+    D.LONG_TITLE, 
+    COUNT(*) AS diagnosis_count
+FROM 
+    PATIENTS AS P
+JOIN 
+    ADMISSIONS AS A 
+    ON P.SUBJECT_ID = A.SUBJECT_ID
+JOIN 
+    DIAGNOSES_ICD AS DI 
+    ON A.HADM_ID = DI.HADM_ID
+JOIN 
+    D_ICD_DIAGNOSES AS D 
+    ON DI.ICD9_CODE = D.ICD9_CODE
+WHERE 
+    (strftime('%Y', 'now') - strftime('%Y', P.DOB)) BETWEEN 50 AND 59
+    AND A.ADMITTIME >= datetime('now', '-6 years')
+GROUP BY 
+    D.LONG_TITLE
+ORDER BY 
+    diagnosis_count DESC
+LIMIT 3;
+------------------------------
+question: since 6 years ago what are the five most frequent diagnoses that patients were given within 2 months after receiving other destru pancrea les?
+GT: select d_icd_diagnoses.short_title from d_icd_diagnoses where d_icd_diagnoses.icd9_code in ( select t3.icd9_code from ( select t2.icd9_code, dense_rank() over ( order by count(*) desc ) as c1 from ( select admissions.subject_id, procedures_icd.charttime from procedures_icd join admissions on procedures_icd.hadm_id = admissions.hadm_id where procedures_icd.icd9_code = ( select d_icd_procedures.icd9_code from d_icd_procedures where d_icd_procedures.short_title = 'other destru pancrea les' ) and datetime(procedures_icd.charttime) >= datetime(current_time,'-6 year') ) as t1 join ( select admissions.subject_id, diagnoses_icd.icd9_code, diagnoses_icd.charttime from diagnoses_icd join admissions on diagnoses_icd.hadm_id = admissions.hadm_id where datetime(diagnoses_icd.charttime) >= datetime(current_time,'-6 year') ) as t2 on t1.subject_id = t2.subject_id where t1.charttime < t2.charttime and datetime(t2.charttime) between datetime(t1.charttime) and datetime(t1.charttime,'+2 month') group by t2.icd9_code ) as t3 where t3.c1 <= 5 )
+Pred: SELECT 
+    D2.LONG_TITLE, 
+    COUNT(*) AS diagnosis_count
+FROM 
+    PROCEDURES_ICD AS P
+JOIN 
+    D_ICD_PROCEDURES AS D1 
+    ON P.ICD9_CODE = D1.ICD9_CODE
+JOIN 
+    DIAGNOSES_ICD AS D 
+    ON P.HADM_ID = D.HADM_ID
+JOIN 
+    D_ICD_DIAGNOSES AS D2 
+    ON D.ICD9_CODE = D2.ICD9_CODE
+WHERE 
+    D1.SHORT_TITLE = 'other destru pancrea les'
+    AND D.CHARTTIME BETWEEN P.CHARTTIME AND DATETIME(P.CHARTTIME, '+2 months')
+    AND P.CHARTTIME >= DATETIME('now', '-6 years')
+GROUP BY 
+    D2.LONG_TITLE
+ORDER BY 
+    diagnosis_count DESC
+LIMIT 5;
+------------------------------
+EX Accuracy (greedy search): 0.37
+Done: 1 0
+Done: 0 0
+Done: 3 1
+Done: 2 0
+Done: 5 0
+Done: 8 0
+Done: 6 0
+Done: 4 0
+Done: 21 0
+Done: 14 1
+Done: 28 0
+Done: 17 1
+Done: 22 0
+Done: 13 1
+Done: 29 0
+Done: 27 0
+Done: 23 0
+Done: 7 0
+Done: 36 0
+Done: 25 0
+Done: 24 1
+Done: 40 0
+Done: 37 0
+Done: 38 0
+Done: 35 0
+Done: 16 1
+Done: 45 1
+Done: 10 1
+Done: 42 1
+Done: 41 0
+Done: 49 1
+Done: 50 1
+Done: 39 0
+Done: 43 0
+Done: 53 0
+Done: 9 0
+Done: 44 0
+Done: 56 1
+Done: 57 0
+Done: 58 0
+Done: 59 0
+Done: 30 0
+Done: 33 0
+Done: 18 1
+Done: 62 0
+Done: 64 1
+Done: 12 0
+Done: 63 1
+Done: 60 0
+Done: 15 0
+Done: 32 0
+Done: 66 1
+Done: 51 1
+Done: 68 1
+Done: 70 1
+Done: 74 1
+Done: 67 0
+Done: 76 0
+Done: 75 1
+Done: 71 0
+Done: 61 0
+Done: 78 0
+Done: 79 1
+Done: 80 1
+Done: 46 0
+Done: 84 0
+Done: 85 1
+Done: 77 1
+Done: 69 1
+Done: 82 0
+Done: 52 0
+Done: 81 0
+Done: 88 1
+Done: 26 0
+Done: 91 0
+Done: 72 1
+Done: 86 1
+Done: 93 1
+Done: 96 0
+Done: 87 1
+Done: 94 0
+Done: 11 1
+Done: 98 0
+Done: 99 0
+Done: 97 1
+Done: 73 0
+Done: 89 1
+Done: 65 0
+Done: 31 0
+Done: 90 1
+Done: 54 1
+Done: 19 1
+Done: 83 0
+Done: 20 1
+Done: 95 1
+Done: 47 0
+Done: 34 0
+Done: 48 0
+Done: 55 0
+Done: 92 0
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+Successfully executed
+question: what is the cost of taking a urinary sodium lab test?
+GT: select distinct cost.cost from cost where cost.eventtype = 'lab' and cost.eventid in ( select lab.labid from lab where lab.labname = 'urinary sodium' )
+Pred: SELECT cost.cost
+FROM lab
+JOIN cost ON lab.patientunitstayid = cost.patientunitstayid
+WHERE lab.labname = 'urinary sodium';
+------------------------------
+question: tell me the cost of a prescription drug called lorazepam 0.5 mg tab?
+GT: select distinct cost.cost from cost where cost.eventtype = 'medication' and cost.eventid in ( select medication.medicationid from medication where medication.drugname = 'lorazepam 0.5 mg tab' )
+Pred: SELECT cost.cost
+FROM medication
+JOIN cost ON medication.patientunitstayid = cost.patientunitstayid
+WHERE medication.drugname = 'lorazepam 0.5 mg tab';
+------------------------------
+question: how much is the cost of the drug overdose- general - multiple agents ingested diagnosing?
+GT: select distinct cost.cost from cost where cost.eventtype = 'diagnosis' and cost.eventid in ( select diagnosis.diagnosisid from diagnosis where diagnosis.diagnosisname = 'drug overdose- general - multiple agents ingested' )
+Pred: SELECT cost.cost
+FROM diagnosis
+JOIN cost ON diagnosis.patientunitstayid = cost.patientunitstayid
+WHERE diagnosis.diagnosisname = 'drug overdose- general - multiple agents ingested';
+------------------------------
+question: what is patient 017-101426's change in weight from the last value measured on the last hospital visit compared to the first value measured on the last hospital visit?
+GT: select ( select patient.admissionweight from patient where patient.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '017-101426' and patient.hospitaldischargetime is not null order by patient.hospitaladmittime desc limit 1 ) and patient.admissionweight is not null order by patient.unitadmittime desc limit 1 ) - ( select patient.admissionweight from patient where patient.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '017-101426' and patient.hospitaldischargetime is not null order by patient.hospitaladmittime desc limit 1 ) and patient.admissionweight is not null order by patient.unitadmittime asc limit 1 )
+Pred: SELECT 
+    dischargeweight - admissionweight AS weight_change
+FROM 
+    patient
+WHERE 
+    uniquepid = '017-101426'
+ORDER BY 
+    hospitaladmittime DESC
+LIMIT 1;
+------------------------------
+question: how many days have elapsed since patient 027-165214 was admitted to the hospital currently?
+GT: select 1 * ( strftime('%j',current_time) - strftime('%j',patient.hospitaladmittime) ) from patient where patient.uniquepid = '027-165214' and patient.hospitaldischargetime is null
+Pred: SELECT julianday('now') - julianday(hospitaladmittime) AS days_since_admission
+FROM patient
+WHERE uniquepid = '027-165214';
+------------------------------
+question: how many hours have passed since patient 021-80293 was admitted to icu?
+GT: select 24 * ( strftime('%j',current_time) - strftime('%j',patient.unitadmittime) ) from patient where patient.uniquepid = '021-80293' and patient.unitdischargetime is null
+Pred: SELECT 
+    (julianday(datetime('now')) - julianday(unitadmittime)) * 24 AS hours_since_admission
+FROM 
+    patient
+WHERE 
+    uniquepid = '021-80293';
+------------------------------
+question: how many hours have elapsed since patient 021-111547 was last diagnosed with esrd (end stage renal disease) during the current hospital encounter?
+GT: select 24 * ( strftime('%j',current_time) - strftime('%j',diagnosis.diagnosistime) ) from diagnosis where diagnosis.patientunitstayid in ( select patient.patientunitstayid from patient where patient.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '021-111547' and patient.hospitaldischargetime is null ) ) and diagnosis.diagnosisname = 'esrd (end stage renal disease)' order by diagnosis.diagnosistime desc limit 1
+Pred: SELECT 
+    (julianday(datetime('now')) - julianday(MAX(T2.diagnosistime))) * 24 AS hours_since_diagnosis
+FROM 
+    patient AS T1
+JOIN 
+    diagnosis AS T2
+ON 
+    T1.patientunitstayid = T2.patientunitstayid
+WHERE 
+    T1.uniquepid = '021-111547' 
+    AND T2.diagnosisname = 'esrd (end stage renal disease)';
+------------------------------
+question: how many days have elapsed since patient 022-78423 had his first propofol prescription during the current hospital encounter?
+GT: select 1 * ( strftime('%j',current_time) - strftime('%j',medication.drugstarttime) ) from medication where medication.patientunitstayid in ( select patient.patientunitstayid from patient where patient.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '022-78423' ) and patient.hospitaldischargetime is null ) and medication.drugname = 'propofol' order by medication.drugstarttime asc limit 1
+Pred: T2.drugstarttime = (
+         SELECT MIN(drugstarttime)
+         FROM medication
+         WHERE drugname = 'propofol'
+     )
+------------------------------
+question: how many hours have elapsed since the first time that patient 030-52327 had a continuous infusion meds intake on the current intensive care unit visit?
+GT: select 24 * ( strftime('%j',current_time) - strftime('%j',intakeoutput.intakeoutputtime) ) from intakeoutput where intakeoutput.patientunitstayid in ( select patient.patientunitstayid from patient where patient.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '030-52327' ) and patient.unitdischargetime is null ) and intakeoutput.celllabel = 'continuous infusion meds' and intakeoutput.cellpath like '%intake%' order by intakeoutput.intakeoutputtime asc limit 1
+Pred: SELECT 
+    (julianday('now') - julianday(MIN(T2.intakeoutputtime))) * 24 AS hours_since_intake
+FROM 
+    patient AS T1
+JOIN 
+    intakeoutput AS T2
+ON 
+    T1.patientunitstayid = T2.patientunitstayid
+WHERE 
+    T1.uniquepid = '030-52327'
+    AND T2.celllabel = 'continuous infusion meds';
+------------------------------
+question: what is patient 013-11660's maximum wbc x 1000 value?
+GT: select max(lab.labresult) from lab where lab.patientunitstayid in ( select patient.patientunitstayid from patient where patient.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '013-11660' ) ) and lab.labname = 'wbc x 1000'
+Pred: SELECT MAX(labresult) AS max_wbc
+FROM patient AS p
+JOIN lab AS l ON p.patientunitstayid = l.patientunitstayid
+WHERE p.uniquepid = '013-11660' AND l.labname = 'WBC x 1000';
+------------------------------
+question: how much is patient 030-16826's total hospital bill during their stay until 2104?
+GT: select sum(cost.cost) from cost where cost.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '030-16826' ) and strftime('%y',cost.chargetime) <= '2104'
+Pred: SELECT SUM(cost) AS total_bill
+FROM cost
+WHERE uniquepid = '030-16826'
+  AND chargetime LIKE '2104%';
+------------------------------
+question: patient 004-32407 was admitted into the hospital the last year?
+GT: select count(*)>0 from patient where patient.uniquepid = '004-32407' and datetime(patient.hospitaladmittime,'start of year') = datetime(current_time,'start of year','-1 year')
+Pred: SELECT uniquepid
+FROM patient
+WHERE uniquepid = '004-32407'
+  AND strftime('%Y', hospitaladmittime) >= strftime('%Y', 'now') - 1;
+------------------------------
+question: was patient 012-63427 admitted into an emergency room since 3 years ago?
+GT: select count(*)>0 from patient where patient.uniquepid = '012-63427' and patient.hospitaladmitsource = 'emergency department' and datetime(patient.unitadmittime) >= datetime(current_time,'-3 year')
+Pred: SELECT uniquepid
+FROM patient
+WHERE uniquepid = '012-63427'
+  AND hospitaladmitsource = 'emergency room'
+  AND hospitaladmittime >= datetime('now', '-3 years');
+------------------------------
+question: patient 007-8693 has undergone therapeutic antibacterials - penicillins last year?
+GT: select count(*)>0 from treatment where treatment.patientunitstayid in ( select patient.patientunitstayid from patient where patient.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '007-8693' ) ) and treatment.treatmentname = 'therapeutic antibacterials - penicillins' and datetime(treatment.treatmenttime,'start of year') = datetime(current_time,'start of year','-1 year')
+Pred: SELECT 1
+FROM patient AS p
+JOIN treatment AS t ON p.patientunitstayid = t.patientunitstayid
+WHERE p.uniquepid = '007-8693'
+  AND t.treatmentname = 'therapeutic antibacterials - penicillins'
+  AND t.treatmenttime >= datetime('now', '-1 year')
+LIMIT 1;
+------------------------------
+question: until 02/2105 has morphine, ondansetron or vancomycin consult to pharmacy been prescribed for patient 029-22492?
+GT: select count(*)>0 from medication where medication.patientunitstayid in ( select patient.patientunitstayid from patient where patient.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '029-22492' ) ) and medication.drugname in ( 'morphine', 'ondansetron', 'vancomycin consult to pharmacy' ) and strftime('%y-%m',medication.drugstarttime) <= '2105-02'
+Pred: SELECT 
+    medication.drugname 
+FROM 
+    medication 
+JOIN 
+    patient 
+ON 
+    medication.patientunitstayid = patient.patientunitstayid 
+WHERE 
+    patient.uniquepid = '029-22492' 
+    AND medication.drugname IN ('morphine', 'ondansetron', 'vancomycin consult to pharmacy') 
+    AND medication.drugstarttime <= '2005-02-21 00:00:00';
+------------------------------
+question: have patient 011-41829 got any lab test in 02/last year?
+GT: select count(*)>0 from lab where lab.patientunitstayid in ( select patient.patientunitstayid from patient where patient.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '011-41829' ) ) and datetime(lab.labresulttime,'start of year') = datetime(current_time,'start of year','-1 year') and strftime('%m',lab.labresulttime) = '02'
+Pred: SELECT labname
+FROM lab
+JOIN patient ON lab.patientunitstayid = patient.patientunitstayid
+WHERE patient.uniquepid = '011-41829'
+  AND strftime('%Y-%m', lab.labresulttime) = strftime('%Y', date('now', '-1 year')) || '-02';
+------------------------------
+question: was patient 016-30273 ever allergic to anything since 3 years ago?
+GT: select count(*)>0 from allergy where allergy.patientunitstayid in ( select patient.patientunitstayid from patient where patient.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '016-30273' ) ) and datetime(allergy.allergytime) >= datetime(current_time,'-3 year')
+Pred: SELECT 
+    allergy.allergyname
+FROM 
+    patient
+JOIN 
+    allergy
+ON 
+    patient.patientunitstayid = allergy.patientunitstayid
+WHERE 
+    patient.uniquepid = '016-30273'
+    AND allergy.allergytime >= datetime('now', '-3 years');
+------------------------------
+question: is there any microbiology test history of patient 031-4423 in 07/last year?
+GT: select count(*)>0 from microlab where microlab.patientunitstayid in ( select patient.patientunitstayid from patient where patient.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '031-4423' ) ) and datetime(microlab.culturetakentime,'start of year') = datetime(current_time,'start of year','-1 year') and strftime('%m',microlab.culturetakentime) = '07'
+Pred: SELECT *
+FROM microlab AS T1
+JOIN patient AS T2 ON T1.patientunitstayid = T2.patientunitstayid
+WHERE T2.uniquepid = '031-4423'
+  AND strftime('%Y', T1.culturetakentime) = strftime('%Y', 'now', '-1 year')
+  AND strftime('%m', T1.culturetakentime) = '07';
+------------------------------
+question: in 09/last year there was any organism found in the first other test of patient 031-16123?
+GT: select count(*)>0 from microlab where microlab.patientunitstayid in ( select patient.patientunitstayid from patient where patient.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '031-16123' ) ) and microlab.culturesite = 'other' and datetime(microlab.culturetakentime,'start of year') = datetime(current_time,'start of year','-1 year') and strftime('%m',microlab.culturetakentime) = '09' order by microlab.culturetakentime asc limit 1
+Pred: SELECT 
+    CASE 
+        WHEN T2.organism IS NOT NULL THEN 'Yes' 
+        ELSE 'No' 
+    END AS organism_found
+FROM 
+    patient AS T1
+JOIN 
+    microlab AS T2 
+ON 
+    T1.patientunitstayid = T2.patientunitstayid
+WHERE 
+    T1.uniquepid = '031-16123' 
+    AND T2.culturesite = 'other' 
+    AND strftime('%Y-%m', T2.culturetakentime) = strftime('%Y-%m', 'now', '-1 year', 'start of month', '+8 months')
+ORDER BY 
+    T2.culturetakentime ASC
+LIMIT 1;
+------------------------------
+question: tell me whether patient 027-149724 experienced any event of urine catheter since 06/05/2103?
+GT: select count(*)>0 from intakeoutput where intakeoutput.patientunitstayid in ( select patient.patientunitstayid from patient where patient.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '027-149724' ) ) and intakeoutput.cellpath like '%output%' and intakeoutput.celllabel = 'urine catheter' and strftime('%y-%m-%d',intakeoutput.intakeoutputtime) >= '2103-06-05'
+Pred: SELECT COUNT(*) 
+FROM patient AS T1 
+JOIN intakeoutput AS T2 
+ON T1.patientunitstayid = T2.patientunitstayid 
+WHERE T1.uniquepid = '027-149724' 
+  AND T2.celllabel = 'urine catheter' 
+  AND T2.intakeoutputtime >= '2003-06-05 00:00:00';
+------------------------------
+question: tell me whether patient 021-172222's systemicsystolic was ever greater than 103.0 in 11/last year?
+GT: select count(*)>0 from vitalperiodic where vitalperiodic.patientunitstayid in ( select patient.patientunitstayid from patient where patient.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '021-172222' ) ) and vitalperiodic.systemicsystolic > 103.0 and vitalperiodic.systemicsystolic is not null and datetime(vitalperiodic.observationtime,'start of year') = datetime(current_time,'start of year','-1 year') and strftime('%m',vitalperiodic.observationtime) = '11'
+Pred: SELECT 
+    T1.uniquepid, 
+    T2.systemicsystolic 
+FROM 
+    patient AS T1 
+JOIN 
+    vitalperiodic AS T2 
+ON 
+    T1.patientunitstayid = T2.patientunitstayid 
+WHERE 
+    T1.uniquepid = '021-172222' 
+    AND T2.systemicsystolic > 103.0 
+    AND strftime('%Y', T2.observationtime) = strftime('%Y', 'now') - 1 
+    AND strftime('%m', T2.observationtime) = '11';
+------------------------------
+question: what is the monthly maximum mcv level of patient 027-94756 in their first hospital visit?
+GT: select max(lab.labresult) from lab where lab.patientunitstayid in ( select patient.patientunitstayid from patient where patient.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '027-94756' and patient.hospitaldischargetime is not null order by patient.hospitaladmittime asc limit 1 ) ) and lab.labname = 'mcv' group by strftime('%y-%m',lab.labresulttime)
+Pred: SELECT 
+    strftime('%Y-%m', labresulttime) AS month,
+    MAX(labresult) AS max_mcv
+FROM 
+    patient AS p
+JOIN 
+    lab AS l
+ON 
+    p.patientunitstayid = l.patientunitstayid
+WHERE 
+    p.uniquepid = '027-94756'
+    AND l.labname = 'mcv'
+    AND p.hospitaladmittime = (
+        SELECT MIN(hospitaladmittime)
+        FROM patient
+        WHERE uniquepid = '027-94756'
+    )
+GROUP BY 
+    strftime('%Y-%m', labresulttime)
+ORDER BY 
+    strftime('%Y-%m', labresulttime);
+------------------------------
+question: show me patient 013-17922's daily maximum mchc since 160 months ago.
+GT: select max(lab.labresult) from lab where lab.patientunitstayid in ( select patient.patientunitstayid from patient where patient.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '013-17922' ) ) and lab.labname = 'mchc' and datetime(lab.labresulttime) >= datetime(current_time,'-160 month') group by strftime('%y-%m-%d',lab.labresulttime)
+Pred: SELECT 
+    strftime('%Y-%m-%d', labresulttime) AS date, 
+    MAX(labresult) AS daily_max_mchc
+FROM 
+    patient AS p
+JOIN 
+    lab AS l
+ON 
+    p.patientunitstayid = l.patientunitstayid
+WHERE 
+    p.uniquepid = '013-17922' 
+    AND l.labname = 'mchc' 
+    AND l.labresulttime >= datetime('now', '-160 months')
+GROUP BY 
+    strftime('%Y-%m-%d', labresulttime);
+------------------------------
+question: i would like to know the yearly average sao2 of patient 007-16517 since 1 month ago.
+GT: select avg(vitalperiodic.sao2) from vitalperiodic where vitalperiodic.patientunitstayid in ( select patient.patientunitstayid from patient where patient.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '007-16517' ) ) and vitalperiodic.sao2 is not null and datetime(vitalperiodic.observationtime) >= datetime(current_time,'-1 month') group by strftime('%y',vitalperiodic.observationtime)
+Pred: SELECT 
+    strftime('%Y', T2.observationtime) AS year, 
+    AVG(T2.sao2) AS yearly_average_sao2
+FROM 
+    patient AS T1
+JOIN 
+    vitalperiodic AS T2 
+ON 
+    T1.patientunitstayid = T2.patientunitstayid
+WHERE 
+    T1.uniquepid = '007-16517' 
+    AND T2.observationtime >= datetime('now', '-1 month')
+GROUP BY 
+    year;
+------------------------------
+question: how many times is warfarin sodium 5 mg po tabs ordered for patient 028-50921 since 2100?
+GT: select count(*) from medication where medication.patientunitstayid in ( select patient.patientunitstayid from patient where patient.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.uniquepid = '028-50921' ) ) and medication.drugname = 'warfarin sodium 5 mg po tabs' and strftime('%y',medication.drugstarttime) >= '2100'
+Pred: SELECT COUNT(*) 
+FROM medication AS T1 
+JOIN patient AS T2 
+ON T1.patientunitstayid = T2.patientunitstayid 
+WHERE T1.drugname = 'warfarin sodium 5 mg po tabs' 
+  AND T2.uniquepid = '028-50921' 
+  AND T1.drugstarttime >= '2100-01-01 00:00:00';
+------------------------------
+question: how many people are current patients aged 50s?
+GT: select count( distinct patient.uniquepid ) from patient where patient.hospitaldischargetime is null and patient.age between 50 and 59
+Pred: SELECT COUNT(*) 
+FROM patient 
+WHERE CAST(SUBSTR(age, 1, 2) AS INTEGER) BETWEEN 50 AND 59 
+  AND hospitaldischargestatus != 'expired';
+------------------------------
+question: for patients diagnosed with sepsis - sepsis with single organ dysfunction- metabolic encephalopathy, give me the two year survival probability.
+GT: select sum( case when patient.hospitaldischargestatus = 'alive' then 1 when strftime('%j',patient.hospitaldischargetime) - strftime('%j',t2.diagnosistime) > 2 * 365 then 1 else 0 end ) * 100 / count(*) from ( select t1.uniquepid, t1.diagnosistime from ( select patient.uniquepid, diagnosis.diagnosistime from diagnosis join patient on diagnosis.patientunitstayid = patient.patientunitstayid where diagnosis.diagnosisname = 'sepsis - sepsis with single organ dysfunction- metabolic encephalopathy' group by patient.uniquepid having min(diagnosis.diagnosistime) = diagnosis.diagnosistime ) as t1 where strftime('%j',current_time) - strftime('%j',t1.diagnosistime) > 2 * 365 ) as t2 join patient on t2.uniquepid = patient.uniquepid
+Pred: SELECT 
+    CAST(SUM(CASE WHEN T2.hospitaldischargestatus = 'alive' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*) AS survival_probability
+FROM 
+    diagnosis AS T1
+JOIN 
+    patient AS T2
+ON 
+    T1.patientunitstayid = T2.patientunitstayid
+WHERE 
+    T1.diagnosisname IN ('sepsis', 'sepsis with single organ dysfunction', 'metabolic encephalopathy');
+------------------------------
+question: among patients diagnosed with ventricular tachycardia, get me the four year survival probability.
+GT: select sum( case when patient.hospitaldischargestatus = 'alive' then 1 when strftime('%j',patient.hospitaldischargetime) - strftime('%j',t2.diagnosistime) > 4 * 365 then 1 else 0 end ) * 100 / count(*) from ( select t1.uniquepid, t1.diagnosistime from ( select patient.uniquepid, diagnosis.diagnosistime from diagnosis join patient on diagnosis.patientunitstayid = patient.patientunitstayid where diagnosis.diagnosisname = 'ventricular tachycardia' group by patient.uniquepid having min(diagnosis.diagnosistime) = diagnosis.diagnosistime ) as t1 where strftime('%j',current_time) - strftime('%j',t1.diagnosistime) > 4 * 365 ) as t2 join patient on t2.uniquepid = patient.uniquepid
+Pred: SELECT 
+    CAST(SUM(CASE WHEN T1.hospitaldischargestatus = 'alive' THEN 1 ELSE 0 END) AS REAL) / COUNT(*) AS survival_probability
+FROM 
+    patient AS T1
+JOIN 
+    diagnosis AS T2
+ON 
+    T1.patientunitstayid = T2.patientunitstayid
+WHERE 
+    T2.diagnosisname = 'ventricular tachycardia';
+------------------------------
+question: what was the four year survival rate for patients who were prescribed warfarin sodium 7.5 mg po tabs after having been diagnosed with anemia - chronic blood loss anemia?
+GT: select sum( case when patient.hospitaldischargestatus = 'alive' then 1 when strftime('%j',patient.hospitaldischargetime) - strftime('%j',t4.diagnosistime) > 4 * 365 then 1 else 0 end ) * 100 / count(*) from ( select t2.uniquepid, t2.diagnosistime from ( select t1.uniquepid, t1.diagnosistime from ( select patient.uniquepid, diagnosis.diagnosistime from diagnosis join patient on diagnosis.patientunitstayid = patient.patientunitstayid where diagnosis.diagnosisname = 'anemia - chronic blood loss anemia' group by patient.uniquepid having min(diagnosis.diagnosistime) = diagnosis.diagnosistime ) as t1 ) as t2 join ( select patient.uniquepid, medication.drugstarttime from medication join patient on medication.patientunitstayid = patient.patientunitstayid where medication.drugname = 'warfarin sodium 7.5 mg po tabs' ) as t3 on t2.uniquepid = t3.uniquepid where t2.diagnosistime < t3.drugstarttime ) as t4 join patient on t4.uniquepid = patient.uniquepid
+Pred: SELECT 
+    CAST(SUM(CASE 
+        WHEN julianday(T3.hospitaldischargetime) - julianday(T1.diagnosistime) >= 1461 THEN 1 
+        ELSE 0 
+    END) AS REAL) * 100 / COUNT(*) AS survival_rate
+FROM 
+    diagnosis AS T1
+JOIN 
+    medication AS T2 
+    ON T1.patientunitstayid = T2.patientunitstayid
+JOIN 
+    patient AS T3 
+    ON T1.patientunitstayid = T3.patientunitstayid
+WHERE 
+    T1.diagnosisname = 'anemia - chronic blood loss anemia'
+    AND T2.drugname = 'warfarin sodium 7.5 mg po tabs'
+    AND T3.hospitaldischargestatus = 'alive';
+------------------------------
+question: what is the minimum hospital bill that includes pneumonia - aspiration?
+GT: select min(t1.c1) from ( select sum(cost.cost) as c1 from cost where cost.patienthealthsystemstayid in ( select patient.patienthealthsystemstayid from patient where patient.patientunitstayid in ( select diagnosis.patientunitstayid from diagnosis where diagnosis.diagnosisname = 'pneumonia - aspiration' ) ) group by cost.patienthealthsystemstayid ) as t1
+Pred: SELECT MIN(total_cost) AS minimum_cost
+FROM (
+    SELECT SUM(cost) AS total_cost
+    FROM cost AS T1
+    JOIN diagnosis AS T2
+    ON T1.patientunitstayid = T2.patientunitstayid
+    WHERE T2.diagnosisname = 'pneumonia - aspiration'
+    GROUP BY T1.patientunitstayid
+);
+------------------------------
+question: count the number of patients who were diagnosed with leukemia - acute lymphocytic within 2 months until 2102 after a antiemetic - promethazine procedure.
+GT: select count( distinct t1.uniquepid ) from ( select patient.uniquepid, treatment.treatmenttime from treatment join patient on treatment.patientunitstayid = patient.patientunitstayid where treatment.treatmentname = 'antiemetic - promethazine' and strftime('%y',treatment.treatmenttime) <= '2102' ) as t1 join ( select patient.uniquepid, diagnosis.diagnosistime from diagnosis join patient on diagnosis.patientunitstayid = patient.patientunitstayid where diagnosis.diagnosisname = 'leukemia - acute lymphocytic' and strftime('%y',diagnosis.diagnosistime) <= '2102' ) as t2 where t1.treatmenttime < t2.diagnosistime and datetime(t2.diagnosistime) between datetime(t1.treatmenttime) and datetime(t1.treatmenttime,'+2 month')
+Pred: SELECT COUNT(DISTINCT p.uniquepid)
+FROM treatment t
+JOIN diagnosis d ON t.patientunitstayid = d.patientunitstayid
+JOIN patient p ON t.patientunitstayid = p.patientunitstayid
+WHERE t.treatmentname = 'antiemetic - promethazine'
+  AND d.diagnosisname = 'leukemia - acute lymphocytic'
+  AND JULIANDAY(d.diagnosistime) - JULIANDAY(t.treatmenttime) <= 60;
+------------------------------
+question: what were the numbers of patients who received antiplatelet agent - aspirin within the same month following the diagnosis of chest pain in the last year?
+GT: select count( distinct t1.uniquepid ) from ( select patient.uniquepid, diagnosis.diagnosistime from diagnosis join patient on diagnosis.patientunitstayid = patient.patientunitstayid where diagnosis.diagnosisname = 'chest pain' and datetime(diagnosis.diagnosistime,'start of year') = datetime(current_time,'start of year','-1 year') ) as t1 join ( select patient.uniquepid, treatment.treatmenttime from treatment join patient on treatment.patientunitstayid = patient.patientunitstayid where treatment.treatmentname = 'antiplatelet agent - aspirin' and datetime(treatment.treatmenttime,'start of year') = datetime(current_time,'start of year','-1 year') ) as t2 where t1.diagnosistime < t2.treatmenttime and datetime(t1.diagnosistime,'start of month') = datetime(t2.treatmenttime,'start of month')
+Pred: SELECT COUNT(*)
+FROM diagnosis AS d
+JOIN treatment AS t
+ON d.patientunitstayid = t.patientunitstayid
+WHERE d.diagnosisname = 'chest pain'
+  AND t.treatmentname = 'antiplatelet agent - aspirin'
+  AND d.diagnosistime >= datetime('now', '-1 year')
+  AND strftime('%Y-%m', t.treatmenttime) = strftime('%Y-%m', d.diagnosistime);
+------------------------------
+question: how many patients received mechanical ventilation during the same month after having been diagnosed with hypothyroidism, since 2105?
+GT: select count( distinct t1.uniquepid ) from ( select patient.uniquepid, diagnosis.diagnosistime from diagnosis join patient on diagnosis.patientunitstayid = patient.patientunitstayid where diagnosis.diagnosisname = 'hypothyroidism' and strftime('%y',diagnosis.diagnosistime) >= '2105' ) as t1 join ( select patient.uniquepid, treatment.treatmenttime from treatment join patient on treatment.patientunitstayid = patient.patientunitstayid where treatment.treatmentname = 'mechanical ventilation' and strftime('%y',treatment.treatmenttime) >= '2105' ) as t2 where t1.diagnosistime < t2.treatmenttime and datetime(t1.diagnosistime,'start of month') = datetime(t2.treatmenttime,'start of month')
+Pred: SELECT COUNT(*)
+FROM diagnosis AS d
+JOIN treatment AS t
+ON d.patientunitstayid = t.patientunitstayid
+WHERE d.diagnosisname = 'hypothyroidism'
+  AND t.treatmentname = 'mechanical ventilation'
+  AND strftime('%Y', d.diagnosistime) > '2005'
+  AND strftime('%Y', t.treatmenttime) > '2005'
+  AND strftime('%Y-%m', d.diagnosistime) = strftime('%Y-%m', t.treatmenttime);
+------------------------------
+question: what were the three most prescribed drugs that patients were prescribed within 2 months after the beta blocker - metoprolol procedure since 1 year ago?
+GT: select t3.drugname from ( select t2.drugname, dense_rank() over ( order by count(*) desc ) as c1 from ( select patient.uniquepid, treatment.treatmenttime from treatment join patient on treatment.patientunitstayid = patient.patientunitstayid where treatment.treatmentname = 'beta blocker - metoprolol' and datetime(treatment.treatmenttime) >= datetime(current_time,'-1 year') ) as t1 join ( select patient.uniquepid, medication.drugname, medication.drugstarttime from medication join patient on medication.patientunitstayid = patient.patientunitstayid where datetime(medication.drugstarttime) >= datetime(current_time,'-1 year') ) as t2 on t1.uniquepid = t2.uniquepid where t1.treatmenttime < t2.drugstarttime and datetime(t2.drugstarttime) between datetime(t1.treatmenttime) and datetime(t1.treatmenttime,'+2 month') group by t2.drugname ) as t3 where t3.c1 <= 3
+Pred: SELECT 
+    m.drugname, 
+    COUNT(*) AS prescription_count
+FROM 
+    treatment t
+JOIN 
+    medication m 
+ON 
+    t.patientunitstayid = m.patientunitstayid
+WHERE 
+    t.treatmentname = 'beta blocker - metoprolol'
+    AND t.treatmenttime >= datetime('now', '-1 year')
+    AND m.drugstarttime BETWEEN t.treatmenttime AND datetime(t.treatmenttime, '+2 months')
+GROUP BY 
+    m.drugname
+ORDER BY 
+    prescription_count DESC
+LIMIT 3;
+------------------------------
+question: for patients who were given alpha/beta blocker since 4 years ago, what are the top three most common lab tests that followed within 2 months?
+GT: select t3.labname from ( select t2.labname, dense_rank() over ( order by count(*) desc ) as c1 from ( select patient.uniquepid, treatment.treatmenttime from treatment join patient on treatment.patientunitstayid = patient.patientunitstayid where treatment.treatmentname = 'alpha/beta blocker' and datetime(treatment.treatmenttime) >= datetime(current_time,'-4 year') ) as t1 join ( select patient.uniquepid, lab.labname, lab.labresulttime from lab join patient on lab.patientunitstayid = patient.patientunitstayid where datetime(lab.labresulttime) >= datetime(current_time,'-4 year') ) as t2 on t1.uniquepid = t2.uniquepid where t1.treatmenttime < t2.labresulttime and datetime(t2.labresulttime) between datetime(t1.treatmenttime) and datetime(t1.treatmenttime,'+2 month') group by t2.labname ) as t3 where t3.c1 <= 3
+Pred: SELECT T2.labname, COUNT(*) AS lab_count
+FROM treatment AS T1
+JOIN lab AS T2
+ON T1.patientunitstayid = T2.patientunitstayid
+WHERE T1.treatmentname = 'alpha/beta blocker'
+  AND T1.treatmenttime >= datetime('now', '-4 years')
+  AND T2.labresulttime >= T1.treatmenttime
+  AND T2.labresulttime <= datetime(T1.treatmenttime, '+2 months')
+GROUP BY T2.labname
+ORDER BY lab_count DESC
+LIMIT 3;
+------------------------------
+question: cost of ziprasidone and how much does it cost.
+GT: select distinct cost.cost from cost where cost.event_type = 'prescriptions' and cost.event_id in ( select prescriptions.row_id from prescriptions where prescriptions.drug = 'ziprasidone' )
+Pred: SELECT SUM(COST) AS total_cost
+FROM COST
+JOIN PRESCRIPTIONS ON COST.HADM_ID = PRESCRIPTIONS.HADM_ID
+WHERE PRESCRIPTIONS.DRUG = 'ziprasidone';
+------------------------------
+question: what difference is there in patient 20166's weight second measured on the first hospital visit compared to the first value measured on the first hospital visit?
+GT: select ( select chartevents.valuenum from chartevents where chartevents.icustay_id in ( select icustays.icustay_id from icustays where icustays.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 20166 and admissions.dischtime is not null order by admissions.admittime asc limit 1 ) ) and chartevents.itemid in ( select d_items.itemid from d_items where d_items.label = 'admit wt' and d_items.linksto = 'chartevents' ) order by chartevents.charttime asc limit 1 offset 1 ) - ( select chartevents.valuenum from chartevents where chartevents.icustay_id in ( select icustays.icustay_id from icustays where icustays.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 20166 and admissions.dischtime is not null order by admissions.admittime asc limit 1 ) ) and chartevents.itemid in ( select d_items.itemid from d_items where d_items.label = 'admit wt' and d_items.linksto = 'chartevents' ) order by chartevents.charttime asc limit 1 )
+Pred: -- SQL query to calculate the difference in weight measurements for patient 20166
+WITH FirstAdmission AS (
+    SELECT HADM_ID
+    FROM ADMISSIONS
+    WHERE SUBJECT_ID = 20166
+    ORDER BY ADMITTIME
+    LIMIT 1
+),
+WeightMeasurements AS (
+    SELECT CHARTTIME, VALUENUM
+    FROM CHARTEVENTS
+    WHERE HADM_ID = (SELECT HADM_ID FROM FirstAdmission)
+      AND ITEMID = 501
+    ORDER BY CHARTTIME
+    LIMIT 2
+)
+SELECT 
+    (SELECT VALUENUM FROM WeightMeasurements ORDER BY CHARTTIME DESC LIMIT 1) -
+    (SELECT VALUENUM FROM WeightMeasurements ORDER BY CHARTTIME ASC LIMIT 1) AS weight_difference;
+------------------------------
+question: what is patient 13806's weight difference from the last value measured on the last hospital visit compared to the first value measured on the last hospital visit?
+GT: select ( select chartevents.valuenum from chartevents where chartevents.icustay_id in ( select icustays.icustay_id from icustays where icustays.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 13806 and admissions.dischtime is not null order by admissions.admittime desc limit 1 ) ) and chartevents.itemid in ( select d_items.itemid from d_items where d_items.label = 'admit wt' and d_items.linksto = 'chartevents' ) order by chartevents.charttime desc limit 1 ) - ( select chartevents.valuenum from chartevents where chartevents.icustay_id in ( select icustays.icustay_id from icustays where icustays.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 13806 and admissions.dischtime is not null order by admissions.admittime desc limit 1 ) ) and chartevents.itemid in ( select d_items.itemid from d_items where d_items.label = 'admit wt' and d_items.linksto = 'chartevents' ) order by chartevents.charttime asc limit 1 )
+Pred: (SELECT VALUENUM ...) - (SELECT VALUENUM ...)
+------------------------------
+question: compared to last measured on the first icu visit, was patient 14054's arterial bp [systolic] greater than the value first measured on the first icu visit?
+GT: select ( select chartevents.valuenum from chartevents where chartevents.icustay_id in ( select icustays.icustay_id from icustays where icustays.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 14054 ) and icustays.outtime is not null order by icustays.intime asc limit 1 ) and chartevents.itemid in ( select d_items.itemid from d_items where d_items.label = 'arterial bp [systolic]' and d_items.linksto = 'chartevents' ) order by chartevents.charttime desc limit 1 ) > ( select chartevents.valuenum from chartevents where chartevents.icustay_id in ( select icustays.icustay_id from icustays where icustays.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 14054 ) and icustays.outtime is not null order by icustays.intime asc limit 1 ) and chartevents.itemid in ( select d_items.itemid from d_items where d_items.label = 'arterial bp [systolic]' and d_items.linksto = 'chartevents' ) order by chartevents.charttime asc limit 1 )
+Pred: -- SQL query to compare the last measured value of "arterial bp [systolic]" 
+-- to the first measured value during the first ICU stay for patient 14054
+
+WITH FirstICUStay AS (
+    SELECT 
+        ICUSTAY_ID
+    FROM 
+        ICUSTAYS
+    WHERE 
+        SUBJECT_ID = 14054
+    ORDER BY 
+        INTIME
+    LIMIT 1
+),
+ArterialBPMeasurements AS (
+    SELECT 
+        T1.CHARTTIME,
+        T1.VALUENUM
+    FROM 
+        CHARTEVENTS AS T1
+    INNER JOIN 
+        D_ITEMS AS T2
+    ON 
+        T1.ITEMID = T2.ITEMID
+    INNER JOIN 
+        FirstICUStay AS T3
+    ON 
+        T1.ICUSTAY_ID = T3.ICUSTAY_ID
+    WHERE 
+        T2.LABEL = 'arterial bp [systolic]'
+)
+SELECT 
+    CASE 
+        WHEN MAX(VALUENUM) > MIN(VALUENUM) THEN 'Yes'
+        ELSE 'No'
+    END AS IsLastMeasurementGreater
+FROM 
+    ArterialBPMeasurements;
+------------------------------
+question: how many days has it been since the admission of patient 11826 to the hospital?
+GT: select 1 * ( strftime('%j',current_time) - strftime('%j',admissions.admittime) ) from admissions where admissions.subject_id = 11826 and admissions.dischtime is null
+Pred: SELECT julianday('now') - julianday(ADMITTIME) AS days_since_admission
+FROM ADMISSIONS
+WHERE SUBJECT_ID = 11826;
+------------------------------
+question: how many days have elapsed since patient 5828 was admitted to the intensive care unit currently?
+GT: select 1 * ( strftime('%j',current_time) - strftime('%j',icustays.intime) ) from icustays where icustays.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 5828 ) and icustays.outtime is null
+Pred: SELECT julianday('now') - julianday(INTIME) AS elapsed_days
+FROM ICUSTAYS
+WHERE SUBJECT_ID = 5828;
+------------------------------
+question: how many hours have passed since patient 90663 went to the icu?
+GT: select 24 * ( strftime('%j',current_time) - strftime('%j',icustays.intime) ) from icustays where icustays.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 90663 ) and icustays.outtime is null
+Pred: SELECT 
+    (julianday(datetime('now')) - julianday(INTIME)) * 24 AS hours_since_icu
+FROM 
+    ICUSTAYS
+WHERE 
+    SUBJECT_ID = 90663;
+------------------------------
+question: how many days has it been since patient 1561 first received a .45% normal saline intake on the current icu visit?
+GT: select 1 * ( strftime('%j',current_time) - strftime('%j',inputevents_cv.charttime) ) from inputevents_cv where inputevents_cv.icustay_id in ( select icustays.icustay_id from icustays where icustays.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 1561 ) and icustays.outtime is null ) and inputevents_cv.itemid in ( select d_items.itemid from d_items where d_items.label = '.45% normal saline' and d_items.linksto = 'inputevents_cv' ) order by inputevents_cv.charttime asc limit 1
+Pred: SELECT 
+    JULIANDAY('now') - JULIANDAY(MIN(T1.CHARTTIME)) AS days_since_intake
+FROM 
+    CHARTEVENTS AS T1
+JOIN 
+    D_ITEMS AS T2 ON T1.ITEMID = T2.ITEMID
+JOIN 
+    ICUSTAYS AS T3 ON T1.SUBJECT_ID = T3.SUBJECT_ID
+WHERE 
+    T1.SUBJECT_ID = 1561
+    AND T2.LABEL = '.45% normal saline'
+    AND T1.CHARTTIME >= T3.INTIME;
+------------------------------
+question: how much patient 14203 weighs during the first hospital encounter for the first time.
+GT: select chartevents.valuenum from chartevents where chartevents.icustay_id in ( select icustays.icustay_id from icustays where icustays.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 14203 and admissions.dischtime is not null order by admissions.admittime asc limit 1 ) ) and chartevents.itemid in ( select d_items.itemid from d_items where d_items.label = 'admit wt' and d_items.linksto = 'chartevents' ) order by chartevents.charttime asc limit 1
+Pred: SELECT 
+    T2.VALUENUM AS weight, 
+    T2.VALUEUOM AS unit
+FROM 
+    ADMISSIONS AS T1
+JOIN 
+    CHARTEVENTS AS T2 
+ON 
+    T1.HADM_ID = T2.HADM_ID
+WHERE 
+    T1.SUBJECT_ID = 14203 
+    AND T2.ITEMID = 762 
+    AND T1.ADMITTIME = (
+        SELECT MIN(ADMITTIME) 
+        FROM ADMISSIONS 
+        WHERE SUBJECT_ID = 14203
+    );
+------------------------------
+question: what procedure did patient 30171 receive for the first time in the last hospital encounter?
+GT: select d_icd_procedures.short_title from d_icd_procedures where d_icd_procedures.icd9_code in ( select procedures_icd.icd9_code from procedures_icd where procedures_icd.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 30171 and admissions.dischtime is not null order by admissions.admittime desc limit 1 ) order by procedures_icd.charttime asc limit 1 )
+Pred: SELECT T2.ICD9_CODE
+FROM ADMISSIONS AS T1
+JOIN PROCEDURES_ICD AS T2
+ON T1.HADM_ID = T2.HADM_ID
+WHERE T1.SUBJECT_ID = 30171
+ORDER BY T1.ADMITTIME DESC, T2.CHARTTIME ASC
+LIMIT 1;
+------------------------------
+question: what is the total of d10w intake that patient 17694 has received on the last intensive care unit visit?
+GT: select sum(inputevents_cv.amount) from inputevents_cv where inputevents_cv.icustay_id in ( select icustays.icustay_id from icustays where icustays.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 17694 ) and icustays.outtime is not null order by icustays.intime desc limit 1 ) and inputevents_cv.itemid in ( select d_items.itemid from d_items where d_items.label = 'd10w' and d_items.linksto = 'inputevents_cv' )
+Pred: SELECT 
+    SUM(T3.VALUENUM) AS total_d10w_intake
+FROM 
+    D_ITEMS AS T1
+INNER JOIN 
+    CHARTEVENTS AS T3 
+    ON T1.ITEMID = T3.ITEMID
+INNER JOIN 
+    ICUSTAYS AS T2 
+    ON T3.ICUSTAY_ID = T2.ICUSTAY_ID
+WHERE 
+    T1.LABEL = 'd10w'
+    AND T2.SUBJECT_ID = 17694
+ORDER BY 
+    T2.INTIME DESC
+LIMIT 1;
+------------------------------
+question: get me patient 739's total input on 12/23/this year.
+GT: select sum(inputevents_cv.amount) from inputevents_cv where inputevents_cv.icustay_id in ( select icustays.icustay_id from icustays where icustays.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 739 ) ) and datetime(inputevents_cv.charttime,'start of year') = datetime(current_time,'start of year','-0 year') and strftime('%m-%d',inputevents_cv.charttime) = '12-23'
+Pred: SELECT SUM(AMOUNT) AS total_input
+FROM INPUTEVENTS_CV
+WHERE SUBJECT_ID = 739
+  AND CHARTTIME LIKE '%-12-23%';
+------------------------------
+question: give me patient 1114's total volume of output on 12/24/this year.
+GT: select sum(outputevents.value) from outputevents where outputevents.icustay_id in ( select icustays.icustay_id from icustays where icustays.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 1114 ) ) and datetime(outputevents.charttime,'start of year') = datetime(current_time,'start of year','-0 year') and strftime('%m-%d',outputevents.charttime) = '12-24'
+Pred: SELECT SUM(VALUE) AS total_output_volume
+FROM OUTPUTEVENTS
+WHERE SUBJECT_ID = 1114
+  AND STRFTIME('%m-%d', CHARTTIME) = '12-24';
+------------------------------
+question: how much is the total hospital cost of patient 8245 in the last year?
+GT: select sum(cost.cost) from cost where cost.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 8245 ) and datetime(cost.chargetime,'start of year') = datetime(current_time,'start of year','-1 year')
+Pred: SELECT SUM(COST) AS total_cost
+FROM COST
+WHERE SUBJECT_ID = 8245
+  AND CHARGETIME >= datetime('now', '-1 year');
+------------------------------
+question: calculate the length of stay of the first stay of patient 27392 in the icu.
+GT: select strftime('%j',icustays.outtime) - strftime('%j',icustays.intime) from icustays where icustays.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 27392 ) and icustays.outtime is not null order by icustays.intime asc limit 1
+Pred: SELECT 
+    julianday(OUTTIME) - julianday(INTIME) AS LENGTH_OF_STAY
+FROM 
+    ICUSTAYS
+WHERE 
+    SUBJECT_ID = 27392
+ORDER BY 
+    INTIME
+LIMIT 1;
+------------------------------
+question: has patient 12775 had any kind of diagnosis in this year?
+GT: select count(*)>0 from diagnoses_icd where diagnoses_icd.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 12775 ) and datetime(diagnoses_icd.charttime,'start of year') = datetime(current_time,'start of year','-0 year')
+Pred: SELECT SUBJECT_ID
+FROM DIAGNOSES_ICD
+WHERE SUBJECT_ID = 12775
+  AND strftime('%Y', CHARTTIME) = strftime('%Y', 'now');
+------------------------------
+question: have vial been prescribed to patient 23475?
+GT: select count(*)>0 from prescriptions where prescriptions.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 23475 ) and prescriptions.drug = 'vial'
+Pred: SELECT * 
+FROM PRESCRIPTIONS 
+WHERE DRUG = "vial" 
+  AND SUBJECT_ID = 23475;
+------------------------------
+question: has metoclopramide ever been prescribed to patient 10855 in 2105?
+GT: select count(*)>0 from prescriptions where prescriptions.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 10855 ) and prescriptions.drug = 'metoclopramide' and strftime('%y',prescriptions.startdate) = '2105'
+Pred: SELECT 
+    CASE 
+        WHEN COUNT(*) > 0 THEN 1 
+        ELSE 0 
+    END AS result
+FROM PRESCRIPTIONS
+WHERE 
+    SUBJECT_ID = 10855 
+    AND STARTDATE LIKE '2105%' 
+    AND DRUG = 'metoclopramide';
+------------------------------
+question: patient 60136 has been tested for granular casts in this hospital encounter?
+GT: select count(*)>0 from labevents where labevents.itemid in ( select d_labitems.itemid from d_labitems where d_labitems.label = 'granular casts' ) and labevents.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 60136 and admissions.dischtime is null )
+Pred: SELECT 
+    T1.SUBJECT_ID
+FROM 
+    PATIENTS AS T1
+JOIN 
+    ADMISSIONS AS T2 
+    ON T1.SUBJECT_ID = T2.SUBJECT_ID
+JOIN 
+    LABEVENTS AS T3 
+    ON T2.HADM_ID = T3.HADM_ID
+JOIN 
+    D_LABITEMS AS T4 
+    ON T3.ITEMID = T4.ITEMID
+WHERE 
+    T1.SUBJECT_ID = 60136 
+    AND T4.LABEL = 'granular casts';
+------------------------------
+question: is there any microbiology test history for patient 71558's viral culture: r/o cytomegalovirus since 10/2102?
+GT: select count(*)>0 from microbiologyevents where microbiologyevents.hadm_id in ( select admissions.hadm_id from admissions where admissions.subject_id = 71558 ) and microbiologyevents.spec_type_desc = 'viral culture: r/o cytomegalovirus' and strftime('%y-%m',microbiologyevents.charttime) >= '2102-10'
+Pred: SELECT EXISTS (
+    SELECT 1
+    FROM MICROBIOLOGYEVENTS
+    WHERE SUBJECT_ID = 71558
+      AND SPEC_TYPE_DESC = 'viral culture: r/o cytomegalovirus'
+      AND CHARTTIME >= '2002-10-21'
+);
+------------------------------
+question: what is the minimum monthly number of patients with backache nos in a year before?
+GT: select min(t1.c1) from ( select count( distinct diagnoses_icd.hadm_id ) as c1 from diagnoses_icd where diagnoses_icd.icd9_code = ( select d_icd_diagnoses.icd9_code from d_icd_diagnoses where d_icd_diagnoses.short_title = 'backache nos' ) and datetime(diagnoses_icd.charttime,'start of year') = datetime(current_time,'start of year','-1 year') group by strftime('%y-%m',diagnoses_icd.charttime) ) as t1
+Pred: SELECT MIN(patient_count) AS min_monthly_count
+FROM (
+    SELECT COUNT(DISTINCT T1.SUBJECT_ID) AS patient_count
+    FROM DIAGNOSES_ICD AS T1
+    JOIN D_ICD_DIAGNOSES AS T2
+    ON T1.ICD9_CODE = T2.ICD9_CODE
+    WHERE T2.SHORT_TITLE = 'backache nos'
+    GROUP BY strftime('%Y-%m', T1.CHARTTIME)
+);
+------------------------------
+question: how many patients were diagnosed with cardiomyopath in oth dis and not readmitted within 2 months since 2 years ago?
+GT: select ( select count( distinct t1.subject_id ) from ( select admissions.subject_id, diagnoses_icd.charttime from diagnoses_icd join admissions on diagnoses_icd.hadm_id = admissions.hadm_id where diagnoses_icd.icd9_code = ( select d_icd_diagnoses.icd9_code from d_icd_diagnoses where d_icd_diagnoses.short_title = 'cardiomyopath in oth dis' ) and datetime(diagnoses_icd.charttime) >= datetime(current_time,'-2 year') ) as t1 ) - ( select count( distinct t2.subject_id ) from ( select admissions.subject_id, diagnoses_icd.charttime from diagnoses_icd join admissions on diagnoses_icd.hadm_id = admissions.hadm_id where diagnoses_icd.icd9_code = ( select d_icd_diagnoses.icd9_code from d_icd_diagnoses where d_icd_diagnoses.short_title = 'cardiomyopath in oth dis' ) and datetime(diagnoses_icd.charttime) >= datetime(current_time,'-2 year') ) as t2 join admissions on t2.subject_id = admissions.subject_id where t2.charttime < admissions.admittime and datetime(admissions.admittime) >= datetime(current_time,'-2 year') and datetime(admissions.admittime) between datetime(t2.charttime) and datetime(t2.charttime,'+2 month') )
+Pred: SELECT COUNT(DISTINCT T1.SUBJECT_ID)
+FROM DIAGNOSES_ICD AS T1
+JOIN D_ICD_DIAGNOSES AS T2
+    ON T1.ICD9_CODE = T2.ICD9_CODE
+WHERE T2.SHORT_TITLE = 'cardiomyopath in oth dis'
+  AND T1.CHARTTIME >= DATETIME('now', '-2 years')
+  AND NOT EXISTS (
+      SELECT 1
+      FROM ADMISSIONS AS T3
+      WHERE T3.SUBJECT_ID = T1.SUBJECT_ID
+        AND T3.ADMITTIME >= T1.CHARTTIME
+        AND T3.ADMITTIME <= DATETIME(T1.CHARTTIME, '+2 months')
+  );
+------------------------------
+question: how many patients were prescribed with ciprofloxacin iv within the same month during a year before after diagnosis of ileostomy status?
+GT: select count( distinct t1.subject_id ) from ( select admissions.subject_id, diagnoses_icd.charttime from diagnoses_icd join admissions on diagnoses_icd.hadm_id = admissions.hadm_id where diagnoses_icd.icd9_code = ( select d_icd_diagnoses.icd9_code from d_icd_diagnoses where d_icd_diagnoses.short_title = 'ileostomy status' ) and datetime(diagnoses_icd.charttime,'start of year') = datetime(current_time,'start of year','-1 year') ) as t1 join ( select admissions.subject_id, prescriptions.startdate from prescriptions join admissions on prescriptions.hadm_id = admissions.hadm_id where prescriptions.drug = 'ciprofloxacin iv' and datetime(prescriptions.startdate,'start of year') = datetime(current_time,'start of year','-1 year') ) as t2 on t1.subject_id = t2.subject_id where t1.charttime < t2.startdate and datetime(t1.charttime,'start of month') = datetime(t2.startdate,'start of month')
+Pred: SELECT COUNT(DISTINCT T1.SUBJECT_ID)
+FROM DIAGNOSES_ICD AS T1
+JOIN D_ICD_DIAGNOSES AS T2 ON T1.ICD9_CODE = T2.ICD9_CODE
+JOIN PRESCRIPTIONS AS T3 ON T1.SUBJECT_ID = T3.SUBJECT_ID
+WHERE T2.LONG_TITLE = 'ileostomy status'
+  AND T3.DRUG = 'ciprofloxacin iv'
+  AND T3.STARTDATE BETWEEN DATETIME(T1.CHARTTIME, '-1 year') AND DATETIME(T1.CHARTTIME, '+1 year')
+  AND STRFTIME('%Y-%m', T3.STARTDATE) = STRFTIME('%Y-%m', T1.CHARTTIME);
+------------------------------
+question: how many patients received a tissue test during a year before?
+GT: select count( distinct admissions.subject_id ) from admissions where admissions.hadm_id in ( select microbiologyevents.hadm_id from microbiologyevents where microbiologyevents.spec_type_desc = 'tissue' and datetime(microbiologyevents.charttime,'start of year') = datetime(current_time,'start of year','-1 year') )
+Pred: SELECT COUNT(DISTINCT SUBJECT_ID)
+FROM MICROBIOLOGYEVENTS
+WHERE SPEC_TYPE_DESC = 'tissue'
+  AND CHARTTIME >= DATE('now', '-1 year');
+------------------------------
+question: tell me the top three of the most common diagnoses of patients 50s since 6 years ago?
+GT: select d_icd_diagnoses.short_title from d_icd_diagnoses where d_icd_diagnoses.icd9_code in ( select t1.icd9_code from ( select diagnoses_icd.icd9_code, dense_rank() over ( order by count(*) desc ) as c1 from diagnoses_icd where diagnoses_icd.hadm_id in ( select admissions.hadm_id from admissions where admissions.age between 50 and 59 ) and datetime(diagnoses_icd.charttime) >= datetime(current_time,'-6 year') group by diagnoses_icd.icd9_code ) as t1 where t1.c1 <= 3 )
+Pred: SELECT 
+    D.LONG_TITLE, 
+    COUNT(*) AS diagnosis_count
+FROM 
+    PATIENTS AS P
+JOIN 
+    ADMISSIONS AS A 
+    ON P.SUBJECT_ID = A.SUBJECT_ID
+JOIN 
+    DIAGNOSES_ICD AS DI 
+    ON A.HADM_ID = DI.HADM_ID
+JOIN 
+    D_ICD_DIAGNOSES AS D 
+    ON DI.ICD9_CODE = D.ICD9_CODE
+WHERE 
+    (strftime('%Y', 'now') - strftime('%Y', P.DOB)) BETWEEN 50 AND 59
+    AND A.ADMITTIME >= datetime('now', '-6 years')
+GROUP BY 
+    D.LONG_TITLE
+ORDER BY 
+    diagnosis_count DESC
+LIMIT 3;
+------------------------------
+question: since 6 years ago what are the five most frequent diagnoses that patients were given within 2 months after receiving other destru pancrea les?
+GT: select d_icd_diagnoses.short_title from d_icd_diagnoses where d_icd_diagnoses.icd9_code in ( select t3.icd9_code from ( select t2.icd9_code, dense_rank() over ( order by count(*) desc ) as c1 from ( select admissions.subject_id, procedures_icd.charttime from procedures_icd join admissions on procedures_icd.hadm_id = admissions.hadm_id where procedures_icd.icd9_code = ( select d_icd_procedures.icd9_code from d_icd_procedures where d_icd_procedures.short_title = 'other destru pancrea les' ) and datetime(procedures_icd.charttime) >= datetime(current_time,'-6 year') ) as t1 join ( select admissions.subject_id, diagnoses_icd.icd9_code, diagnoses_icd.charttime from diagnoses_icd join admissions on diagnoses_icd.hadm_id = admissions.hadm_id where datetime(diagnoses_icd.charttime) >= datetime(current_time,'-6 year') ) as t2 on t1.subject_id = t2.subject_id where t1.charttime < t2.charttime and datetime(t2.charttime) between datetime(t1.charttime) and datetime(t1.charttime,'+2 month') group by t2.icd9_code ) as t3 where t3.c1 <= 5 )
+Pred: SELECT 
+    D2.LONG_TITLE, 
+    COUNT(*) AS diagnosis_count
+FROM 
+    PROCEDURES_ICD AS P
+JOIN 
+    D_ICD_PROCEDURES AS D1 
+    ON P.ICD9_CODE = D1.ICD9_CODE
+JOIN 
+    DIAGNOSES_ICD AS D 
+    ON P.HADM_ID = D.HADM_ID
+JOIN 
+    D_ICD_DIAGNOSES AS D2 
+    ON D.ICD9_CODE = D2.ICD9_CODE
+WHERE 
+    D1.SHORT_TITLE = 'other destru pancrea les'
+    AND D.CHARTTIME BETWEEN P.CHARTTIME AND DATETIME(P.CHARTTIME, '+2 months')
+    AND P.CHARTTIME >= DATETIME('now', '-6 years')
+GROUP BY 
+    D2.LONG_TITLE
+ORDER BY 
+    diagnosis_count DESC
+LIMIT 5;
+------------------------------
+EX Accuracy (greedy search): 0.39

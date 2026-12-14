@@ -15,12 +15,14 @@ Standard library only, so it runs before any environment is set up.
 from __future__ import annotations
 
 import argparse
+import http.client
 import io
 import sys
 import time
 import urllib.request
 import zipfile
 from collections import defaultdict
+from concurrent.futures import Future, ThreadPoolExecutor
 from pathlib import Path, PurePosixPath
 
 DATA_ZIP_URL = (
@@ -91,12 +93,25 @@ class HttpRangeFile(io.RawIOBase):
     """
 
     BLOCK = 1 << 20
+    # Hugging Face's CDN caps each connection (~170 KB/s measured here), but parallel connections add up,
+    # so inside a member's byte range the next blocks are fetched ahead on this many connections.
+    PARALLEL = 12
 
     def __init__(self, url: str) -> None:
         self.url = url
         self.pos = 0
         self.size = self._content_length()
         self._blocks: dict[int, bytes] = {}
+        self._ahead: dict[int, Future] = {}
+        self._window = (0, -1)  # blocks of the member being extracted; empty until set_window()
+        self._pool = ThreadPoolExecutor(self.PARALLEL)
+
+    def set_window(self, start: int, end: int) -> None:
+        """The byte range about to be read from start to end (one zip member): fetch it ahead, in parallel."""
+        for future in self._ahead.values():
+            future.cancel()
+        self._ahead.clear()
+        self._window = (start // self.BLOCK, min(end, self.size - 1) // self.BLOCK)
 
     def _open(self, start: int, end: int):
         req = urllib.request.Request(self.url, headers={"Range": f"bytes={start}-{end}"})
@@ -107,6 +122,22 @@ class HttpRangeFile(io.RawIOBase):
                 if attempt == 4:
                     raise
                 time.sleep(2 ** attempt)
+        raise AssertionError("unreachable")
+
+    def _fetch(self, start: int, end: int) -> bytes:
+        """Bytes start..end, retrying the whole request: a slow network can also stall mid-read."""
+        for attempt in range(8):
+            try:
+                with self._open(start, end) as resp:
+                    data = resp.read()
+                if len(data) == end - start + 1:
+                    return data
+                raise OSError(f"short read: {len(data)} of {end - start + 1} bytes")
+            except (OSError, http.client.HTTPException) as exc:  # TimeoutError is an OSError
+                if attempt == 7:
+                    raise
+                print(f"  (network hiccup: {exc}; retrying)", flush=True)
+                time.sleep(min(2 ** attempt, 60))
         raise AssertionError("unreachable")
 
     def _content_length(self) -> int:
@@ -134,15 +165,27 @@ class HttpRangeFile(io.RawIOBase):
             self.pos = self.size + offset
         return self.pos
 
+    def _fetch_block(self, index: int) -> bytes:
+        start = index * self.BLOCK
+        return self._fetch(start, min(start + self.BLOCK, self.size) - 1)
+
     def _block(self, index: int) -> bytes:
-        if index not in self._blocks:
-            if len(self._blocks) > 64:  # keep memory bounded
-                self._blocks.clear()
-            start = index * self.BLOCK
-            end = min(start + self.BLOCK, self.size) - 1
-            with self._open(start, end) as resp:
-                self._blocks[index] = resp.read()
-        return self._blocks[index]
+        if index in self._blocks:
+            return self._blocks[index]
+        if len(self._blocks) > 64:  # keep memory bounded
+            self._blocks.clear()
+        lo, hi = self._window
+        if lo <= index <= hi:  # sequential read of a member: keep PARALLEL blocks in flight
+            for j in range(index, min(index + self.PARALLEL, hi + 1)):
+                if j not in self._ahead and j not in self._blocks:
+                    self._ahead[j] = self._pool.submit(self._fetch_block, j)
+            for j in [k for k in self._ahead if k < index]:
+                self._ahead.pop(j).cancel()
+            data = self._ahead.pop(index).result() if index in self._ahead else self._fetch_block(index)
+        else:
+            data = self._fetch_block(index)
+        self._blocks[index] = data
+        return data
 
     def read(self, n: int = -1) -> bytes:
         if n is None or n < 0:
@@ -182,8 +225,9 @@ class HttpRangeFile(io.RawIOBase):
         return len(data)
 
 
-def open_remote_zip(url: str) -> zipfile.ZipFile:
-    return zipfile.ZipFile(io.BufferedReader(HttpRangeFile(url), buffer_size=1 << 16))
+def open_remote_zip(url: str) -> tuple[zipfile.ZipFile, HttpRangeFile]:
+    raw = HttpRangeFile(url)
+    return zipfile.ZipFile(io.BufferedReader(raw, buffer_size=1 << 16)), raw
 
 
 def wanted(name: str, includes: list[str]) -> bool:
@@ -208,7 +252,8 @@ def cmd_list(zf: zipfile.ZipFile, depth: int) -> None:
         print(f"{size / 1e9:9.3f} GB  {count:8d} files  {key}")
 
 
-def cmd_extract(zf: zipfile.ZipFile, dest: Path, includes: list[str], excludes: list[str], dry_run: bool) -> None:
+def cmd_extract(zf: zipfile.ZipFile, raw: HttpRangeFile, dest: Path, includes: list[str], excludes: list[str],
+                dry_run: bool) -> None:
     members = [
         i for i in zf.infolist()
         if wanted(i.filename, includes) and not i.is_dir() and not any(x in i.filename for x in excludes)
@@ -231,13 +276,21 @@ def cmd_extract(zf: zipfile.ZipFile, dest: Path, includes: list[str], excludes: 
             continue  # resumable: skip files already extracted
         target.parent.mkdir(parents=True, exist_ok=True)
         tmp = target.with_suffix(target.suffix + ".part")
+        # local header (30 bytes + name + extra field, which can be longer than the central copy) + data
+        raw.set_window(info.header_offset, info.header_offset + 30 + len(info.filename.encode()) + (64 << 10)
+                       + info.compress_size)
+        started = time.time()
         with zf.open(info) as src, open(tmp, "wb") as out:
             while chunk := src.read(1 << 20):
                 out.write(chunk)
         tmp.replace(target)
         done += info.compress_size
+        if info.compress_size > 50 << 20:
+            seconds = max(time.time() - started, 1e-3)
+            print(f"  {info.filename}: {info.compress_size / 1e6:.0f} MB in {seconds:.0f} s "
+                  f"({info.compress_size / 1e6 / seconds:.1f} MB/s)", flush=True)
         if i % 200 == 0 or i == len(members):
-            print(f"  {i}/{len(members)} files, {done / 1e9:.2f}/{total / 1e9:.2f} GB")
+            print(f"  {i}/{len(members)} files, {done / 1e9:.2f}/{total / 1e9:.2f} GB", flush=True)
 
 
 def main() -> None:
@@ -253,11 +306,14 @@ def main() -> None:
     p_ext.add_argument("--dry-run", action="store_true", help="only print what would be downloaded")
     args = parser.parse_args()
 
-    zf = open_remote_zip(args.url)
-    if args.cmd == "list":
-        cmd_list(zf, args.depth)
-    else:
-        cmd_extract(zf, args.dest, args.include, args.exclude, args.dry_run)
+    zf, raw = open_remote_zip(args.url)
+    try:
+        if args.cmd == "list":
+            cmd_list(zf, args.depth)
+        else:
+            cmd_extract(zf, raw, args.dest, args.include, args.exclude, args.dry_run)
+    finally:
+        raw._pool.shutdown(wait=False, cancel_futures=True)
 
 
 if __name__ == "__main__":

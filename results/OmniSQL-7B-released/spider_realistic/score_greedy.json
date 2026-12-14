@@ -1,0 +1,9 @@
+{
+  "benchmark": "spider_realistic",
+  "mode": "greedy",
+  "ex": 81.9,
+  "ts": 76.2,
+  "questions": 508,
+  "scorer": "upstream spider (greedy_search)",
+  "seconds": 55.1
+}

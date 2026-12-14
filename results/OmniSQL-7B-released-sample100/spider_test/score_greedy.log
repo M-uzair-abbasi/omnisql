@@ -1,0 +1,230 @@
+Done: 0
+Done: 4
+Done: 5
+Done: 3
+Done: 9
+Done: 10
+Done: 15
+Done: 12
+Done: 13
+Done: 14
+Done: 11
+Done: 6
+Done: 7
+Done: 8
+Done: 1
+Done: 27
+Done: 28
+Done: 17
+Done: 30
+Done: 31
+Done: 36
+Done: 35
+Done: 29
+Done: 37
+Done: 38
+Done: 16
+Done: 39
+Done: 25
+Done: 21
+Done: 20
+Done: 26
+Done: 24
+Done: 46
+Done: 48
+Done: 45
+Done: 47
+Done: 34
+Done: 56
+Done: 50
+Done: 51
+Done: 57
+Done: 18
+Done: 58
+Done: 59
+Done: 33
+Done: 32
+Done: 44
+Done: 2
+Done: 63
+Done: 49
+Done: 52
+Done: 53
+Done: 54
+Done: 66
+Done: 67
+Done: 55
+Done: 70
+Done: 62
+Done: 68
+Done: 72
+Done: 73
+Done: 71
+Done: 74
+Done: 77
+Done: 76
+Done: 75
+Done: 22
+Done: 19
+Done: 64
+Done: 65
+Done: 84
+Done: 69
+Done: 85
+Done: 86
+Done: 23
+Done: 90
+Done: 60
+Done: 88
+Done: 91
+Done: 83
+Done: 81
+Done: 82
+Done: 89
+Done: 79
+Done: 93
+Done: 80
+Done: 87
+Done: 61
+Done: 97
+Done: 95
+Done: 99
+Done: 96
+Done: 78
+Done: 98
+Done: 92
+Done: 94
+Done: 40
+Done: 41
+Done: 43
+Done: 42
+/tmp/tmp498uc63s.txt
+Execution accuracy:
+python3 -u test_suite_sql_eval/evaluation.py --gold /home/muhammad-uzair/omnisql/results/OmniSQL-7B-released-sample100/spider_test/subset/test_gold.sql --pred /tmp/tmp498uc63s.txt --db /home/muhammad-uzair/omnisql/upstream/OmniSQL/train_and_evaluate/data/spider/test_database --etype exec
+/media/muhammad-uzair/Big Boo/omnisql-store/upstream/OmniSQL/train_and_evaluate/test_suite_sql_eval/exec_eval.py:127: SyntaxWarning: invalid escape sequence '\s'
+  "YEAR\s*\(\s*CURDATE\s*\(\s*\)\s*\)\s*", "2020", query, flags=re.IGNORECASE
+/media/muhammad-uzair/Big Boo/omnisql-store/upstream/OmniSQL/train_and_evaluate/test_suite_sql_eval/parse.py:57: SyntaxWarning: invalid escape sequence '\d'
+  float_nums = re.findall("[-+]?\d*\.\d+", query)
+/media/muhammad-uzair/Big Boo/omnisql-store/upstream/OmniSQL/train_and_evaluate/test_suite_sql_eval/parse.py:62: SyntaxWarning: invalid escape sequence '\d'
+  int_nums = [i.strip() for i in re.findall("[^tT]\d+", query)]
+/media/muhammad-uzair/Big Boo/omnisql-store/upstream/OmniSQL/train_and_evaluate/test_suite_sql_eval/parse.py:70: SyntaxWarning: invalid escape sequence '\d'
+  table = re.findall("[Tt]\d+\.", tok)
+/media/muhammad-uzair/Big Boo/omnisql-store/upstream/OmniSQL/train_and_evaluate/test_suite_sql_eval/parse.py:206: SyntaxWarning: invalid escape sequence '\.'
+  for table, col, val1, val2 in re.findall('(?:([^\.\s]*)\.)?([^\.\s]+) between ([^\s;]+) and ([^\s;]+)', query, re.IGNORECASE):
+
+                     easy                 medium               hard                 extra                all                 
+count                16                   43                   21                   20                   100                 
+=====================   EXECUTION ACCURACY     =====================
+execution            1.000                0.930                0.905                0.700                0.890               
+
+ex_acc: 0.89
+Done: 0
+Done: 2
+Done: 1
+Done: 10
+Done: 12
+Done: 14
+Done: 13
+Done: 5
+Done: 11
+Done: 6
+Done: 4
+Done: 25
+Done: 8
+Done: 15
+Done: 9
+Done: 30
+Done: 26
+Done: 31
+Done: 35
+Done: 36
+Done: 20
+Done: 7
+Done: 38
+Done: 37
+Done: 27
+Done: 24
+Done: 17
+Done: 46
+Done: 34
+Done: 39
+Done: 3
+Done: 47
+Done: 22
+Done: 52
+Done: 51
+Done: 50
+Done: 45
+Done: 49
+Done: 48
+Done: 58
+Done: 59
+Done: 29
+Done: 57
+Done: 53
+Done: 56
+Done: 21
+Done: 61
+Done: 54
+Done: 28
+Done: 66
+Done: 62
+Done: 16
+Done: 65
+Done: 32
+Done: 55
+Done: 60
+Done: 19
+Done: 69
+Done: 67
+Done: 74
+Done: 68
+Done: 33
+Done: 63
+Done: 77
+Done: 72
+Done: 64
+Done: 75
+Done: 71
+Done: 70
+Done: 88
+Done: 83
+Done: 87
+Done: 80
+Done: 73
+Done: 84
+Done: 81
+Done: 82
+Done: 86
+Done: 93
+Done: 94
+Done: 78
+Done: 92
+Done: 90
+Done: 79
+Done: 91
+Done: 89
+Done: 76
+Done: 85
+Done: 44
+Done: 23
+Done: 18
+Done: 96
+Done: 97
+Done: 95
+Done: 99
+Done: 98
+Done: 40
+Done: 42
+Done: 41
+Done: 43
+/tmp/tmpj2_ng2pr.txt
+Execution accuracy:
+python3 -u test_suite_sql_eval/evaluation.py --gold /home/muhammad-uzair/omnisql/results/OmniSQL-7B-released-sample100/spider_test/subset/test_gold.sql --pred /tmp/tmpj2_ng2pr.txt --db /home/muhammad-uzair/omnisql/upstream/OmniSQL/train_and_evaluate/data/spider/test_database --etype exec
+
+                     easy                 medium               hard                 extra                all                 
+count                16                   43                   21                   20                   100                 
+=====================   EXECUTION ACCURACY     =====================
+execution            1.000                0.930                0.905                0.700                0.890               
+
+ex_acc: 0.89

@@ -1,0 +1,9 @@
+{
+  "benchmark": "bird_dev",
+  "mode": "majority",
+  "ex": 65.71,
+  "ts": null,
+  "questions": 1534,
+  "scorer": "upstream bird (major_voting)",
+  "seconds": 1309.2
+}

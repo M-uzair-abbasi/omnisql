@@ -1,0 +1,9 @@
+{
+  "benchmark": "spider2_sqlite",
+  "mode": "greedy",
+  "ex": 11.11,
+  "ts": null,
+  "questions": 135,
+  "scorer": "upstream spider2.0 (greedy_search)",
+  "seconds": 96.6
+}

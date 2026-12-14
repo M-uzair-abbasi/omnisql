@@ -1,0 +1,236 @@
+Done: 0
+Done: 2
+Done: 4
+Done: 8
+Done: 5
+Done: 6
+Done: 13
+Done: 3
+Done: 7
+Done: 12
+Done: 10
+Done: 14
+Done: 19
+Done: 24
+Done: 11
+Done: 25
+Done: 23
+Done: 1
+Done: 9
+Done: 16
+Done: 28
+Done: 18
+Done: 34
+Done: 32
+Done: 22
+Done: 20
+Done: 31
+Done: 21
+Done: 42
+Done: 26
+Done: 27
+Done: 33
+Done: 36
+Done: 30
+Done: 38
+Done: 17
+Done: 35
+Done: 53
+Done: 48
+Done: 50
+Done: 44
+Done: 51
+Done: 57
+Done: 15
+Done: 54
+Done: 52
+Done: 59
+Done: 62
+Done: 55
+Done: 47
+Done: 68
+Done: 63
+Done: 56
+Done: 60
+Done: 49
+Done: 64
+Done: 61
+Done: 66
+Done: 65
+Done: 76
+Done: 71
+Done: 77
+Done: 78
+Done: 67
+Done: 74
+Done: 70
+Done: 29
+Done: 80
+Done: 73
+Done: 43
+Done: 79
+Done: 72
+Done: 58
+Done: 81
+Done: 82
+Done: 69
+Done: 89
+Done: 90
+Done: 83
+Done: 94
+Done: 84
+Done: 98
+Done: 93
+Done: 85
+Done: 91
+Done: 96
+Done: 97
+Done: 95
+Done: 99
+Done: 39
+Done: 92
+Done: 87
+Done: 88
+Done: 86
+Done: 75
+Done: 37
+Done: 46
+Done: 40
+Done: 41
+Done: 45
+/tmp/tmpg_zbg33v.txt
+Execution accuracy:
+python3 -u test_suite_sql_eval/evaluation.py --gold /home/muhammad-uzair/omnisql/results/claude-sonnet-5-5-sample100/spider_syn/subset/spider_syn_gold.sql --pred /tmp/tmpg_zbg33v.txt --db /home/muhammad-uzair/omnisql/upstream/OmniSQL/train_and_evaluate/data/spider/database --etype exec
+
+                     easy                 medium               hard                 extra                all                 
+count                25                   43                   18                   14                   100                 
+=====================   EXECUTION ACCURACY     =====================
+execution            0.720                0.814                1.000                0.643                0.800               
+
+ex_acc: 0.8
+Test suit execution accuracy:
+
+                     easy                 medium               hard                 extra                all                 
+count                25                   43                   18                   14                   100                 
+=====================   EXECUTION ACCURACY     =====================
+execution            0.720                0.721                0.889                0.571                0.730               
+
+ts_acc: 0.73
+Done: 1
+Done: 3
+Done: 7
+Done: 11
+Done: 4
+Done: 0
+Done: 5
+Done: 6
+Done: 13
+Done: 8
+Done: 18
+Done: 20
+Done: 19
+Done: 9
+Done: 15
+Done: 14
+Done: 10
+Done: 21
+Done: 2
+Done: 30
+Done: 17
+Done: 22
+Done: 24
+Done: 16
+Done: 12
+Done: 34
+Done: 36
+Done: 42
+Done: 23
+Done: 25
+Done: 44
+Done: 27
+Done: 26
+Done: 29
+Done: 38
+Done: 35
+Done: 49
+Done: 50
+Done: 51
+Done: 56
+Done: 48
+Done: 57
+Done: 33
+Done: 32
+Done: 47
+Done: 61
+Done: 58
+Done: 43
+Done: 31
+Done: 54
+Done: 55
+Done: 68
+Done: 28
+Done: 63
+Done: 64
+Done: 60
+Done: 62
+Done: 65
+Done: 77
+Done: 59
+Done: 72
+Done: 73
+Done: 52
+Done: 71
+Done: 70
+Done: 53
+Done: 80
+Done: 74
+Done: 67
+Done: 83
+Done: 78
+Done: 79
+Done: 66
+Done: 76
+Done: 84
+Done: 89
+Done: 90
+Done: 95
+Done: 91
+Done: 93
+Done: 87
+Done: 94
+Done: 92
+Done: 98
+Done: 81
+Done: 82
+Done: 88
+Done: 85
+Done: 96
+Done: 99
+Done: 86
+Done: 97
+Done: 69
+Done: 37
+Done: 75
+Done: 39
+Done: 46
+Done: 40
+Done: 41
+Done: 45
+/tmp/tmpt9ybgb9t.txt
+Execution accuracy:
+python3 -u test_suite_sql_eval/evaluation.py --gold /home/muhammad-uzair/omnisql/results/claude-sonnet-5-5-sample100/spider_syn/subset/spider_syn_gold.sql --pred /tmp/tmpt9ybgb9t.txt --db /home/muhammad-uzair/omnisql/upstream/OmniSQL/train_and_evaluate/data/spider/database --etype exec
+
+                     easy                 medium               hard                 extra                all                 
+count                25                   43                   18                   14                   100                 
+=====================   EXECUTION ACCURACY     =====================
+execution            0.720                0.814                1.000                0.643                0.800               
+
+ex_acc: 0.8
+Test suit execution accuracy:
+
+                     easy                 medium               hard                 extra                all                 
+count                25                   43                   18                   14                   100                 
+=====================   EXECUTION ACCURACY     =====================
+execution            0.720                0.721                0.889                0.571                0.730               
+
+ts_acc: 0.73

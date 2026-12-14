@@ -1,0 +1,114 @@
+{
+  "model": "claude-sonnet-5-5",
+  "backend": "claude",
+  "limit": null,
+  "sample": 100,
+  "sample_seed": 42,
+  "n_samples": 8,
+  "sampling_temperature": 0.8,
+  "max_model_len": 8192,
+  "gpu_memory_utilization": 0.9,
+  "enforce_eager": false,
+  "seed": 0,
+  "gpu": null,
+  "python": "3.12.3",
+  "vllm": null,
+  "torch": null,
+  "transformers": null,
+  "upstream_commit": "a66d732010c89fac4353488d1c59e0b06f92b742",
+  "started_at": "2026-12-14T12:01:03+00:00",
+  "inference": {
+    "spider_dev": {
+      "greedy": {
+        "questions": 100,
+        "n": 1,
+        "temperature": 0.0,
+        "seconds": 40.5,
+        "prompts_too_long": 0,
+        "output_budget_capped": 0
+      }
+    },
+    "spider_test": {
+      "greedy": {
+        "questions": 100,
+        "n": 1,
+        "temperature": 0.0,
+        "seconds": 32.6,
+        "prompts_too_long": 0,
+        "output_budget_capped": 0
+      }
+    },
+    "bird_dev": {
+      "greedy": {
+        "questions": 100,
+        "n": 1,
+        "temperature": 0.0,
+        "seconds": 41.5,
+        "prompts_too_long": 0,
+        "output_budget_capped": 0
+      }
+    },
+    "sciencebenchmark": {
+      "greedy": {
+        "questions": 100,
+        "n": 1,
+        "temperature": 0.0,
+        "seconds": 40.2,
+        "prompts_too_long": 0,
+        "output_budget_capped": 0
+      }
+    },
+    "ehrsql": {
+      "greedy": {
+        "questions": 100,
+        "n": 1,
+        "temperature": 0.0,
+        "seconds": 54.5,
+        "prompts_too_long": 0,
+        "output_budget_capped": 0
+      }
+    },
+    "spider_dk": {
+      "greedy": {
+        "questions": 100,
+        "n": 1,
+        "temperature": 0.0,
+        "seconds": 30.3,
+        "prompts_too_long": 0,
+        "output_budget_capped": 0
+      }
+    },
+    "spider_syn": {
+      "greedy": {
+        "questions": 100,
+        "n": 1,
+        "temperature": 0.0,
+        "seconds": 38.4,
+        "prompts_too_long": 0,
+        "output_budget_capped": 0
+      }
+    },
+    "spider_realistic": {
+      "greedy": {
+        "questions": 100,
+        "n": 1,
+        "temperature": 0.0,
+        "seconds": 33.3,
+        "prompts_too_long": 0,
+        "output_budget_capped": 0
+      }
+    },
+    "spider2_sqlite": {
+      "greedy": {
+        "questions": 100,
+        "n": 1,
+        "temperature": 0.0,
+        "seconds": 81.9,
+        "prompts_too_long": 0,
+        "output_budget_capped": 0
+      }
+    }
+  },
+  "dtype": null,
+  "tensor_parallel_size": null
+}

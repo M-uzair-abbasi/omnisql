@@ -8,14 +8,27 @@ We do **not** rebuild the 2.5M-sample dataset or retrain the model (that took th
 8 × A800 GPUs). We take the released **OmniSQL-7B**, run it on the same 9 benchmarks with the same
 prompts, and score it with the authors' own scoring scripts.
 
+**All results on one page: [`RESULTS_OVERVIEW.md`](RESULTS_OVERVIEW.md)** (rebuild with
+`.venv/bin/python -I scripts/overview.py`). **Live demo:** `.venv/bin/python -I webapp/server.py`, then open
+http://127.0.0.1:8765 (benchmark questions with OmniSQL's and Claude's answers run on the real databases,
+your own questions answered by Claude with the paper's prompt, and our synthetic data).
+
+**No GPU?** The authors also published every SQL query their models wrote for the nine benchmarks.
+[Re-scoring those](#no-gpu-re-score-the-authors-released-predictions) with the official scorers needs only a CPU and
+checks Table 4 for all three model sizes (7B, 14B, 32B).
+
 ## What's in this folder
 
 ```
 omnisql/
 ├── setup_gpu.sh            one-time setup on the GPU machine (env, data, model, wiring test)
+├── setup_cpu.sh            the same without GPU, vLLM or model (enough to re-score predictions)
 ├── run_all.sh              runs the whole reproduction and writes the report
+├── rescore_released.sh     no GPU: re-scores the authors' released predictions, writes the reports
 ├── scripts/
 │   ├── run_eval.py         generate SQL for every benchmark, then score it (resumable)
+│   ├── import_released.py  downloads the authors' predictions (79 MB) and checks them against our prompts
+│   ├── overview.py         builds RESULTS_OVERVIEW.md from every result file
 │   ├── omnisql_infer.py    how the model is called (mirrors the authors' infer.py)
 │   ├── benchmarks.py       the 9 benchmarks and where their files live
 │   ├── paper_numbers.py    Table 4 of the paper, for comparison
@@ -24,8 +37,121 @@ omnisql/
 │   └── remote_zip.py       downloads only the benchmark part of the authors' 22 GB data.zip
 ├── docs/EXPLANATION.md     plain-language write-up for the professor
 ├── upstream/OmniSQL/       the authors' official code (cloned from GitHub, unmodified)
+├── synthesis/              the paper's 4-step data synthesis with Claude (pipeline, judge, report)
+├── synthesis_output/mini/  our synthetic dataset: databases, every step, DATASET.md, judge/QUALITY.md
+├── webapp/                 the demo (server.py + index.html)
+├── downloads/              the authors' released predictions zip (not committed)
 └── results/                created by the runs
 ```
+
+## No GPU: re-score the authors' released predictions
+
+The authors released the output of their own evaluation runs: for OmniSQL-7B, 14B and 32B, on all nine
+benchmarks, every prompt, every model reply and the SQL taken from it, for greedy decoding and for the 8
+samples of majority voting ([their note](upstream/OmniSQL/OmniSQL_prediction_results/README.md); one 79 MB zip).
+We feed those files to the paper's official scorers on our own machine. Nothing here runs the model, so no
+GPU is needed.
+
+What this does and doesn't show:
+
+- **It checks** that the numbers in Table 4 come from the released predictions when scored with the
+  released code, for all three sizes and both decoding modes. It also proves our scoring pipeline is right,
+  so a later GPU run of ours can be trusted.
+- **It doesn't check** the model generation itself: the SQL is the authors' own. Only a GPU run
+  (`./run_all.sh`) re-generates it.
+
+Before importing, `import_released.py` checks each file: right number of questions, 1 or 8 SQL queries per
+question, and, where our prompt file is present, the **same prompts in the same order** (the scorer matches
+answers to the answer key by position). It unpacks the files byte for byte next to the zip, records their
+SHA-256, and links them into `results/` (a link, not a second copy).
+
+**On any Linux machine with ~25 GB free disk (no GPU):**
+
+```bash
+./setup_cpu.sh                     # once: Python env, benchmark databases (5.4 GB download), Spider scorer
+./rescore_released.sh              # OmniSQL-7B on all nine benchmarks
+./rescore_released.sh 7B 14B 32B   # all three sizes (finished ones are skipped)
+```
+
+Results: `results/OmniSQL-<size>-released/RESULTS.md` (paper vs re-scored, per size) and
+`results/SUMMARY-released.md` (all sizes side by side). `BENCHMARKS="ehrsql bird_dev" ./rescore_released.sh`
+limits it to some benchmarks.
+
+**On Kaggle without a GPU:** new notebook → *Settings*: **Accelerator: None**, **Internet: on**. Upload
+`omnisql-code.zip` as a Dataset (or a new version of the one you already have) and add it to the notebook.
+CPU sessions do not use up the weekly GPU hours.
+
+```bash
+%%bash
+# cell 1: copy the code to /tmp and set up without a GPU (~20-40 min, mostly the 5.4 GB download)
+S=$(find /kaggle/input -name setup_cpu.sh -print -quit)
+if [ -n "$S" ]; then
+  rm -rf /tmp/omnisql && cp -r "$(dirname "$S")" /tmp/omnisql
+else
+  Z=$(find /kaggle/input -name 'omnisql*.zip' -print -quit)
+  [ -n "$Z" ] || { echo "No code under /kaggle/input: add the dataset with '+ Add Input'"; exit 1; }
+  rm -rf /tmp/omnisql && python3 -m zipfile -e "$Z" /tmp/
+fi
+cd /tmp/omnisql && chmod +x *.sh && ./setup_cpu.sh
+```
+
+```bash
+%%bash
+# cell 2: re-score all three sizes (7B is scored first, so stopping early still leaves the 7B table)
+cd /tmp/omnisql && ./rescore_released.sh 7B 14B 32B
+```
+
+```bash
+%%bash
+# cell 3: keep the reports and scores (only /kaggle/working survives); the big prediction copies stay behind
+cd /tmp/omnisql && tar --exclude='*-mock-*' --exclude='greedy*.json' --exclude='sampling*.json' \
+  --exclude='subset' -cf - results | tar -xf - -C /kaggle/working && ls /kaggle/working/results
+```
+
+For a long run, use **Save Version → Save & Run All (Commit)**: it keeps running with the browser closed.
+
+## The data-synthesis pipeline, with Claude (`synthesis/`)
+
+The paper's main contribution is the four-step pipeline that made SynSQL-2.5M (Section 3). `synthesis/`
+runs it end to end at small scale, using the authors' prompt templates and filter functions **unchanged**
+(imported from `upstream/OmniSQL/data_synthesis/`), with Claude as the language model where the authors
+left an empty `llm_inference()` for "your preferred LLM":
+
+1. **Web table → database:** domain, scenario and schema from a real web table, schema enrichment, SQLite build.
+2. **Complexity-aware SQL:** 4 complexity levels, sample values, SQLite functions, geometric column count;
+   keep SELECTs that run within 2 s with a new template.
+3. **Stylized questions:** 9 styles, 8 candidates, keep the most central by all-mpnet-base-v2 embeddings.
+4. **Chain of thought:** 8 candidate solutions, execution-based majority vote, drop pairs with < 3 runnable ones.
+
+```bash
+# once: the API key goes in .env (git-ignored), never in code or commands
+nano .env                        # one line:  ANTHROPIC_API_KEY=sk-ant-...
+
+.venv/bin/python -I synthesis/pipeline.py run --name wiring --tables 3 --backend mock    # $0 wiring test
+.venv/bin/python -I synthesis/pipeline.py run --name mini --tables 30 --models mixed --budget 15 --until 1
+.venv/bin/python -I synthesis/pipeline.py run --name mini --tables 30 --models mixed --budget 15
+```
+
+`--models` decides the cost: `mixed` = Claude Sonnet 5.5 builds the databases (long JSON, quality matters),
+Claude Haiku 5.5 does the high-volume steps (as the paper gives smaller models the simpler sub-tasks);
+`haiku`, `sonnet`, `opus` use one model everywhere. `--budget` is a hard cap in dollars. Every reply is
+saved as it arrives (`synthesis_output/<name>/llm_cache/`), so rerunning the same command after a stop never
+pays twice. Output: `synthesis_output/<name>/synthetic_text2sql_dataset.json` (same format as SynSQL-2.5M),
+the SQLite databases, every intermediate step, and `DATASET.md` with the paper's Table 2/3 statistics next
+to ours, what survived each filter, the cost, and examples.
+
+**Quality check (paper Section 4.5.1, Figure 3):** the paper had GPT-4o rate its data and BIRD on 16 criteria
+with four published prompts (`GPT_evaluation/prompts`). `synthesis/judge.py` does the same with a Claude judge,
+on our samples and the same number of BIRD dev samples, and writes `synthesis_output/<name>/judge/QUALITY.md`
+and `quality.png` (the paper's numbers next to ours):
+
+```bash
+.venv/bin/python -I synthesis/judge.py --run mini --model claude-sonnet-5-5 --ours 100 --bird 100 --budget 10
+```
+
+Differences from the paper are listed at the end of every `DATASET.md`: Claude instead of open models;
+Claude's default temperature (1.0, the only one it accepts) instead of 0.8; a few dozen web tables instead
+of 19,935; the same embedding model run through ONNX instead of PyTorch.
 
 ## Running it (on the GPU machine)
 
@@ -198,4 +324,19 @@ On the laptop (no GPU), with the fake model on EHRSQL: copying the answer key sc
 1,008 questions, answering without SQL scores 0%, and the report and chart render. Also checked:
 the paper's numbers were copied from the PDF text and pass a consistency check (every model's
 average equals the mean of its nine scores), and the vLLM API was checked against the 0.35.0 and
-0.11.0 source. **Not yet checked:** a run with the real model on a GPU. That is the next step.
+0.11.0 source. **Not yet checked:** a run with the real model on a GPU.
+
+**Re-scoring the released predictions, EHRSQL, on the laptop** (the only benchmark whose databases fit
+on it). Every released prompt matched our prompt file, question by question.
+
+| EHRSQL (EX) | 7B greedy | 7B majority | 14B greedy | 14B majority | 32B greedy | 32B majority |
+|---|---:|---:|---:|---:|---:|---:|
+| Paper | 34.9 | 40.0 | 39.9 | 43.6 | 42.4 | 46.8 |
+| Re-scored by us | 34.9 | 39.9 | 39.5 | 43.6 | 42.1 | 46.7 |
+
+We traced the gaps question by question. On a 4-core laptop, the official scorer's 20 parallel queries
+pushed a few slow ones past its 10-second limit, so they were scored as wrong. Run alone, 3 of the 14B and
+3 of the 32B greedy answers were correct, which puts 32B greedy at exactly 42.4. Two more 14B answers
+compare against today's date (`date('now')`) and would have been correct when the authors scored them in
+early 2025. In 7B majority voting, timeouts removed four correct votes for one question (#870), so a wrong
+answer won the vote.

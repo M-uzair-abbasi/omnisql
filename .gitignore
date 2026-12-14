@@ -4,8 +4,9 @@
 __pycache__/
 .ruff_cache/
 
-# The authors' repo is cloned by setup_gpu.sh; its data/ holds ~17 GB of downloads
-upstream/
+# The authors' repo is cloned by setup_gpu.sh; its data/ holds ~17 GB of downloads.
+# No trailing slash: on a small disk upstream and downloads can be symlinks to a bigger one.
+/upstream
 
 # Wiring tests and smoke runs are never results
 results/*-mock-*/
@@ -13,4 +14,22 @@ results/*-limit*/
 results/*/*/subset/
 results/*/*/*.tmp
 
+# The authors' released predictions: the 79 MB zip, and our copies of its files (up to 49 MB
+# each; import_released.py re-creates them). Scores, logs and reports next to them are kept.
+/downloads
+results/*-released/*/greedy*.json
+results/*-released/*/sampling*.json
+
 run.log
+
+# The Claude API key lives here; it must never reach the public repo
+.env
+
+# Data synthesis: the raw reply cache (re-creatable, large) and mock wiring tests (not data)
+synthesis_output/**/llm_cache/
+synthesis_output/wiring*/
+results/*/llm_cache/
+# full prompt+reply dumps of steps 2-4 (58 MB; the final dataset and every step's output are kept)
+synthesis_output/*/step2_sql_synthesis.json
+synthesis_output/*/step3_question_synthesis.json
+synthesis_output/*/step4_cot_synthesis.json

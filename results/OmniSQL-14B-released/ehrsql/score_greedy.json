@@ -1,0 +1,9 @@
+{
+  "benchmark": "ehrsql",
+  "mode": "greedy",
+  "ex": 39.48,
+  "ts": null,
+  "questions": 1008,
+  "scorer": "upstream bird (greedy_search)",
+  "seconds": 59.9
+}

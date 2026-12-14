@@ -1,0 +1,9 @@
+{
+  "benchmark": "bird_dev",
+  "mode": "greedy",
+  "ex": 63.43,
+  "ts": null,
+  "questions": 1534,
+  "scorer": "upstream bird (greedy_search)",
+  "seconds": 225.1
+}

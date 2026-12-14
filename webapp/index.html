@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OmniSQL Demo</title>
+<style>
+  :root {
+    --bg: #f7f6f3; --surface: #ffffff; --ink: #1b1b1a; --ink-2: #55534e; --muted: #8a8780; --line: #e4e2dc;
+    --accent: #2a78d6; --accent-ink: #ffffff; --good: #1a7f4b; --good-bg: #e6f4ec; --bad: #b3261e; --bad-bg: #fbe9e7;
+    --code-bg: #f2f1ed; --radius: 10px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141413; --surface: #1d1d1b; --ink: #f1efe9; --ink-2: #bdbab2; --muted: #8d8a83; --line: #33322f;
+      --accent: #5a9ef0; --accent-ink: #0d0d0c; --good: #5cc48b; --good-bg: #16301f; --bad: #f08a80; --bad-bg: #3a1a17;
+      --code-bg: #262624;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { padding: 20px 16px 8px; max-width: 1180px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  header p { margin: 0; color: var(--ink-2); font-size: 14px; }
+  nav { max-width: 1180px; margin: 12px auto 0; padding: 0 16px; display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+  nav button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 10px 12px; font: inherit; color: var(--ink-2); cursor: pointer; }
+  nav button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+  main { max-width: 1180px; margin: 0 auto; padding: 16px; }
+  section[hidden] { display: none; }
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+  select, input, textarea, button.btn { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  textarea { width: 100%; min-height: 70px; resize: vertical; }
+  button.btn { cursor: pointer; }
+  button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+  button:disabled { opacity: .55; cursor: wait; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 12px; }
+  .card h3 { margin: 0 0 4px; font-size: 15px; }
+  .note { color: var(--muted); font-size: 13px; }
+  .question { font-size: 17px; margin: 4px 0 0; white-space: pre-wrap; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 12px; }
+  pre { background: var(--code-bg); border-radius: 8px; padding: 10px 12px; overflow-x: auto; font: 13px/1.45 ui-monospace, "SF Mono", Menlo, monospace; white-space: pre-wrap; word-break: break-word; margin: 8px 0; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 2px 9px; margin-left: 6px; vertical-align: middle; }
+  .badge.good { color: var(--good); background: var(--good-bg); }
+  .badge.bad { color: var(--bad); background: var(--bad-bg); }
+  .chip { display: inline-block; font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; margin-right: 4px; color: var(--ink-2); }
+  details summary { cursor: pointer; color: var(--ink-2); font-size: 13px; margin-top: 6px; }
+  .table-wrap { overflow-x: auto; margin-top: 6px; }
+  table { border-collapse: collapse; font-size: 13px; }
+  th, td { border-bottom: 1px solid var(--line); padding: 4px 10px 4px 0; text-align: left; vertical-align: top; max-width: 320px; overflow-wrap: anywhere; }
+  th { color: var(--ink-2); font-weight: 600; }
+  .error { color: var(--bad); font-size: 13px; }
+  .label { font-size: 12px; font-weight: 600; color: var(--ink-2); text-transform: uppercase; letter-spacing: .04em; margin-top: 10px; }
+  .banner { background: var(--code-bg); border-radius: 8px; padding: 8px 12px; font-size: 13px; color: var(--ink-2); margin-bottom: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>OmniSQL: text-to-SQL demo</h1>
+  <p>Questions in plain English, answered as SQL, run on real databases. Part of our FYP reproduction of
+     <em>OmniSQL: Synthesizing High-quality Text-to-SQL Data at Scale</em> (arXiv 2503.02240).</p>
+</header>
+<nav role="tablist">
+  <button role="tab" aria-selected="true" data-tab="bench">Benchmarks: OmniSQL vs Claude</button>
+  <button role="tab" aria-selected="false" data-tab="ask">Ask your own question</button>
+  <button role="tab" aria-selected="false" data-tab="synth">Our synthetic data</button>
+</nav>
+<main>
+  <section id="tab-bench">
+    <div class="banner">OmniSQL's answers are the predictions its authors released (we ran no GPU). Claude's answers are ours, on the
+      exact same prompt. Every answer is run on the real database and checked like the paper's scorer: same rows as the answer key.</div>
+    <div class="controls">
+      <select id="bench-select" aria-label="Benchmark"></select>
+      <label><input type="checkbox" id="claude-only" checked> only questions Claude also answered</label>
+      <button class="btn primary" id="bench-random">Random question</button>
+      <input id="bench-index" type="number" min="0" placeholder="question #" style="width:120px" aria-label="Question number">
+      <button class="btn" id="bench-go">Show</button>
+    </div>
+    <div id="bench-out"></div>
+  </section>
+
+  <section id="tab-ask" hidden>
+    <div class="banner">Pick who answers: <strong>OmniSQL-7B</strong> itself (the paper's model, compressed to 4 bits and running
+      live on this laptop's CPU, so it takes a minute or more) or <strong>Claude</strong>. Both get the paper's exact prompt
+      (schema + sample values + your question). The SQL runs read-only on the database you pick.</div>
+    <div class="controls">
+      <select id="ask-db" aria-label="Database" style="max-width:100%"></select>
+      <select id="ask-model" aria-label="Model"></select>
+    </div>
+    <textarea id="ask-q" placeholder="e.g. Which three products had the highest total sales last year?"></textarea>
+    <div class="controls" style="margin-top:8px"><button class="btn primary" id="ask-go">Ask</button><span class="note" id="ask-status"></span></div>
+    <div id="ask-out"></div>
+  </section>
+
+  <section id="tab-synth" hidden>
+    <div class="banner">Made by our run of the paper's four-step pipeline with Claude: web table → database → SQL (4 complexity
+      levels) → question (9 styles) → step-by-step reasoning checked by execution voting.</div>
+    <div class="controls">
+      <button class="btn primary" id="synth-random">Random sample</button>
+      <input id="synth-index" type="number" min="0" placeholder="sample #" style="width:120px" aria-label="Sample number">
+      <button class="btn" id="synth-go">Show</button>
+    </div>
+    <div id="synth-out"></div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+function el(tag, props = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === "class") node.className = v; else if (k === "text") node.textContent = v; else node.setAttribute(k, v);
+  }
+  for (const c of children) if (c != null) node.append(c);
+  return node;
+}
+async function api(path, body) {
+  const res = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || res.statusText);
+  return data;
+}
+function resultTable(r) {
+  if (!r) return null;
+  if (r.error) return el("div", { class: "error", text: r.error });
+  const t = el("table");
+  t.append(el("tr", {}, ...r.columns.map((c) => el("th", { text: c }))));
+  for (const row of r.rows) t.append(el("tr", {}, ...row.map((v) => el("td", { text: v === null ? "NULL" : v }))));
+  const more = r.total_rows > r.rows.length ? el("div", { class: "note", text: `showing ${r.rows.length} of ${r.total_rows} rows` })
+             : el("div", { class: "note", text: `${r.total_rows} row${r.total_rows === 1 ? "" : "s"}` });
+  return el("div", { class: "table-wrap" }, t, more);
+}
+function badge(correct) {
+  if (correct === undefined) return null;
+  return el("span", { class: "badge " + (correct ? "good" : "bad"), text: correct ? "✓ matches the answer key" : "✗ different result" });
+}
+function fail(target, err) { target.replaceChildren(el("div", { class: "card error", text: err.message || String(err) })); }
+
+// tabs
+document.querySelectorAll("nav button").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll("nav button").forEach((x) => x.setAttribute("aria-selected", x === b));
+  for (const t of ["bench", "ask", "synth"]) $("tab-" + t).hidden = t !== b.dataset.tab;
+}));
+
+// tab 1
+let benches = [];
+async function loadBenches() {
+  benches = await api("/api/benchmarks");
+  const sel = $("bench-select");
+  sel.replaceChildren(...benches.map((b) => el("option", { value: b.key, text: b.title + (b.has_data ? "" : " (data still downloading)") })));
+  sel.querySelectorAll("option").forEach((o, i) => { if (!benches[i].has_data) o.disabled = true; });
+  const first = benches.find((b) => b.has_data); if (first) sel.value = first.key;
+}
+async function showItem(index) {
+  const out = $("bench-out");
+  const b = benches.find((x) => x.key === $("bench-select").value);
+  if (index == null && $("claude-only").checked && b && b.claude_indices.length) {
+    index = b.claude_indices[Math.floor(Math.random() * b.claude_indices.length)];
+  }
+  out.replaceChildren(el("div", { class: "note", text: "Running the queries…" }));
+  try {
+    const d = await api(`/api/item?bench=${encodeURIComponent($("bench-select").value)}${index != null ? "&index=" + index : ""}`);
+    const head = el("div", { class: "card" },
+      el("div", { class: "note", text: `${d.title} · question ${d.index} of ${d.total} · database ${d.db_id}` }),
+      el("p", { class: "question", text: d.question }));
+    if (d.gold_sql) {
+      head.append(el("div", { class: "label", text: "Answer key (reference SQL)" }), el("pre", { text: d.gold_sql }), resultTable(d.gold_result));
+    } else if (d.note) head.append(el("div", { class: "note", text: d.note }));
+    const grid = el("div", { class: "grid" });
+    for (const a of d.answers) {
+      grid.append(el("div", { class: "card" },
+        el("h3", {}, a.who, badge(a.result && a.result.correct)),
+        el("div", { class: "note", text: a.note }),
+        el("pre", { text: a.sql || "(no SQL in the answer)" }),
+        resultTable(a.result),
+        el("details", {}, el("summary", { text: "Show the model's reasoning" }), el("pre", { text: a.reply }))));
+    }
+    out.replaceChildren(head, grid);
+  } catch (e) { fail(out, e); }
+}
+$("bench-random").addEventListener("click", () => showItem(null));
+$("bench-go").addEventListener("click", () => { const v = $("bench-index").value; if (v !== "") showItem(Number(v)); });
+
+// tab 2
+async function loadDatabases() {
+  const d = await api("/api/databases");
+  const sel = $("ask-db");
+  const groups = {};
+  for (const db of d.databases) {
+    const [group] = db.label.split(":");
+    (groups[group] ||= el("optgroup", { label: group })).append(el("option", { value: db.key, text: db.label.split(": ").slice(1).join(": ") }));
+  }
+  sel.replaceChildren(...Object.values(groups));
+  $("ask-model").replaceChildren(...d.models.map((m) => el("option", { value: m, text: MODEL_NAMES[m] || m })));
+}
+const LOCAL = "omnisql-7b-local";
+const MODEL_NAMES = { [LOCAL]: "OmniSQL-7B: the real model, on this laptop (slow)", "claude-sonnet-5-5": "Claude Sonnet 5.5",
+                      "claude-haiku-5-5": "Claude Haiku 5.5" };
+$("ask-go").addEventListener("click", async () => {
+  const q = $("ask-q").value.trim(); if (!q) return;
+  const out = $("ask-out"), btn = $("ask-go");
+  const local = $("ask-model").value === LOCAL;
+  btn.disabled = true;
+  $("ask-status").textContent = local ? "OmniSQL-7B is thinking on the laptop's CPU (often 1-3 minutes)…" : "Claude is writing the SQL…";
+  const started = Date.now();
+  try {
+    const d = await api("/api/ask", { db: $("ask-db").value, question: q, model: $("ask-model").value });
+    const secs = Math.round((Date.now() - started) / 1000);
+    out.replaceChildren(el("div", { class: "card" },
+      el("h3", { text: d.model === LOCAL ? "Answered by OmniSQL-7B (the paper's model, live)" : `Answered by ${MODEL_NAMES[d.model] || d.model}` }),
+      el("div", { class: "note", text: (d.model === LOCAL
+        ? "The real OmniSQL-7B, 4-bit, on this laptop's CPU, greedy decoding as in the paper"
+        : "Claude, using the paper's OmniSQL prompt; not OmniSQL itself") + ` · ${secs} s` }),
+      el("div", { class: "label", text: "SQL" }), el("pre", { text: d.sql || "(no SQL in the answer)" }),
+      el("div", { class: "label", text: "Result" }), resultTable(d.result),
+      el("details", {}, el("summary", { text: "Show Claude's reasoning" }), el("pre", { text: d.reply }))));
+  } catch (e) { fail(out, e); }
+  btn.disabled = false; $("ask-status").textContent = "";
+});
+
+// tab 3
+async function showSynth(index) {
+  const out = $("synth-out");
+  try {
+    const d = await api("/api/synth" + (index != null ? "?index=" + index : ""));
+    const card = el("div", { class: "card" },
+      el("div", {}, el("span", { class: "chip", text: d.sql_complexity }), el("span", { class: "chip", text: d.question_style + " question" }),
+         el("span", { class: "note", text: ` sample ${d.index} of ${d.total} · database ${d.db_id}` })),
+      el("p", { class: "question", text: d.question }));
+    if (d.external_knowledge) card.append(el("div", { class: "note", text: "External knowledge: " + d.external_knowledge }));
+    card.append(el("div", { class: "label", text: "SQL" }), el("pre", { text: d.sql }),
+      el("div", { class: "label", text: "Result on the synthetic database" }), resultTable(d.result),
+      el("details", {}, el("summary", { text: "Show the chain-of-thought solution (training target)" }), el("pre", { text: d.cot })));
+    out.replaceChildren(card);
+  } catch (e) { fail(out, e); }
+}
+$("synth-random").addEventListener("click", () => showSynth(null));
+$("synth-go").addEventListener("click", () => { const v = $("synth-index").value; if (v !== "") showSynth(Number(v)); });
+
+loadBenches().then(() => showItem(null)).catch((e) => fail($("bench-out"), e));
+loadDatabases().catch((e) => fail($("ask-out"), e));
+showSynth(null);
+</script>
+</body>
+</html>

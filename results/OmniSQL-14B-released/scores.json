@@ -1,0 +1,108 @@
+{
+  "spider_dev": {
+    "greedy": {
+      "benchmark": "spider_dev",
+      "mode": "greedy",
+      "ex": 86.2,
+      "ts": 81.4,
+      "questions": 1034,
+      "scorer": "upstream spider (greedy_search)",
+      "seconds": 125.9
+    }
+  },
+  "spider_test": {
+    "greedy": {
+      "benchmark": "spider_test",
+      "mode": "greedy",
+      "ex": 88.3,
+      "ts": null,
+      "questions": 2147,
+      "scorer": "upstream spider (greedy_search)",
+      "seconds": 82.9
+    }
+  },
+  "bird_dev": {
+    "greedy": {
+      "benchmark": "bird_dev",
+      "mode": "greedy",
+      "ex": 63.95,
+      "ts": null,
+      "questions": 1534,
+      "scorer": "upstream bird (greedy_search)",
+      "seconds": 149.3
+    },
+    "majority": {
+      "benchmark": "bird_dev",
+      "mode": "majority",
+      "ex": 65.78,
+      "ts": null,
+      "questions": 1534,
+      "scorer": "upstream bird (major_voting)",
+      "seconds": 780.4
+    }
+  },
+  "spider2_sqlite": {
+    "greedy": {
+      "benchmark": "spider2_sqlite",
+      "mode": "greedy",
+      "ex": 8.15,
+      "ts": null,
+      "questions": 135,
+      "scorer": "upstream spider2.0 (greedy_search)",
+      "seconds": 87.8
+    }
+  },
+  "ehrsql": {
+    "greedy": {
+      "benchmark": "ehrsql",
+      "mode": "greedy",
+      "ex": 39.48,
+      "ts": null,
+      "questions": 1008,
+      "scorer": "upstream bird (greedy_search)",
+      "seconds": 59.9
+    },
+    "majority": {
+      "benchmark": "ehrsql",
+      "mode": "majority",
+      "ex": 43.65,
+      "ts": null,
+      "questions": 1008,
+      "scorer": "upstream bird (major_voting)",
+      "seconds": 484.4
+    }
+  },
+  "spider_dk": {
+    "greedy": {
+      "benchmark": "spider_dk",
+      "mode": "greedy",
+      "ex": 72.9,
+      "ts": null,
+      "questions": 535,
+      "scorer": "upstream spider (greedy_search)",
+      "seconds": 65.6
+    }
+  },
+  "spider_syn": {
+    "greedy": {
+      "benchmark": "spider_syn",
+      "mode": "greedy",
+      "ex": 75.5,
+      "ts": 69.0,
+      "questions": 1034,
+      "scorer": "upstream spider (greedy_search)",
+      "seconds": 128.9
+    }
+  },
+  "spider_realistic": {
+    "greedy": {
+      "benchmark": "spider_realistic",
+      "mode": "greedy",
+      "ex": 81.5,
+      "ts": 76.4,
+      "questions": 508,
+      "scorer": "upstream spider (greedy_search)",
+      "seconds": 83.4
+    }
+  }
+}
